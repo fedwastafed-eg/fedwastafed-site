@@ -1,9 +1,13 @@
 (function(){
 "use strict";
 var C=window.SITE_CFG, app=document.getElementById("app");
-var TK="ooz_session";
-function sess(){try{return JSON.parse(localStorage.getItem(TK)||"null")}catch(e){return null}}
-function setSess(s){if(s)localStorage.setItem(TK,JSON.stringify(s));else localStorage.removeItem(TK)}
+var TK="fwa_session";
+var IDLE=900000;
+try{localStorage.removeItem("ooz_session");localStorage.removeItem(TK)}catch(e){}
+function touch(){try{sessionStorage.setItem(TK+"_t",String(Date.now()))}catch(e){}}
+function sess(){try{var t=+(sessionStorage.getItem(TK+"_t")||0);if(Date.now()-t>IDLE){sessionStorage.removeItem(TK);return null}return JSON.parse(sessionStorage.getItem(TK)||"null")}catch(e){return null}}
+function setSess(s){if(s){sessionStorage.setItem(TK,JSON.stringify(s));touch()}else{sessionStorage.removeItem(TK);sessionStorage.removeItem(TK+"_t")}}
+["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){if(sess())touch()},true)});
 function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in (attrs||{})){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k])}(kids||[]).forEach(function(c){e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e}
 function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
 async function token(){var s=sess();if(!s)return null;
@@ -78,6 +82,7 @@ function route(){var h=location.hash.replace(/^#/,"")||"/";var key=h==="/"?"home
   document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-r")===key)});
   (routes[h]||home)();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
+setInterval(function(){if(location.hash==="#/panel"&&!sess())route()},30000);
 (function(){var n=0,t=0,b=document.querySelector(".brand");if(!b)return;
 b.addEventListener("click",function(e){var now=Date.now();if(now-t>3000)n=0;t=now;n++;if(n>=5){n=0;e.preventDefault();location.hash="#/panel"}})})();
 })();
