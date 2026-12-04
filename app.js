@@ -141,6 +141,7 @@ function cdTick(){var ns=document.querySelectorAll(".cd");if(!ns.length){clearIn
     else{var r=nextIn(src);n.textContent=clock(r[0])+" · "+t12(r[1]);n.classList.toggle("soon",r[0]<600)}})}
 function cdStart(){cdTick();if(!TICK)TICK=setInterval(cdTick,1000)}
 var tabs=[["dash","لوحة الأرقام","grid"],["tasks","المهام الدورية","repeat"],["open","المعلّق","inbox"],["work","شغل المساعد","brief"],["accounts","الحسابات","users"],["stats","الإحصائيات","trend"],["quiz","سؤال اليوم","help"],["post","نشر محتوى","edit"],["log","سجل المنفذ","file"]];
+var PSN={yt:"يوتيوب",tt1:"تيك توك قديم",tt2:"تيك توك جديد",fb:"فيسبوك",ig:"إنستجرام",x:"إكس 1",x2:"إكس 2",th:"ثريدز"};
 var VP=["yt","tt1","tt2","fb","ig","x","x2","th"],PSH={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",x2:"X2",th:"TH"};
 function vmax(o){var m=0;VP.forEach(function(p){if(o.v[p]!=null&&o.v[p]>m)m=o.v[p]});return m}
 var DATA=null,DSEG="ov",OPENP={};
@@ -223,14 +224,14 @@ function lessonsOf(m){var out=[],PS=m.PS;
   out.push("الدرس العملي: اللي نجح على منصة أعلى، اعمله نفس الشكل على المنصة الأقل، مش محتوى جديد من الصفر.");
   return out}
 function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,today=m.today;
-  var fresh=PS.filter(function(x){return x.as_of===today&&x.views!=null}),totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
+  var lastD=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0],fresh=PS.filter(function(x){return x.as_of===lastD&&x.views!=null}),totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
   var best=fresh.slice().sort(function(a,b){return b.views-a.views})[0],asof=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0];
   var sec=function(ic,t,cap){body.appendChild(el("h2",{class:"sec"},[ico(ic),t]));if(cap)body.appendChild(el("p",{class:"cap",text:cap}))};
   var segs=[["ov","نظرة عامة","grid"],["an","التحليل","trend"],["pr","المشاكل والحلول","help"],["vd","تحليل الفيديوهات","film"],["tp","نصائح وأفكار","trophy"]];
-  var sb=el("div",{class:"segs",role:"tablist"});segs.forEach(function(g){var b=el("button",{type:"button",role:"tab",class:"seg"+(g[0]===DSEG?" on":""),"aria-selected":g[0]===DSEG?"true":"false"},[ico(g[2]),g[1]]);b.addEventListener("click",function(){DSEG=g[0];try{sessionStorage.setItem("fwa_seg",DSEG)}catch(e){}renderDash(body)});sb.appendChild(b)});body.appendChild(sb);
+  var sb=el("div",{class:"segs",role:"tablist"});segs.forEach(function(g){var b=el("button",{type:"button",role:"tab",class:"seg"+(g[0]===DSEG?" on":""),"aria-selected":g[0]===DSEG?"true":"false"},[ico(g[2]),g[1]]);b.addEventListener("click",function(){DSEG=g[0];try{sessionStorage.setItem("fwa_seg",DSEG)}catch(e){}renderDash(body)});sb.appendChild(b)});body.appendChild(sb);setTimeout(function(){var b=sb.querySelector(".seg.on");if(!b)return;var bl=sb.getBoundingClientRect(),r=b.getBoundingClientRect();sb.scrollLeft+=(r.left+r.width/2)-(bl.left+bl.width/2)},0);
   var kp=function(ic,v,l,tx){return el("div",{class:"kpi"},[el("span",{class:"ib"},[ico(ic)]),el("b",{class:tx?"tx":"",text:v}),el("span",{text:l})])};
   if(DSEG==="ov"){
-    body.appendChild(el("div",{class:"kpis"},[kp("eye",nfm(totV),"مشاهدات المنصات المقروءة النهارده"),kp("users",nfm(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة النهارده",1),kp("film",String(m.VS.filter(function(x){return x.plat==="yt"}).length),"فيديوهات يوتيوب مقيسة")]));
+    body.appendChild(el("div",{class:"kpis"},[kp("eye",nfm(totV),"مشاهدات المنصات في آخر قراءة"),kp("users",nfm(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة في آخر قراءة",1),kp("film",String(m.VS.filter(function(x){return x.plat==="yt"}).length),"فيديوهات يوتيوب مقيسة")]));
     sec("grid","المنصات","اضغط على أي منصة لتفاصيلها. الأخضر يعني اتقرأت النهارده.");
     var mx=1;PS.forEach(function(x){if(x.views>mx)mx=x.views});var CODE={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",x2:"X2",th:"TH"};var pg=el("div",{class:"pgrid"});
     PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=x.as_of===today;var f=el("span",{class:"fill "+(isF?"p-"+x.plat:"old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
@@ -266,7 +267,7 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
   if(DSEG==="vd"){sec("film","تحليل كل فيديو","لكل فيديو: أرقامه على كل منصة، والمشاكل اللي فيه، والحلول. الفيديوهات اللي مالهاش مشاكل بتظهر بالملاحظات بس.");
     var vi=videoIssues(m);if(!vi.length)body.appendChild(el("p",{class:"muted",text:"مفيش فيديوهات مقيسة لسه."}));
     vi.forEach(function(V){var o=V.o,c=el("div",{class:"vc"},[el("div",{class:"vh"},[el("b",{text:o.t}),el("span",{class:"hv",text:nfm(o.sum)})])]);
-      var rows=el("div",{class:"vrows"});var mxv=vmax(o);VP.forEach(function(p){var has=o.v.hasOwnProperty(p),v=o.v[p];var r=el("div",{class:"vrow"+(v==null?" na":"")},[el("span",{class:"vl"},[el("i",{class:"dot p-"+p}),document.createTextNode(" "+PNAME[p])]),el("span",{class:"htr"},[el("span",{class:"fill p-"+p})]),el("span",{class:"hv"+(v!=null&&v===mxv&&mxv>0?" best":""),text:v!=null?nfm(v):(has?"لم يُقرأ":"لا يوجد")})]);var f=r.querySelector(".fill");f.style.width=v==null?"0%":Math.max(2,Math.round(v/(mxv||1)*100))+"%";rows.appendChild(r)});
+      var rows=el("div",{class:"vrows"});var mxv=vmax(o);VP.forEach(function(p){var has=o.v.hasOwnProperty(p),v=o.v[p];var r=el("div",{class:"vrow"+(v==null?" na":"")},[el("span",{class:"vl"},[el("i",{class:"dot p-"+p}),document.createTextNode(" "+PSN[p])]),el("span",{class:"htr"},[el("span",{class:"fill p-"+p})]),el("span",{class:"hv"+(v!=null&&v===mxv&&mxv>0?" best":""),text:v!=null?nfm(v):(has?"لم يُقرأ":"لا يوجد")})]);var f=r.querySelector(".fill");f.style.width=v==null?"0%":Math.max(2,Math.round(v/(mxv||1)*100))+"%";rows.appendChild(r)});
       c.appendChild(rows);
       if(!V.L.length)c.appendChild(el("p",{class:"ok",text:"مفيش مشكلة في الأرقام المتاحة. كمّل بنفس الشكل."}));
       V.L.forEach(function(it){var d=el("div",{class:"iss"},[el("div",{class:"ih"},[el("span",{class:"tg2 "+(it.sev>1?"hi":it.sev?"md":"e"),text:it.sev>1?"مهمة":it.sev?"متوسطة":"ملاحظة"}),el("span",{class:"t",text:it.t})]),el("p",{class:"why",text:it.why})]);var ol=el("ol",{class:"fx"});it.fx.forEach(function(f){ol.appendChild(el("li",{text:f}))});d.appendChild(ol);c.appendChild(d)});
