@@ -23,7 +23,23 @@ async function api(path,opt){opt=opt||{};var t=await token();
   return opt.prefer==="return=minimal"?null:r.json()}
 function fmt(d){try{return new Date(d).toLocaleString("ar-EG",{dateStyle:"full",timeStyle:"short",timeZone:"Africa/Cairo"})}catch(e){return d}}
 function hero(t,p){return el("div",{class:"hero"},[el("h1",{text:t}),el("p",{text:p})])}
-function loading(){clear(app);app.appendChild(el("p",{class:"muted",text:"جاري التحميل..."}))}
+function loading(){clear(app);app.appendChild(el("div",{class:"sk h"}));var g=el("div",{class:"cards"});for(var i=0;i<4;i++)g.appendChild(el("div",{class:"sk c"}));app.appendChild(g)}
+var SEEN=false;
+function track(kind,o){try{if(navigator.doNotTrack==="1"||sess()||location.hash==="#/panel")return;o=o||{};
+  var vid=localStorage.getItem("fwa_v");if(!vid){vid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem("fwa_v",vid)}
+  fetch(C.url+"/rest/v1/site_events",{method:"POST",keepalive:true,headers:{apikey:C.key,Authorization:"Bearer "+C.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:kind,path:o.path||null,target:o.target||null,plat:o.plat||null,vid:vid})}).catch(function(){})}catch(e){}}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-pl]");if(a)track("click",{path:(location.hash.replace(/^#/,"")||"/").slice(0,80),target:(a.getAttribute("data-vt")||"").slice(0,120),plat:a.getAttribute("data-pl")})},true);
+function cairoDay(){return new Date().toLocaleDateString("en-CA",{timeZone:"Africa/Cairo"})}
+async function quizCard(){var qs;try{qs=await api("site_quiz?select=*&order=sort,id")}catch(e){return null}
+  if(!qs||!qs.length)return null;var d=cairoDay(),q=qs.filter(function(x){return x.day===d})[0];
+  if(!q){var n=Math.floor(Date.parse(d+"T00:00:00Z")/86400000);q=qs[n%qs.length]}
+  var box=el("div",{class:"quiz"},[el("span",{class:"qt",text:"سؤال اليوم"}),el("p",{class:"qq",text:q.q})]);
+  var ops=el("div",{class:"opts"}),ans=el("div");
+  (q.options||[]).forEach(function(t,i){var b=el("button",{type:"button",class:"opt",text:t});b.addEventListener("click",function(){
+    [].forEach.call(ops.children,function(x,j){x.disabled=true;if(j===q.answer)x.classList.add("ok")});if(i!==q.answer)b.classList.add("bad");
+    clear(ans);var a=el("div",{class:"ans"},[el("b",{text:i===q.answer?"إجابة صح! ":"الإجابة الصح: "+q.options[q.answer]+". "}),document.createTextNode(q.note||"")]);
+    if(q.source_url&&/^https:\/\//.test(q.source_url)){a.appendChild(el("br"));a.appendChild(el("a",{href:q.source_url,target:"_blank",rel:"noopener noreferrer",text:"المصدر: "+(q.source_name||"رابط")}))}ans.appendChild(a)});ops.appendChild(b)});
+  box.appendChild(ops);box.appendChild(ans);return box}
 function fail(){clear(app);app.appendChild(el("p",{class:"err",text:"مقدرناش نحمل البيانات. جرب تعمل تحديث للصفحة."}))}
 function row(n,v,d){var r=el("div",{class:"row"},[el("b",{text:n})]);if(v)r.appendChild(el("span",{class:"v",text:v}));if(d)r.appendChild(el("span",{class:"d",text:d}));return r}
 
@@ -32,24 +48,24 @@ function ytid(u){var m=/^https:\/\/(?:www\.)?(?:youtube\.com\/shorts\/|youtu\.be
 async function home(){loading();
   var posts=[];try{posts=await api("site_posts?select=*&order=sort.desc.nullsfirst,id.desc&limit=6")}catch(e){return fail()}
   clear(app);
-  var h=el("div",{class:"hero"},[el("h1",{text:"هل تعلم؟ معلومة في فيديو قصير"}),el("p",{text:"فيديوهات بالمصري عن حقائق ومعلومات بتفاجئك."}),
+  var h=el("div",{class:"hero big"},[el("span",{class:"logo lg",role:"img","aria-label":"شعار فيد واستفيد"}),el("div",{},[el("h1",{text:"هل تعلم؟ معلومة في فيديو قصير"}),el("p",{text:"فيديوهات بالمصري عن حقائق ومعلومات بتفاجئك."}),
     el("div",{class:"chips"},[el("span",{class:"chip",text:"فيديوهين كل يوم"}),el("span",{class:"chip",text:"1 ظهرًا و9 مساءً بتوقيت مصر"})]),
-    el("div",{class:"cta"},[el("a",{class:"btn",href:"#/videos",text:"شوف المحتوى"}),el("a",{class:"btn light",href:"#/platforms",text:"تابعنا"})])]);
-  app.appendChild(h);
+    el("div",{class:"cta"},[el("a",{class:"btn light",href:"#/videos",text:"شوف المحتوى"}),el("a",{class:"btn",href:"#/platforms",text:"تابعنا"})])])]);
+  app.appendChild(h);var qc=await quizCard();if(qc)app.appendChild(qc);
   app.appendChild(el("h2",{text:"آخر المنشور"}));
   var g=el("div",{class:"cards"});posts.forEach(function(p){g.appendChild(card(p))});app.appendChild(g);
   app.appendChild(el("p",{},[el("a",{href:"#/videos",text:"كل المحتوى"})]));
   app.appendChild(el("h2",{text:"تابعنا على"}));
-  var pl=el("div",{class:"chips plat"});PL.forEach(function(x){pl.appendChild(el("a",{class:"chip link",href:x[1],target:"_blank",rel:"noopener noreferrer",text:x[0]}))});app.appendChild(pl)}
+  var pl=el("div",{class:"plats"});PL.forEach(function(x){pl.appendChild(el("div",{class:"pcard"},[el("b",{text:x[0]}),el("a",{class:"btn sm","data-pl":"profile","data-vt":x[0],href:x[1],target:"_blank",rel:"noopener noreferrer",text:"تابع"})]))});app.appendChild(pl)}
 var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],["ig","إنستجرام"],["fb","فيسبوك"],["x","إكس"],["th","ثريدز"]];
 var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|(?:www\.)?facebook\.com|x\.com|www\.threads\.com)\//;
 function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||p.url);
   var main=null;["yt","ig","fb","x","th","tt1","tt2"].forEach(function(k){if(!main&&L[k]&&OK.test(L[k]))main=L[k]});if(!main&&p.url&&/^https:\/\//.test(p.url))main=p.url;
-  var th=el(main?"a":"div",{class:"thumb"+(id?"":" ph")});if(main){th.setAttribute("href",main);th.setAttribute("target","_blank");th.setAttribute("rel","noopener noreferrer");th.setAttribute("aria-label",p.title)}
+  var th=el(main?"a":"div",{class:"thumb"+(id?"":" ph")});if(main){th.setAttribute("href",main);th.setAttribute("target","_blank");th.setAttribute("rel","noopener noreferrer");th.setAttribute("aria-label",p.title);th.setAttribute("data-pl","main");th.setAttribute("data-vt",p.title)}
   if(id)th.appendChild(el("img",{src:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",alt:"",loading:"lazy"}));else th.appendChild(el("span",{class:"phtxt",text:p.title}));
   if(main)th.appendChild(el("span",{class:"play",text:"\u25B6"}));c.appendChild(th);
   c.appendChild(el("h3",{text:p.title}));if(p.body)c.appendChild(el("p",{text:p.body}));
-  var ch=el("div",{class:"links"});PN.forEach(function(n){if(L[n[0]]&&OK.test(L[n[0]]))ch.appendChild(el("a",{class:"lk",href:L[n[0]],target:"_blank",rel:"noopener noreferrer",text:n[1]}))});
+  var ch=el("div",{class:"links"});PN.forEach(function(n){if(L[n[0]]&&OK.test(L[n[0]]))ch.appendChild(el("a",{class:"lk","data-pl":n[0],"data-vt":p.title,href:L[n[0]],target:"_blank",rel:"noopener noreferrer",text:n[1]}))});
   if(ch.childNodes.length)c.appendChild(ch);return c}
 var ORD="site_posts?select=*&order=sort.desc.nullsfirst,id.desc";
 async function videos(){loading();var posts;try{posts=await api(ORD)}catch(e){return fail()}
@@ -102,7 +118,7 @@ function loginView(msg){clear(app);app.appendChild(hero("لوحة التحكم",
       var j=await r.json();if(!r.ok||!j.access_token){failed();err.textContent="الإيميل أو كلمة السر غلط.";return}
       pw.value="";await mfaStep(j)}catch(e){err.textContent="حصل خطأ في الاتصال."}});
   app.appendChild(f)}
-var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["post","نشر محتوى"]];
+var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["quiz","سؤال اليوم"],["stats","الإحصائيات"],["post","نشر محتوى"]];
 async function panel(tab){
   var tk=await token();if(!tk||aal(tk)!=="aal2")return loginView();
   tab=tab||"log";clear(app);app.appendChild(hero("لوحة التحكم","الحسابات والمهام والمنفذ. بدون أي باسوردات."));
@@ -118,6 +134,22 @@ async function panel(tab){
     if(tab==="accounts"){var a=await api("panel_accounts?select=*&order=sort");var last="";a.forEach(function(x){if(x.grp!==last){last=x.grp;body.appendChild(el("h2",{text:x.grp}))}body.appendChild(row(x.name,x.handle,x.note))});
       body.appendChild(el("p",{class:"note",text:"الأسماء فقط. الباسوردات في الخزنة."}))}
     if(tab==="open"){var o=await api("panel_open?select=*&order=sort");o.forEach(function(x){body.appendChild(row(x.name,"",x.detail))})}
+    if(tab==="quiz"){var qf=el("form",{},[el("label",{text:"السؤال"}),el("input",{name:"q",required:"required",maxlength:"200"}),el("label",{text:"الاختيار 1"}),el("input",{name:"o0",required:"required",maxlength:"80"}),el("label",{text:"الاختيار 2"}),el("input",{name:"o1",required:"required",maxlength:"80"}),el("label",{text:"الاختيار 3"}),el("input",{name:"o2",required:"required",maxlength:"80"}),
+        el("label",{text:"رقم الإجابة الصح"}),el("select",{name:"a"},[el("option",{value:"0",text:"1"}),el("option",{value:"1",text:"2"}),el("option",{value:"2",text:"3"})]),
+        el("label",{text:"توضيح قصير"}),el("input",{name:"n",maxlength:"300"}),el("label",{text:"اسم المصدر"}),el("input",{name:"sn",required:"required",maxlength:"80"}),el("label",{text:"رابط المصدر (https)"}),el("input",{name:"su",required:"required",dir:"ltr"}),
+        el("label",{text:"تاريخ العرض (اختياري)"}),el("input",{name:"d",type:"date",dir:"ltr"}),el("button",{type:"submit",text:"إضافة السؤال"}),el("p",{class:"err",id:"qerr"})]);
+      qf.addEventListener("submit",async function(ev){ev.preventDefault();var u=qf.su.value.trim();if(!/^https:\/\//.test(u)){document.getElementById("qerr").textContent="رابط المصدر لازم يبدأ بـ https";return}
+        try{await api("site_quiz",{method:"POST",prefer:"return=minimal",body:{q:qf.q.value,options:[qf.o0.value,qf.o1.value,qf.o2.value],answer:+qf.a.value,note:qf.n.value||null,source_name:qf.sn.value,source_url:u,day:qf.d.value||null,sort:Date.now()%1000000000}});panel("quiz")}catch(x){document.getElementById("qerr").textContent="تعذر الحفظ."}});
+      body.appendChild(qf);var ql=await api("site_quiz?select=*&order=sort,id");body.appendChild(el("h2",{text:"الأسئلة ("+ql.length+")"}));
+      ql.forEach(function(x){var r=row(x.q,"",x.options[x.answer]+" · "+(x.source_name||"")+(x.day?" · "+x.day:""));var db=el("button",{type:"button",class:"ghost",text:"حذف"});db.addEventListener("click",async function(){if(confirm("حذف السؤال؟")){await api("site_quiz?id=eq."+x.id,{method:"DELETE",prefer:"return=minimal"});panel("quiz")}});r.appendChild(db);body.appendChild(r)})}
+    if(tab==="stats"){var st=await api("rpc/get_stats",{method:"POST",body:{}});var sv=function(a,b){return el("div",{class:"stat"},[el("b",{text:String(b==null?0:b)}),el("span",{text:a})])};
+      var v=st.visitors||{},w=st.views||{};
+      body.appendChild(el("div",{class:"stats"},[sv("زوار اليوم",v.today),sv("زوار 7 أيام",v.d7),sv("زوار 30 يوم",v.d30),sv("مشاهدات صفحات اليوم",w.today),sv("مشاهدات 7 أيام",w.d7),sv("مشاهدات 30 يوم",w.d30)]));
+      var lst=function(t,a,k,n){body.appendChild(el("h2",{text:t}));if(!a||!a.length){body.appendChild(el("p",{class:"muted",text:"لسه مفيش بيانات."}));return}a.forEach(function(x){body.appendChild(row(x[k]||"-",String(x[n])))})};
+      lst("أكتر الصفحات زيارة",st.pages,"p","n");lst("أكتر الفيديوهات ضغطًا",st.videos,"t","n");lst("الضغطات حسب المنصة",st.plats,"p","n");
+      body.appendChild(el("h2",{text:"آخر 14 يوم (زوار)"}));var ds=st.days||[],mx=1;ds.forEach(function(x){if(x.u>mx)mx=x.u});
+      var bars=el("div",{class:"bars"});ds.forEach(function(x){var b=el("div",{class:"bar",title:x.d+": "+x.u});b.style.height=Math.max(2,Math.round(x.u/mx*100))+"%";bars.appendChild(b)});body.appendChild(bars);
+      body.appendChild(el("p",{class:"note",text:"العد مجهول بدون كوكيز. الزائر اللي مفعّل Do Not Track أو مانع التتبع مش بيتعد، وزياراتك وأنت داخل اللوحة مش بتتعد. الأرقام تقريبية."}))}
     if(tab==="post"){var pf=el("form",{},[el("label",{text:"النوع"}),el("select",{name:"k"},[el("option",{value:"fact",text:"معلومة"}),el("option",{value:"video",text:"فيديو"})]),el("label",{text:"العنوان"}),el("input",{name:"t",required:"required"}),el("label",{text:"النص"}),el("textarea",{name:"b",rows:"4"}),el("label",{text:"رابط (https فقط، اختياري)"}),el("input",{name:"u",dir:"ltr"}),el("button",{type:"submit",text:"نشر"}),el("p",{class:"err",id:"perr"})]);
       pf.addEventListener("submit",async function(ev){ev.preventDefault();var u=pf.u.value.trim();if(u&&!/^https:\/\//.test(u)){document.getElementById("perr").textContent="الرابط لازم يبدأ بـ https";return}
         await api("site_posts",{method:"POST",prefer:"return=minimal",body:{kind:pf.k.value,title:pf.t.value,body:pf.b.value||null,url:u||null}});location.hash="#/videos"});body.appendChild(pf)}
@@ -126,7 +158,7 @@ async function panel(tab){
 var routes={"":home,"/":home,"/videos":videos,"/platforms":platforms,"/about":about,"/panel":function(){panel("log")}};
 function route(){var h=location.hash.replace(/^#/,"")||"/";var key=h==="/"?"home":h.slice(1);
   document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-r")===key)});
-  (routes[h]||home)();window.scrollTo(0,0)}
+  (routes[h]||home)();window.scrollTo(0,0);if(h!=="/panel")track("view",{path:(h==="/"?"/":h).slice(0,80)})}
 window.addEventListener("hashchange",route);route();
 setInterval(function(){if(location.hash==="#/panel"&&!sess())route()},30000);
 (function(){var n=0,t=0,b=document.querySelector(".brand");if(!b)return;
