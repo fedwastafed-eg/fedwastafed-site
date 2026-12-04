@@ -79,5 +79,5 @@ function route(){var h=location.hash.replace(/^#/,"")||"/";var key=h==="/"?"home
   (routes[h]||home)();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 (function(){var n=0,t=0,b=document.querySelector(".brand");if(!b)return;
-b.addEventListener("click",function(){var now=Date.now();if(now-t>3000)n=0;t=now;n++;if(n>=5){n=0;location.hash="#/panel"}})})();
+b.addEventListener("click",function(e){var now=Date.now();if(now-t>3000)n=0;t=now;n++;if(n>=5){n=0;e.preventDefault();location.hash="#/panel"}})})();
 })();
