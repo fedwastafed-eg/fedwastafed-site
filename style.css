@@ -46,3 +46,22 @@ footer{text-align:center;color:var(--ink2);padding:20px;border-top:1px solid var
 .play{position:absolute;inset:auto auto 8px 8px;background:rgba(214,32,47,.9);color:#fff;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:14px}
 .qr{width:200px;height:200px;display:block;margin:8px 0;background:#fff}
 @media(max-width:560px){.top{padding:10px 12px}.brand{font-size:19px}nav a{padding:6px 11px;font-size:14px;min-height:36px}.hero{padding:24px 18px}.hero h1{font-size:24px}main{padding:16px 12px 48px}.cards{grid-template-columns:1fr}}
+
+body{font-size:15px;line-height:1.65}
+.hero{padding:26px 22px;margin-bottom:22px}.hero h1{font-size:24px}.hero p{font-size:15px}
+h2{font-size:18px;margin:26px 0 12px}
+main{max-width:980px}
+.cards{gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{padding:12px;display:flex;flex-direction:column;border-radius:16px;box-shadow:0 1px 3px rgba(120,30,40,.08)}
+.card h3{font-size:15px;margin:2px 0 2px}.card p{font-size:13px;margin:0 0 8px}
+.thumb{aspect-ratio:16/10;margin-bottom:10px}
+.thumb.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f7a9ae,#fdf1f1);text-decoration:none}
+.phtxt{color:var(--red);font-weight:600;font-size:15px;padding:12px;text-align:center}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.lk{font-size:12px;text-decoration:none;color:var(--red);border:1px solid var(--red3);background:#fff;border-radius:999px;padding:3px 10px;line-height:1.6}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+button.fl{background:var(--pink);color:var(--ink2);min-height:34px;padding:4px 14px;font-size:13px;border-radius:999px}
+button.fl.on{background:linear-gradient(135deg,#b3202b,var(--red2));color:#fff}
+.btn,button{font-size:14px}.btn.sm{font-size:13px}
+.row{padding:10px 0}.chip{font-size:13px}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:8px}.card h3{font-size:14px}.card p{font-size:12px}.lk{font-size:11px;padding:2px 8px}.hero h1{font-size:21px}}
