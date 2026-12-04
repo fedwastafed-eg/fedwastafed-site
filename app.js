@@ -30,7 +30,6 @@ async function home(){loading();
   var g=el("div",{class:"cards"});posts.forEach(function(p){g.appendChild(card(p))});app.appendChild(g);
   app.appendChild(el("p",{},[el("a",{href:"#/videos",text:"كل المحتوى"})]))}
 function card(p){var c=el("div",{class:"card"},[el("h3",{text:p.title})]);if(p.body)c.appendChild(el("p",{text:p.body}));
-  c.appendChild(el("small",{text:fmt(p.published_at)}));
   if(p.url&&/^https:\/\//.test(p.url)){c.appendChild(el("p",{},[el("a",{href:p.url,target:"_blank",rel:"noopener",text:"افتح"})]))}return c}
 async function videos(){loading();var posts;try{posts=await api("site_posts?select=*&order=published_at.desc")}catch(e){return fail()}
   clear(app);app.appendChild(hero("المحتوى","كل الحقائق والفيديوهات اللي نزلت. الجديد بيتضاف هنا."));
