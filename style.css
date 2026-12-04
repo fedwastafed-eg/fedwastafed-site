@@ -161,3 +161,6 @@ label{font-size:13px;color:var(--ink2)}form{max-width:480px}
 .rk .hv{font-size:14px}
 .kind{margin:22px 0 -4px}
 @media(max-width:600px){.tabs{top:96px}.kpi b{font-size:22px}}
+
+.bd.sch{background:var(--pink);color:var(--red);border:1px solid var(--red3)}
+.wk .cd{display:inline-block}
