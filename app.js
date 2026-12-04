@@ -30,7 +30,7 @@ function row(n,v,d){var r=el("div",{class:"row"},[el("b",{text:n})]);if(v)r.appe
 var PL=[["يوتيوب","https://www.youtube.com/channel/UCR62izgkSqFxdeSN948Io6w"],["تيك توك","https://www.tiktok.com/@fedwastafed_eg"],["إنستجرام","https://www.instagram.com/fedwastafed_eg/"],["فيسبوك","https://www.facebook.com/fedwastafed.eg"],["إكس","https://x.com/fedwastafed_eg"],["ثريدز","https://www.threads.com/@fedwastafed_eg"]];
 function ytid(u){var m=/^https:\/\/(?:www\.)?(?:youtube\.com\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u||"");return m?m[1]:null}
 async function home(){loading();
-  var posts=[];try{posts=await api("site_posts?select=*&order=published_at.desc&limit=6")}catch(e){return fail()}
+  var posts=[];try{posts=await api("site_posts?select=*&order=sort.desc.nullsfirst,id.desc&limit=6")}catch(e){return fail()}
   clear(app);
   var h=el("div",{class:"hero"},[el("h1",{text:"هل تعلم؟ معلومة في فيديو قصير"}),el("p",{text:"فيديوهات بالمصري عن حقائق ومعلومات بتفاجئك."}),
     el("div",{class:"chips"},[el("span",{class:"chip",text:"فيديوهين كل يوم"}),el("span",{class:"chip",text:"1 ظهرًا و9 مساءً بتوقيت مصر"})]),
@@ -41,13 +41,23 @@ async function home(){loading();
   app.appendChild(el("p",{},[el("a",{href:"#/videos",text:"كل المحتوى"})]));
   app.appendChild(el("h2",{text:"تابعنا على"}));
   var pl=el("div",{class:"chips plat"});PL.forEach(function(x){pl.appendChild(el("a",{class:"chip link",href:x[1],target:"_blank",rel:"noopener noreferrer",text:x[0]}))});app.appendChild(pl)}
-function card(p){var c=el("div",{class:"card"});var id=ytid(p.url);
-  if(id){c.appendChild(el("a",{class:"thumb",href:p.url,target:"_blank",rel:"noopener noreferrer","aria-label":p.title},[el("img",{src:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",alt:"",loading:"lazy"}),el("span",{class:"play",text:"\u25B6"})]))}
+var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],["ig","إنستجرام"],["fb","فيسبوك"],["x","إكس"],["th","ثريدز"]];
+var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|www\.facebook\.com|x\.com|www\.threads\.com)\//;
+function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||p.url);
+  var main=null;["yt","ig","fb","x","th","tt1","tt2"].forEach(function(k){if(!main&&L[k]&&OK.test(L[k]))main=L[k]});if(!main&&p.url&&/^https:\/\//.test(p.url))main=p.url;
+  var th=el(main?"a":"div",{class:"thumb"+(id?"":" ph")});if(main){th.setAttribute("href",main);th.setAttribute("target","_blank");th.setAttribute("rel","noopener noreferrer");th.setAttribute("aria-label",p.title)}
+  if(id)th.appendChild(el("img",{src:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",alt:"",loading:"lazy"}));else th.appendChild(el("span",{class:"phtxt",text:p.title}));
+  if(main)th.appendChild(el("span",{class:"play",text:"\u25B6"}));c.appendChild(th);
   c.appendChild(el("h3",{text:p.title}));if(p.body)c.appendChild(el("p",{text:p.body}));
-  if(p.url&&/^https:\/\//.test(p.url)){c.appendChild(el("p",{},[el("a",{class:"btn sm",href:p.url,target:"_blank",rel:"noopener noreferrer",text:id?"شاهد على يوتيوب":"افتح"})]))}return c}
-async function videos(){loading();var posts;try{posts=await api("site_posts?select=*&order=published_at.desc")}catch(e){return fail()}
-  clear(app);app.appendChild(hero("المحتوى","كل الحقائق والفيديوهات اللي نزلت. الجديد بيتضاف هنا."));
-  var g=el("div",{class:"cards"});posts.forEach(function(p){g.appendChild(card(p))});app.appendChild(g)}
+  var ch=el("div",{class:"links"});PN.forEach(function(n){if(L[n[0]]&&OK.test(L[n[0]]))ch.appendChild(el("a",{class:"lk",href:L[n[0]],target:"_blank",rel:"noopener noreferrer",text:n[1]}))});
+  if(ch.childNodes.length)c.appendChild(ch);return c}
+var ORD="site_posts?select=*&order=sort.desc.nullsfirst,id.desc";
+async function videos(){loading();var posts;try{posts=await api(ORD)}catch(e){return fail()}
+  clear(app);app.appendChild(hero("المحتوى","كل فيديو بيفتح على المنصة نفسها. اختار المنصة اللي تحبها."));
+  var bar=el("div",{class:"filters"}),g=el("div",{class:"cards"});
+  function show(k){g.textContent="";posts.filter(function(p){return !k||(p.links&&p.links[k])}).forEach(function(p){g.appendChild(card(p))});[].forEach.call(bar.children,function(b){b.classList.toggle("on",b.getAttribute("data-k")===(k||""))})}
+  [["","الكل"]].concat(PN).forEach(function(n){var b=el("button",{type:"button",class:"fl","data-k":n[0],text:n[1]});b.addEventListener("click",function(){show(n[0])});bar.appendChild(b)});
+  app.appendChild(bar);app.appendChild(g);show("")}
 async function platforms(){loading();var ps;try{ps=await api("site_platforms?select=*&order=sort")}catch(e){return fail()}
   clear(app);app.appendChild(hero("منصاتنا","تابعنا في أي مكان."));
   ps.forEach(function(p){var r=row(p.name,p.handle);if(p.url&&/^https:\/\//.test(p.url)){r.appendChild(el("a",{class:"btn sm",href:p.url,target:"_blank",rel:"noopener noreferrer",text:"افتح الصفحة"}))}app.appendChild(r)});
