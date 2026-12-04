@@ -22,7 +22,7 @@ async function api(path,opt){opt=opt||{};var t=await token();
   if(!r.ok)throw new Error("HTTP "+r.status);
   return opt.prefer==="return=minimal"?null:r.json()}
 var NS="http://www.w3.org/2000/svg";
-var ICONS={sun:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z|M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2|M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M23 21v-2a4 4 0 0 0-3-3.9|M16 3.1a4 4 0 0 1 0 7.8",trophy:"M8 21h8M12 17v4|M7 4h10v5a5 5 0 0 1-10 0z|M17 5h3v2a3 3 0 0 1-3 3|M7 5H4v2a3 3 0 0 0 3 3",film:"M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z|M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5",clock:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|M12 6v6l4 2",file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M16 13H8M16 17H8M10 9H8",repeat:"M17 1l4 4-4 4|M3 11V9a4 4 0 0 1 4-4h14|M7 23l-4-4 4-4|M21 13v2a4 4 0 0 1-4 4H3",inbox:"M22 12h-6l-2 3h-4l-2-3H2|M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z",help:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3|M12 17h.01",brief:"M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z|M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",grid:"M3 3h7v7H3z|M14 3h7v7h-7z|M14 14h7v7h-7z|M3 14h7v7H3z",trend:"M23 6l-9.5 9.5-5-5L1 18|M17 6h6v6",edit:"M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",check:"M20 6L9 17l-5-5",refresh:"M23 4v6h-6|M1 20v-6h6|M3.5 9a9 9 0 0 1 14.9-3.4L23 10|M1 14l4.6 4.4A9 9 0 0 0 20.5 15",link:"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7|M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4|M16 17l5-5-5-5|M21 12H9"};
+var ICONS={sun:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z|M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2|M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M23 21v-2a4 4 0 0 0-3-3.9|M16 3.1a4 4 0 0 1 0 7.8",trophy:"M8 21h8M12 17v4|M7 4h10v5a5 5 0 0 1-10 0z|M17 5h3v2a3 3 0 0 1-3 3|M7 5H4v2a3 3 0 0 0 3 3",film:"M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z|M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5",clock:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|M12 6v6l4 2",file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M16 13H8M16 17H8M10 9H8",repeat:"M17 1l4 4-4 4|M3 11V9a4 4 0 0 1 4-4h14|M7 23l-4-4 4-4|M21 13v2a4 4 0 0 1-4 4H3",inbox:"M22 12h-6l-2 3h-4l-2-3H2|M5.5 5.1L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z",help:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3|M12 17h.01",brief:"M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z|M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16",grid:"M3 3h7v7H3z|M14 3h7v7h-7z|M14 14h7v7h-7z|M3 14h7v7H3z",trend:"M23 6l-9.5 9.5-5-5L1 18|M17 6h6v6",edit:"M12 20h9|M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",check:"M20 6L9 17l-5-5",refresh:"M23 4v6h-6|M1 20v-6h6|M3.5 9a9 9 0 0 1 14.9-3.4L23 10|M1 14l4.6 4.4A9 9 0 0 0 20.5 15",link:"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7|M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",chev:"M6 9l6 6 6-6",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4|M16 17l5-5-5-5|M21 12H9"};
 function ico(n){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("class","ico");s.setAttribute("aria-hidden","true");(ICONS[n]||"").split("|").forEach(function(d){var p=document.createElementNS(NS,"path");p.setAttribute("d",d);s.appendChild(p)});return s}
 function theme(){var t=null;try{t=localStorage.getItem("fwa_theme")}catch(e){}return t==="dark"?"dark":"light"}
 function applyTheme(t){document.documentElement.setAttribute("data-theme",t);var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content",t==="dark"?"#2a1015":"#b3202b");var b=document.getElementById("theme");if(b){while(b.firstChild)b.removeChild(b.firstChild);b.appendChild(ico(t==="dark"?"sun":"moon"));b.setAttribute("aria-label",t==="dark"?"التبديل للوضع الفاتح":"التبديل للوضع الداكن");b.setAttribute("title",t==="dark"?"الوضع الفاتح":"الوضع الداكن")}}
@@ -141,6 +141,123 @@ function cdTick(){var ns=document.querySelectorAll(".cd");if(!ns.length){clearIn
     else{var r=nextIn(src);n.textContent=clock(r[0])+" · "+t12(r[1]);n.classList.toggle("soon",r[0]<600)}})}
 function cdStart(){cdTick();if(!TICK)TICK=setInterval(cdTick,1000)}
 var tabs=[["log","سجل المنفذ","file"],["tasks","المهام الدورية","repeat"],["accounts","الحسابات","users"],["open","المعلّق","inbox"],["quiz","سؤال اليوم","help"],["work","شغل المساعد","brief"],["dash","لوحة الأرقام","grid"],["stats","الإحصائيات","trend"],["post","نشر محتوى","edit"]];
+var DATA=null,DSEG="ov",OPENP={};
+try{DSEG=sessionStorage.getItem("fwa_seg")||"ov";OPENP=JSON.parse(sessionStorage.getItem("fwa_openp")||"{}")}catch(e){}
+var PURL={yt:"https://www.youtube.com/channel/UCR62izgkSqFxdeSN948Io6w",tt1:"https://www.tiktok.com/@fedwastafed.eg",tt2:"https://www.tiktok.com/@fedwastafed_eg",fb:"https://www.facebook.com/fedwastafed.eg",ig:"https://www.instagram.com/fedwastafed_eg/",x:"https://x.com/fedwastafed_eg",th:"https://www.threads.com/@fedwastafed_eg"};
+var PNAME={yt:"يوتيوب",tt1:"تيك توك القديم",tt2:"تيك توك الجديد",fb:"فيسبوك",ig:"إنستجرام",x:"إكس",th:"ثريدز"};
+var TIPS=[["كل المنصات","أول ثانيتين هم الفرصة: افتح بحقيقة صادمة أو رقم، وسيب الشرح بعدها."],["كل المنصات","اختم كل فيديو بسؤال بسيط يخلي الناس تعلّق، وردّ على كل تعليق في أول ساعة."],["كل المنصات","نداء المتابعة في آخر الفيديو وفي الكابشن: \"تابعنا لنستفيد من بعضنا\"."],["كل المنصات","انشر في مواعيد ثابتة (1 ظهرًا و9 مساءً) عشان الناس تتعوّد تستناك."],["كل المنصات","كرّر الشكل اللي نجح: عناوين بتبدأ بـ \"تعرف؟\" أو \"حد قالك؟\" وصور حقيقية."],["يوتيوب","قول \"اشترك\" بصوتك جوه الفيديو وثبّت تعليق فيه رابط الفيديو اللي بعده."],["تيك توك","راجع الأرقام بعد 7 أيام من النشر قبل ما تحكم على الفيديو، والنشر المنتظم أهم من فيديو واحد."],["إنستجرام","استخدم الستوريز لإعادة نشر الريل وادعُ الناس يتابعوا من البروفايل."],["إكس وثريدز","هاشتاجين أو تلاتة بس، وبوست الفيديو معاه رد بالمصدر."],["كل المنصات","لو الاحتفاظ ضعيف جرّب نفس المعلومة في ريل 15 ثانية."],["كل المنصات","كل أسبوع قارن أفضل 3 فيديوهات بأسوأ 3 وكرّر اللي نجح."],["انتشار","حط نفس الفيديو على كل المنصات، لأن نفس الفيديو أعطى أرقام مختلفة جدًا من منصة للتانية."]];
+var IDEAS=[["أغرب 3 حقائق عن مصر القديمة","قائمة قصيرة سهلة المشاركة."],["اتخيل الرقم ده","افتتاحية برقم صادم في أول ثانية، بعدها الشرح."],["صح ولا غلط؟","تصحيح معلومة شائعة، وبيشجع على التعليق."],["مصر مقابل العالم","حقيقة معروفة محليًا ومقارنتها ببلد تاني."],["حقائق جسم الإنسان والنوم","موضوع بيهم الكل وسهل الرسم."],["ليه الكلمة دي اسمها كده؟","أصول كلمات، على نمط غوغل وجوجل."],["سؤال في آخر كل فيديو","بدل السطر العام، لزيادة التعليقات."],["ريل 15 ثانية","لو الاحتفاظ ضعيف، فيديو أقصر يرفع نسبة اللي يكمل."]];
+var PLFLOW={yt:"مشاهدات الفيديو في تبويب الفيديوهات أو Shorts.",tt1:"مشاهدات كل فيديو من البروفايل.",tt2:"مشاهدات كل فيديو من البروفايل.",fb:"تبويب الريلز بيعرض المشاهدات بالترتيب من غير عنوان.",ig:"شبكة الريلز بالترتيب من غير رقم لكل ريل.",x:"العدّاد تحت كل بوست.",th:"لوحة التحليلات 30 يوم."};
+function nfm(n){return n==null?"-":Number(n).toLocaleString("en-US")}
+function dashModel(ds){var PS=ds.filter(function(x){return x.kind==="plat"}),VS=ds.filter(function(x){return x.kind==="video"}),today=cairoDay(),by={};
+  VS.forEach(function(v){var o=by[v.key]||(by[v.key]={t:v.title,k:v.key,v:{}});o.v[v.plat]=v.views});
+  var vids=Object.keys(by).map(function(k){var o=by[k],sum=0,n=0;["yt","tt1","tt2"].forEach(function(p){if(o.v[p]!=null){sum+=o.v[p];n++}});o.sum=sum;o.n=n;return o});
+  return{PS:PS,VS:VS,today:today,vids:vids}}
+function analysisOf(m){var out=[],PS=m.PS,tv=0;PS.forEach(function(x){if(x.views!=null)tv+=x.views});
+  var byV=PS.filter(function(x){return x.views!=null}).sort(function(a,b){return b.views-a.views});
+  if(byV.length&&tv>0)out.push(["مقاس",byV[0].title+" أعلى منصة بـ "+nfm(byV[0].views)+" مشاهدة ("+Math.round(byV[0].views/tv*100)+"% من مجموع المشاهدات "+nfm(tv)+" على آخر قراءة لكل منصة)."]);
+  var byF=PS.filter(function(x){return x.followers!=null}).sort(function(a,b){return b.followers-a.followers});
+  if(byF.length>1)out.push(["مقاس","أعلى متابعين: "+byF[0].title+" ("+nfm(byF[0].followers)+")، وأقلهم: "+byF[byF.length-1].title+" ("+nfm(byF[byF.length-1].followers)+")."]);
+  var pp=PS.filter(function(x){return x.views!=null&&x.items>0}).map(function(x){return{t:x.title,r:Math.round(x.views/x.items)}}).sort(function(a,b){return b.r-a.r});
+  if(pp.length>1)out.push(["مقاس","متوسط المشاهدات للمنشور الواحد: الأعلى "+pp[0].t+" ("+nfm(pp[0].r)+")، والأقل "+pp[pp.length-1].t+" ("+nfm(pp[pp.length-1].r)+")."]);
+  var yt=PS.filter(function(x){return x.plat==="yt"})[0];
+  if(yt&&yt.views&&yt.followers>0&&yt.views/yt.followers>100)out.push(["تقدير","يوتيوب فيه "+nfm(yt.views)+" مشاهدة مقابل "+nfm(yt.followers)+" مشترك فقط، يعني ناس كتير بتشوف ومش بتشترك."]);
+  var div=m.vids.filter(function(o){var a=[];["yt","tt1","tt2"].forEach(function(p){if(o.v[p]!=null)a.push(o.v[p])});return a.length>1&&Math.min.apply(null,a)>0&&Math.max.apply(null,a)/Math.min.apply(null,a)>=5}).sort(function(a,b){return b.sum-a.sum}).slice(0,2);
+  div.forEach(function(o){var best=null,low=null;["yt","tt1","tt2"].forEach(function(p){var v=o.v[p];if(v==null)return;if(!best||v>o.v[best])best=p;if(!low||v<o.v[low])low=p});out.push(["مقاس","فيديو \""+o.t+"\": "+nfm(o.v[best])+" على "+PNAME[best]+" مقابل "+nfm(o.v[low])+" على "+PNAME[low]+". نفس الفيديو، أرقام مختلفة جدًا."])});
+  var x=PS.filter(function(p){return p.plat==="x"})[0];
+  if(x&&x.views!=null)out.push(["مقاس","إكس: "+nfm(x.views)+" مشاهدة على "+nfm(x.items)+" بوست (من العدّاد تحت كل بوست)."]);
+  if(m.vids.length<15)out.push(["تقدير","عدد الفيديوهات المقيسة "+m.vids.length+" فقط، فأي ترتيب مبدئي لحد ما نوصل لعينة أكبر."]);
+  return out}
+function platIssues(m){var out=[],PS=m.PS,T=m.today,best=0;
+  PS.forEach(function(x){if(x.views!=null&&x.items>0&&x.views/x.items>best)best=x.views/x.items});
+  PS.forEach(function(x){var L=[],n=x.title,p=x.plat;
+    if(x.followers!=null&&x.followers<=5)L.push({sev:2,t:"متابعين شبه صفر ("+nfm(x.followers)+")",why:"الناس بتشوف الفيديو وتمشي، مفيش سبب يخليها تفضل.",fx:["نداء متابعة بصوتك في آخر 3 ثواني من الفيديو، مش بس في الوصف.","سؤال في آخر الفيديو يخلي الناس تعلّق، وردّ على كل تعليق في أول ساعة.","ثبّت تعليق أول فيه سبب المتابعة (مثال: \"كل يوم معلومة في 30 ثانية\").","لو المنصة فيها ستوريز، انشر ستوري يومية فيها وراء الكواليس + رابط الفيديو."]});
+    if(x.views!=null&&x.followers>0&&x.views/x.followers>100)L.push({sev:1,t:nfm(x.views)+" مشاهدة مقابل "+nfm(x.followers)+" متابع فقط",why:"المحتوى بيوصل لناس أكتر بكتير من عدد اللي بيتابعوا، يعني المشكلة في طلب المتابعة مش في المحتوى.",fx:["قول \"اشترك/تابعنا\" بصوتك جوه الفيديو، مش في الكابشن بس.","اعمل سلسلة: كل فيديو يقول إن اللي بعده موجود، والناس تتابع عشان تكمّل.","شاشة نهاية أو آخر 3 ثواني فيها الفيديو اللي بعده + زر الاشتراك.","ثبّت تعليق فيه رابط الحساب وسبب المتابعة."]});
+    if(x.views==null)L.push({sev:1,t:"رقم المشاهدات مش مقروء",why:"المنصة مش بتعرض الرقم على الويب بشكل مباشر.",fx:["اقراها يدويًا كل يوم 11:30 م من "+PLFLOW[p],"لو الرقم مش ظاهر خالص، افتح تحليلات المنصة (Insights) وسجّل الرقم مع التاريخ.","لو مش متاح بأي طريقة، سيب الخانة \"-\" ومتكتبش رقم تقديري."]});
+    if(x.as_of&&x.as_of<T){var d=Math.round((Date.parse(T)-Date.parse(x.as_of))/86400000);if(d>=1)L.push({sev:d>=2?2:1,t:"القراءة قديمة (من "+x.as_of+")",why:"الرقم اللي في الجدول مش بتاع النهارده، فأي مقارنة بيه مش دقيقة.",fx:["القراءة اليومية 11:30 م بتحدّث الرقم لوحدها.","لو المنصة رفضت الدخول، سجّل السبب في تبويب الشغل وكرر المحاولة بعد ساعة.","متقارنش منصة قراءتها قديمة بمنصة متقراة النهارده في التحليل."]});}
+    if(x.views!=null&&x.items>0&&best>0&&x.views/x.items<best*0.2)L.push({sev:1,t:"متوسط المنشور "+nfm(Math.round(x.views/x.items))+" مشاهدة، أقل بكتير من أحسن منصة ("+nfm(Math.round(best))+")",why:"نفس نوع المحتوى بياخد توزيع أقل على المنصة دي.",fx:["أعد نشر نفس الفيديو بعنوان أقوى وأول ثانيتين مختلفين.","جرّب وقت نشر تاني (1 ظهرًا أو 9 مساءً) وقارن بعد 7 أيام.","قصّر الفيديو لـ15 ثانية لو نسبة اللي بيكمّلوا ضعيفة.","غيّر الغلاف: صورة حقيقية أوضح بدل رسمة."]});
+    if(x.items===0)L.push({sev:1,t:"مفيش منشورات",why:"المنصة فاضية، فمفيش أرقام تتحسن.",fx:["انشر أول فيديو (نفس المحتوى اللي نجح على المنصة الأعلى).","لو المنصة مش هتشتغل عليها، اركنها وشيلها من قايمة المنصات النشطة."]});
+    if(p==="fb")L.push({sev:0,t:"الريلز مش مربوطة بعنوان",why:"تبويب الريلز بيعرض المشاهدات بالترتيب من غير عنوان، فالرقم مش معروف لفيديو إيه.",fx:["افتح تبويب الريلز وسجّل الأرقام بالترتيب من الأحدث، وبعدها اربطها بالعناوين.","استخدم Page Insights (مشاهدة لكل ريل) لو الحساب مسموح له.","سجّل ملاحظة إن الترتيب تقديري لحد ما الأرقام الرسمية تبان."]});
+    if(p==="ig")L.push({sev:0,t:"الرقم لكل ريل مش ظاهر على الويب",why:"الإنستجرام بيعرض الشبكة من غير مشاهدات لكل ريل.",fx:["افتح تحليلات المنشور من التطبيق وسجّل مشاهدات كل ريل.","اربط الأرقام بترتيب الشبكة (الأحدث الأول) واكتب إن الربط تقديري.","ركّز على متوسط المنشور بدل رقم كل ريل لحد ما الأرقام الدقيقة تبان."]});
+    if(p==="x")L.push({sev:0,t:"مشاهدات البوستات مش في مكان واحد",why:"إكس مش بيعرض مجموع مشاهدات للحساب، الرقم لازم يتجمع من العدّاد تحت كل بوست.",fx:["اجمع العدّاد تحت كل بوست يدويًا وسجّل المجموع مع التاريخ.","استخدم تحليلات إكس لو الحساب عنده وصول ليها.","لو البوستات كتير، اجمع آخر 20 بوست بس واكتب إنه مجموع جزئي."]});
+    if(p==="th")L.push({sev:0,t:"مشاهدات كل بوست مش على الويب",why:"ثريدز بيعرض تحليلات 30 يوم بس، مش رقم لكل بوست.",fx:["استخدم لوحة التحليلات داخل التطبيق وسجّل المشاهدات والمشاهدين.","قارن شهر بشهر بدل بوست ببوست.","لو احتجت رقم لكل بوست، انشره كـ بوست واحد وسجّل التفاعلات."]});
+    if(p==="tt1")L.push({sev:0,t:"الحساب القديم ثابت",why:"نفس المحتوى على الحساب الجديد بياخد أرقام أعلى في آخر الفيديوهات.",fx:["ركّز النشر على الحساب اللي بيكسب، وسيب القديم كأرشيف.","لو هتكمل عليه، انشر نفس الفيديو بعنوان مختلف وجرّب بعد 7 أيام.","راجع إعدادات الحساب (منطقة، لغة، عمر الحساب) قبل ما تحكم."]});
+    if(p==="yt")L.push({sev:0,t:"مشاهدات عالية ومشتركين قليلين",why:"يوتيوب بيوزّع الـShorts لناس مش مشتركين، والتحويل للمتابعة ضعيف.",fx:["نداء اشتراك صوتي في الفيديو + شاشة نهاية.","سلسلة مترابطة بأسماء ثابتة (مثال: \"حقيقة في 30 ثانية #12\").","ثبّت تعليق فيه سؤال يخلي الناس ترد.","انشر بلاي ليست واحدة تجمع السلسلة."]});
+    out.push({plat:p,title:n,list:L})});
+  return out}
+function videoIssues(m){var out=[],med={};
+  ["yt","tt1","tt2"].forEach(function(p){var a=m.VS.filter(function(v){return v.plat===p&&v.views!=null}).map(function(v){return v.views}).sort(function(x,y){return x-y});med[p]=a.length?a[Math.floor(a.length/2)]:null});
+  m.vids.slice().sort(function(a,b){return b.sum-a.sum}).forEach(function(o){
+    var L=[],ps=[];["yt","tt1","tt2"].forEach(function(p){if(o.v[p]!=null)ps.push(p)});
+    var mx=null,mn=null;ps.forEach(function(p){if(mx===null||o.v[p]>o.v[mx])mx=p;if(mn===null||o.v[p]<o.v[mn])mn=p});
+    if(ps.length>1&&o.v[mn]>0&&o.v[mx]/o.v[mn]>=5)L.push({sev:2,t:"فرق "+Math.round(o.v[mx]/o.v[mn])+" أضعاف بين "+PNAME[mx]+" و"+PNAME[mn],why:nfm(o.v[mx])+" على "+PNAME[mx]+" مقابل "+nfm(o.v[mn])+" على "+PNAME[mn]+" لنفس الفيديو.",fx:["أعد رفع نفس الفيديو على "+PNAME[mn]+" بعنوان وغلاف مختلفين، وقارن بعد 7 أيام.","افتح الفيديو على "+PNAME[mn]+" في أول ثانية بحركة أو سؤال، مش بمقدمة.","جرّب وقت نشر مختلف على "+PNAME[mn]+" (المنصات بتوزّع حسب نشاط المتابعين).","راجع طول الفيديو ونسبة اللي بيكمّلوا على "+PNAME[mn]+" لو التحليلات متاحة."]});
+    if(ps.length===1)L.push({sev:0,t:"مقيس على منصة واحدة بس",why:"مفيش رقم لنفس الفيديو على المنصات التانية، فمقدرناش نقارن.",fx:["انشر نفس الفيديو على المنصات التانية وسجّل الرقم في القراءة اليومية.","لو اتنشر ومش ظاهر، سجّله يدويًا من تحليلات المنصة."]});
+    var worstPlat=null;ps.forEach(function(p){if(med[p]&&o.v[p]<med[p]*0.3)worstPlat=p});
+    if(worstPlat)L.push({sev:1,t:"أقل من ثلث متوسط "+PNAME[worstPlat]+" ("+nfm(o.v[worstPlat])+" مقابل متوسط "+nfm(med[worstPlat])+")",why:"الفيديو ده أدّى أضعف من عادة المنصة نفسها.",fx:["غيّر أول ثانيتين: ابدأ بالنتيجة أو برقم صادم.","قصّر الفيديو أو زوّد سرعة السرد.","أعد النشر بعنوان على نمط اللي نجح (\"تعرف؟\" / \"حد قالك؟\").","ثبّت تعليق بسؤال في أول دقيقة."]});
+    out.push({o:o,L:L})});
+  return out}
+function lessonsOf(m){var out=[],PS=m.PS;
+  var gaps=0;m.vids.forEach(function(o){var a=[];["yt","tt1","tt2"].forEach(function(p){if(o.v[p]!=null)a.push(o.v[p])});if(a.length>1&&Math.min.apply(null,a)>0&&Math.max.apply(null,a)/Math.min.apply(null,a)>=5)gaps++});
+  if(gaps)out.push("نفس الفيديو بيعمل أرقام مختلفة جدًا حسب المنصة ("+gaps+" فيديو فرقه 5 أضعاف أو أكتر). المشكلة في التوزيع والمنصة، مش في المعلومة.");
+  var low=PS.filter(function(x){return x.followers!=null&&x.followers<=5}).length;
+  if(low)out.push(low+" منصة من "+PS.length+" عندها 5 متابعين أو أقل. قبل أي حاجة، كل فيديو لازم يطلب المتابعة بصوت عالي وواضح.");
+  var old=PS.filter(function(x){return x.as_of&&x.as_of<m.today}).length;
+  if(old)out.push(old+" منصة قراءتها مش بتاعة النهارده. متقارنش منصة قديمة بمنصة متقراة النهارده.");
+  if(m.vids.length)out.push("العينة "+m.vids.length+" فيديو. أي حكم على \"أحسن فيديو\" لسه مبدئي لحد 15 فيديو.");
+  out.push("الدرس العملي: اللي نجح على منصة أعلى، اعمله نفس الشكل على المنصة الأقل، مش محتوى جديد من الصفر.");
+  return out}
+function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,today=m.today;
+  var fresh=PS.filter(function(x){return x.as_of===today&&x.views!=null}),totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
+  var best=fresh.slice().sort(function(a,b){return b.views-a.views})[0],asof=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0];
+  var sec=function(ic,t,cap){body.appendChild(el("h2",{class:"sec"},[ico(ic),t]));if(cap)body.appendChild(el("p",{class:"cap",text:cap}))};
+  var segs=[["ov","نظرة عامة","grid"],["an","التحليل","trend"],["pr","المشاكل والحلول","help"],["vd","تحليل الفيديوهات","film"],["tp","نصائح وأفكار","trophy"]];
+  var sb=el("div",{class:"segs",role:"tablist"});segs.forEach(function(g){var b=el("button",{type:"button",role:"tab",class:"seg"+(g[0]===DSEG?" on":""),"aria-selected":g[0]===DSEG?"true":"false"},[ico(g[2]),g[1]]);b.addEventListener("click",function(){DSEG=g[0];try{sessionStorage.setItem("fwa_seg",DSEG)}catch(e){}renderDash(body)});sb.appendChild(b)});body.appendChild(sb);
+  var kp=function(ic,v,l,tx){return el("div",{class:"kpi"},[el("span",{class:"ib"},[ico(ic)]),el("b",{class:tx?"tx":"",text:v}),el("span",{text:l})])};
+  if(DSEG==="ov"){
+    body.appendChild(el("div",{class:"kpis"},[kp("eye",nfm(totV),"مشاهدات المنصات المقروءة النهارده"),kp("users",nfm(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة النهارده",1),kp("film",String(m.VS.filter(function(x){return x.plat==="yt"}).length),"فيديوهات يوتيوب مقيسة")]));
+    sec("grid","المنصات","اضغط على أي منصة لتفاصيلها. الأخضر يعني اتقرأت النهارده.");
+    var mx=1;PS.forEach(function(x){if(x.views>mx)mx=x.views});var CODE={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",th:"TH"};var pg=el("div",{class:"pgrid"});
+    PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=x.as_of===today;var f=el("span",{class:"fill"+(isF?"":" old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
+      var mm=function(v,l){return el("div",{},[el("b",{text:v}),el("span",{text:l})])};var isO=!!OPENP[x.plat];
+      var head=el("button",{type:"button",class:"pch","aria-expanded":isO?"true":"false"},[el("span",{class:"pb "+x.plat,text:CODE[x.plat]||"?"}),el("b",{text:x.title}),el("span",{class:"chev"},[ico("chev")])]);
+      var vs=m.VS.filter(function(v){return v.plat===x.plat}).sort(function(a,b){return (b.views||0)-(a.views||0)}),vm=vs.length?Math.max(1,vs[0].views||1):1;
+      var det=el("div",{class:"pdet"},[el("div",{class:"kv"},[["المتابعين",nfm(x.followers)],["المنشورات",nfm(x.items)],["المشاهدات",x.views==null?"-":nfm(x.views)],["متوسط المنشور",x.views!=null&&x.items>0?nfm(Math.round(x.views/x.items)):"-"],["آخر قراءة",x.as_of||"-"]].map(function(r){return el("div",{},[el("span",{text:r[0]}),el("b",{text:r[1]})])}))]);
+      if(vs.length){det.appendChild(el("p",{class:"cap",text:"مشاهدات كل فيديو"}));vs.forEach(function(v){var ff=el("span",{class:"fill"});ff.style.width=Math.max(1,Math.round((v.views||0)/vm*100))+"%";det.appendChild(el("div",{class:"hrow"},[el("span",{class:"hl",text:v.title}),el("span",{class:"htr"},[ff]),el("span",{class:"hv",text:nfm(v.views)})]))})}
+      else det.appendChild(el("p",{class:"cap",text:"مفيش أرقام لكل فيديو على المنصة دي حاليًا."}));
+      if(x.plat==="x")det.appendChild(el("p",{class:"cap",text:"مشاهدات إكس = مجموع العدّاد تحت كل بوست، مش مشاهدات فيديو."}));
+      det.appendChild(el("a",{class:"btn sm",href:PURL[x.plat]||"#",target:"_blank",rel:"noopener noreferrer",text:"افتح الحساب"}));
+      var card=el("div",{class:"pc"+(isF?"":" old")+(isO?" open":"")},[head,el("div",{class:"ms"},[mm(nfm(x.followers),"متابع"),mm(nfm(x.items),x.plat==="x"?"بوست":"منشور"),mm(x.views==null?"-":nfm(x.views),x.plat==="x"?"مشاهدات بوستات":"مشاهدات")]),el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?"اتقرأت النهارده":"قراءة "+(x.as_of||"-")]),det]);
+      head.addEventListener("click",function(){var o=card.classList.toggle("open");head.setAttribute("aria-expanded",o?"true":"false");if(o)OPENP[x.plat]=1;else delete OPENP[x.plat];try{sessionStorage.setItem("fwa_openp",JSON.stringify(OPENP))}catch(e){}});
+      pg.appendChild(card)});body.appendChild(pg);
+    var vids=m.vids.slice().sort(function(a,b){return b.sum-a.sum});sec("trophy","أعلى الفيديوهات","يوتيوب + تيك توك");var vm2=vids.length?Math.max(1,vids[0].sum):1;
+    vids.slice(0,10).forEach(function(o,i){var tr=el("span",{class:"htr"});[["yt","y"],["tt1","t1"],["tt2","t2"]].forEach(function(p){if(o.v[p[0]]){var f=el("span",{class:"fill "+p[1]});f.style.width=(o.v[p[0]]/vm2*100)+"%";tr.appendChild(f)}});
+      body.appendChild(el("div",{class:"rk"},[el("i",{text:String(i+1)}),el("div",{class:"rn"},[el("span",{text:o.t}),tr]),el("span",{class:"hv",text:nfm(o.sum)})]))});
+    body.appendChild(el("p",{class:"legend"},[el("span",{class:"dot y"}),document.createTextNode(" يوتيوب  "),el("span",{class:"dot t1"}),document.createTextNode(" تيك توك القديم  "),el("span",{class:"dot t2"}),document.createTextNode(" تيك توك الجديد")]));
+    sec("film","نفس الفيديو على كل منصة");var mt=el("div",{class:"tbl"});[["الفيديو","يوتيوب","تيك توك القديم","تيك توك الجديد"]].forEach(function(r){var rr=el("div",{class:"tr th c4"});r.forEach(function(c){rr.appendChild(el("span",{text:c}))});mt.appendChild(rr)});
+    vids.forEach(function(o){var rr=el("div",{class:"tr c4"});rr.appendChild(el("span",{text:o.t}));var mxv=Math.max(o.v.yt||0,o.v.tt1||0,o.v.tt2||0);["yt","tt1","tt2"].forEach(function(k){var c=el("span",{text:o.v[k]==null?"-":nfm(o.v[k])});if(o.v[k]!=null&&o.v[k]===mxv&&mxv>0)c.className="best";rr.appendChild(c)});mt.appendChild(rr)});body.appendChild(mt)}
+  if(DSEG==="an"){sec("trend","التحليل","كل رقم هنا من القراءات الحالية في الجدول. \"مقاس\" يعني رقم اتقرأ، و\"تقدير\" يعني استنتاج مني.");
+    var an=analysisOf(m);if(!an.length)body.appendChild(el("p",{class:"muted",text:"لسه مفيش أرقام كفاية للتحليل."}));
+    an.forEach(function(a){body.appendChild(el("div",{class:"ins"},[el("span",{class:"tg2 "+(a[0]==="مقاس"?"m":"e"),text:a[0]}),el("p",{text:a[1]})]))});
+    var vs3=m.vids.filter(function(o){return o.n>0}).sort(function(a,b){return b.sum-a.sum});
+    if(vs3.length>=6){sec("trophy","أفضل 3 وأسوأ 3 فيديوهات","مجموع يوتيوب + تيك توك");var lst=function(t,a){body.appendChild(el("p",{class:"kind",text:t}));a.forEach(function(o,i){body.appendChild(el("div",{class:"rk"},[el("i",{text:String(i+1)}),el("div",{class:"rn"},[el("span",{text:o.t})]),el("span",{class:"hv",text:nfm(o.sum)})]))})};lst("الأفضل",vs3.slice(0,3));lst("الأضعف",vs3.slice(-3).reverse())}
+    sec("edit","دروس للمرة الجاية");lessonsOf(m).forEach(function(t){body.appendChild(el("div",{class:"ins"},[el("p",{text:t})]))})}
+  if(DSEG==="pr"){sec("help","مشاكل كل منصة وحلولها","كل منصة ليها بلوك لوحدها، وكل مشكلة ليها أكتر من حل. المشاكل بتتحسب من الأرقام الحالية.");
+    platIssues(m).forEach(function(P){var blk=el("div",{class:"plat"},[el("h3",{},[el("span",{class:"pb "+P.plat,text:(P.plat||"").toUpperCase()}),el("span",{text:P.title}),el("span",{class:"cnt",text:String(P.list.length)})])]);
+      if(!P.list.length)blk.appendChild(el("div",{class:"iss"},[el("p",{class:"why",text:"مفيش مشكلة واضحة في الأرقام الحالية. كمّل نشر منتظم وراجع بعد أسبوع."})]));
+      P.list.forEach(function(it){var d=el("div",{class:"iss"},[el("div",{class:"ih"},[el("span",{class:"tg2 "+(it.sev>1?"hi":it.sev?"md":"e"),text:it.sev>1?"مهمة":it.sev?"متوسطة":"ملاحظة"}),el("span",{class:"t",text:it.t})]),el("p",{class:"why",text:it.why})]);
+        var ol=el("ol",{class:"fx"});it.fx.forEach(function(f){ol.appendChild(el("li",{text:f}))});d.appendChild(ol);blk.appendChild(d)});
+      body.appendChild(blk)})}
+  if(DSEG==="vd"){sec("film","تحليل كل فيديو","لكل فيديو: أرقامه على كل منصة، والمشاكل اللي فيه، والحلول. الفيديوهات اللي مالهاش مشاكل بتظهر بالملاحظات بس.");
+    var vi=videoIssues(m);if(!vi.length)body.appendChild(el("p",{class:"muted",text:"مفيش فيديوهات مقيسة لسه."}));
+    vi.forEach(function(V){var o=V.o,c=el("div",{class:"vc"},[el("div",{class:"vh"},[el("b",{text:o.t}),el("span",{class:"hv",text:nfm(o.sum)})])]);
+      var rows=el("div",{class:"vrows"});["yt","tt1","tt2"].forEach(function(p){if(o.v[p]==null)return;var mxv=Math.max(o.v.yt||0,o.v.tt1||0,o.v.tt2||0);var r=el("div",{class:"vrow"},[el("span",{class:"vl",text:PNAME[p]}),el("span",{class:"htr"},[el("span",{class:"fill"})]),el("span",{class:"hv"+(o.v[p]===mxv&&mxv>0?" best":""),text:nfm(o.v[p])})]);var f=r.querySelector(".fill");f.style.width=Math.max(2,Math.round(o.v[p]/(mxv||1)*100))+"%";rows.appendChild(r)});
+      c.appendChild(rows);
+      if(!V.L.length)c.appendChild(el("p",{class:"ok",text:"مفيش مشكلة في الأرقام المتاحة. كمّل بنفس الشكل."}));
+      V.L.forEach(function(it){var d=el("div",{class:"iss"},[el("div",{class:"ih"},[el("span",{class:"tg2 "+(it.sev>1?"hi":it.sev?"md":"e"),text:it.sev>1?"مهمة":it.sev?"متوسطة":"ملاحظة"}),el("span",{class:"t",text:it.t})]),el("p",{class:"why",text:it.why})]);var ol=el("ol",{class:"fx"});it.fx.forEach(function(f){ol.appendChild(el("li",{text:f}))});d.appendChild(ol);c.appendChild(d)});
+      body.appendChild(c)})}
+  if(DSEG==="tp"){sec("trophy","نصائح للنمو والانتشار");TIPS.forEach(function(t){body.appendChild(el("div",{class:"ins"},[el("span",{class:"tg2 e",text:t[0]}),el("p",{text:t[1]})]))});
+    sec("edit","أفكار محتوى");IDEAS.forEach(function(t){body.appendChild(el("div",{class:"ins"},[el("b",{text:t[0]}),el("p",{text:t[1]})]))})}
+  body.appendChild(el("p",{class:"note",text:"الأرقام بتتقرأ من حسابات القناة نفسها (آخر قراءة "+(asof||"-")+"). إكس: مجموع العدّاد تحت كل بوست، مش مشاهدات فيديو. الأرقام لقطة وقت القراءة مش لحظية."}))}
 var SH=null,CUR=null,RQ=0;
 function pi(ic,lab,val){return el("div",{class:"pi"},[el("span",{class:"ib"},[ico(ic)]),el("div",{},[el("small",{text:lab}),val])])}
 async function pstripFill(){var m=await meta(),lastAs=null;try{var p0=await api("panel_stats?select=as_of&kind=eq.plat");lastAs=p0.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0]}catch(e){}
@@ -193,36 +310,7 @@ async function fillTab(tab,body){
       cdStart();
       if(nt.length){body.appendChild(el("h2",{text:"حاجات مهمة"}));var ul=el("ul",{class:"nl"});nt.forEach(function(x){ul.appendChild(el("li",{text:x.done}))});body.appendChild(ul)}
       body.appendChild(el("p",{class:"note",text:"آخر تحديث للقائمة: "+(tk2[0]?tk2[0].updated:"-")+". القائمة لقطة بتتحدث لما المساعد يحدّثها، مش لحظية."}))}
-    if(tab==="dash"){var ds=await api("panel_stats?select=*&order=sort");var PS=ds.filter(function(x){return x.kind==="plat"}),VS=ds.filter(function(x){return x.kind==="video"});
-      var nf=function(n){return n==null?"-":Number(n).toLocaleString("en-US")};var today=cairoDay();
-      var sec=function(ic,t,cap){body.appendChild(el("h2",{class:"sec"},[ico(ic),t]));if(cap)body.appendChild(el("p",{class:"cap",text:cap}))};
-      var fresh=PS.filter(function(x){return x.as_of===today&&x.views!=null});var totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
-      var best=fresh.slice().sort(function(a,b){return b.views-a.views})[0];
-      var asof=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0];
-      var kp=function(ic,v,l,tx){return el("div",{class:"kpi"},[el("span",{class:"ib"},[ico(ic)]),el("b",{class:tx?"tx":"",text:v}),el("span",{text:l})])};
-      body.appendChild(el("div",{class:"kpis"},[kp("eye",nf(totV),"مشاهدات المنصات المقروءة النهارده"),kp("users",nf(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة النهارده",1),kp("film",String(VS.filter(function(x){return x.plat==="yt"}).length),"فيديوهات يوتيوب مقيسة")]));
-      sec("grid","المنصات","كل كارت عليه تاريخ قراءته. الأخضر يعني اتقرأ النهارده.");
-      var mx=1;PS.forEach(function(x){if(x.views>mx)mx=x.views});
-      var CODE={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",th:"TH"};
-      var pg=el("div",{class:"pgrid"});
-      PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=x.as_of===today;var f=el("span",{class:"fill"+(isF?"":" old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
-        var m=function(v,l){return el("div",{},[el("b",{text:v}),el("span",{text:l})])};
-        pg.appendChild(el("div",{class:"pc"+(isF?"":" old")},[el("div",{class:"pch"},[el("span",{class:"pb "+x.plat,text:CODE[x.plat]||"?"}),el("b",{text:x.title})]),
-          el("div",{class:"ms"},[m(nf(x.followers),"متابع"),m(nf(x.items),x.plat==="x"?"بوست":"منشور"),m(x.views==null?"-":nf(x.views),x.plat==="x"?"مشاهدات بوستات":"مشاهدات")]),
-          el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?"اتقرأت النهارده":"قراءة "+(x.as_of||"-")])]))});
-      body.appendChild(pg);
-      var by={};VS.forEach(function(v){var o=by[v.key]||(by[v.key]={t:v.title,k:v.key,yt:null,tt1:null,tt2:null});o[v.plat]=v.views});
-      var vids=Object.keys(by).map(function(k){var o=by[k];o.sum=(o.yt||0)+(o.tt1||0)+(o.tt2||0);return o}).sort(function(a,b){return b.sum-a.sum});
-      sec("trophy","أعلى الفيديوهات","يوتيوب + تيك توك");
-      var vm=vids.length?vids[0].sum:1;
-      vids.slice(0,10).forEach(function(o,i){var tr=el("span",{class:"htr"});
-        [["yt","y"],["tt1","t1"],["tt2","t2"]].forEach(function(p){if(o[p[0]]){var f=el("span",{class:"fill "+p[1]});f.style.width=(o[p[0]]/vm*100)+"%";tr.appendChild(f)}});
-        body.appendChild(el("div",{class:"rk"},[el("i",{text:String(i+1)}),el("div",{class:"rn"},[el("span",{text:o.t}),tr]),el("span",{class:"hv",text:nf(o.sum)})]))});
-      body.appendChild(el("p",{class:"legend"},[el("span",{class:"dot y"}),document.createTextNode(" يوتيوب  "),el("span",{class:"dot t1"}),document.createTextNode(" تيك توك القديم  "),el("span",{class:"dot t2"}),document.createTextNode(" تيك توك الجديد")]));
-      sec("film","نفس الفيديو على كل منصة");
-      var mt=el("div",{class:"tbl"});[["الفيديو","يوتيوب","تيك توك القديم","تيك توك الجديد"]].forEach(function(r){var rr=el("div",{class:"tr th c4"});r.forEach(function(c){rr.appendChild(el("span",{text:c}))});mt.appendChild(rr)});
-      vids.forEach(function(o){var rr=el("div",{class:"tr c4"});rr.appendChild(el("span",{text:o.t}));var m=Math.max(o.yt||0,o.tt1||0,o.tt2||0);["yt","tt1","tt2"].forEach(function(k){var c=el("span",{text:o[k]==null?"-":nf(o[k])});if(o[k]!=null&&o[k]===m&&m>0)c.className="best";rr.appendChild(c)});mt.appendChild(rr)});body.appendChild(mt);
-      body.appendChild(el("p",{class:"note",text:"الأرقام بتتقرأ من حسابات القناة نفسها (آخر قراءة "+(asof||"-")+"). إكس: مشاهدات البوستات من العدّاد اللي تحت كل بوست، مش مشاهدات الفيديو. الأرقام لقطة وقت القراءة مش لحظية."}))}
+    if(tab==="dash"){DATA=await api("panel_stats?select=*&order=sort");renderDash(body)}
     if(tab==="quiz"){var qf=el("form",{},[el("label",{text:"السؤال"}),el("input",{name:"q",required:"required",maxlength:"200"}),el("label",{text:"الاختيار 1"}),el("input",{name:"o0",required:"required",maxlength:"80"}),el("label",{text:"الاختيار 2"}),el("input",{name:"o1",required:"required",maxlength:"80"}),el("label",{text:"الاختيار 3"}),el("input",{name:"o2",required:"required",maxlength:"80"}),
         el("label",{text:"رقم الإجابة الصح"}),el("select",{name:"a"},[el("option",{value:"0",text:"1"}),el("option",{value:"1",text:"2"}),el("option",{value:"2",text:"3"})]),
         el("label",{text:"توضيح قصير"}),el("input",{name:"n",maxlength:"300"}),el("label",{text:"اسم المصدر"}),el("input",{name:"sn",required:"required",maxlength:"80"}),el("label",{text:"رابط المصدر (https)"}),el("input",{name:"su",required:"required",dir:"ltr"}),
