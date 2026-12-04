@@ -86,3 +86,15 @@ label{font-size:13px;color:var(--ink2)}form{max-width:480px}
 .copy{margin:0;font-size:12px;opacity:.7;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
 @media(max-width:600px){.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:7px}.card h3{font-size:13.5px}.card p{font-size:12px}.lk{font-size:11px;padding:1px 8px}.hero,.hero.big{padding:22px 18px}.hero.big{flex-direction:column;align-items:flex-start;gap:12px}.hero h1{font-size:22px}.logo.lg{width:72px;height:72px}.brand{font-size:17px}nav a{padding:5px 11px;font-size:13px}.quiz .qq{font-size:16px}main{padding:16px 12px 44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.hrow{display:grid;grid-template-columns:minmax(90px,170px) 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hv{direction:ltr;font-weight:700;color:var(--red);min-width:52px;text-align:end}
+.htr{display:flex;height:14px;background:var(--pink);border-radius:8px;overflow:hidden}
+.fill{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2))}.fill.old{background:repeating-linear-gradient(45deg,var(--red3),var(--red3) 6px,#fbd3d6 6px,#fbd3d6 12px)}
+.fill.y{background:#d92d3a}.fill.t1{background:#1c2f6b}.fill.t2{background:#2fb6a9}
+.tag{grid-column:1/-1;font-size:11px;color:var(--ink2);margin-top:-4px}
+.legend{font-size:12px;color:var(--ink2)}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-inline-start:6px}.dot.y{background:#d92d3a}.dot.t1{background:#1c2f6b}.dot.t2{background:#2fb6a9}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0 12px;font-size:13px}
+.tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}.tr:first-child{border-top:0}.tr.c4{grid-template-columns:2fr 1fr 1fr 1fr}
+.tr.th{background:var(--pink);font-weight:700;color:var(--ink2)}.tr span:not(:first-child){direction:ltr;text-align:end}.best{color:var(--red);font-weight:800}
+@media(max-width:600px){.tr{font-size:12px;padding:7px 8px}.hrow{grid-template-columns:90px 1fr auto}}
