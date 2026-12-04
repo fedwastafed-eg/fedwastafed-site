@@ -76,7 +76,7 @@ async function mfaStep(j){var tok=j.access_token,factors=((j.user&&j.user.factor
   var en=await auth("factors",tok,"POST",{factor_type:"totp",friendly_name:"owner-"+Date.now(),issuer:"fedwastafed"});
   if(!en.ok||!en.j.totp){return loginView("تعذر إعداد التحقق بخطوتين.")}
   var q=en.j.totp.qr_code,sec=en.j.totp.secret,fid=en.j.id;
-  var img=el("img",{class:"qr",alt:"QR",src:q});
+  var m=/<svg[\s\S]*<\/svg>/.exec(q||"");var img=el("img",{class:"qr",alt:"QR",src:m?"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(m[0]):q});
   return codeForm("إعداد التحقق بخطوتين","امسح الكود بتطبيق مصادقة (Google Authenticator أو غيره) ثم اكتب الكود اللي هيظهر.",[img,el("p",{class:"note",dir:"ltr",text:sec})],async function(code){
     var ch=await auth("factors/"+fid+"/challenge",tok);if(!ch.ok)return"تعذر بدء التحقق.";
     var v=await auth("factors/"+fid+"/verify",tok,"POST",{challenge_id:ch.j.id,code:code});if(!v.ok||!v.j.access_token)return"الكود غلط.";
