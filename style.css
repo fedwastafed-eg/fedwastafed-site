@@ -237,3 +237,6 @@ html{scrollbar-gutter:stable}
 @media(max-width:420px){.vcells{grid-template-columns:repeat(4,minmax(0,1fr))}.vrow{grid-template-columns:96px 1fr 54px}}
 .segs{overflow-x:auto;scrollbar-width:none;padding-inline:8px;scroll-padding-inline:8px}.segs::-webkit-scrollbar{display:none}.seg{flex:none;white-space:nowrap}
 .vrow{grid-template-columns:116px 1fr 56px}.vrow .vl{white-space:nowrap;font-size:12px}
+.vgt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vg .vrows{margin:2px 0 0}
+.vrow .fill{display:block;height:100%;border-radius:999px}
