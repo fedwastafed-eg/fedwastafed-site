@@ -57,7 +57,7 @@ function row(n,v,d){var r=el("div",{class:"row"},[el("b",{text:n})]);if(v)r.appe
 var PL=[["يوتيوب","https://www.youtube.com/channel/UCR62izgkSqFxdeSN948Io6w"],["تيك توك","https://www.tiktok.com/@fedwastafed_eg"],["إنستجرام","https://www.instagram.com/fedwastafed_eg/"],["فيسبوك","https://www.facebook.com/fedwastafed.eg"],["إكس","https://x.com/fedwastafed_eg"],["إكس 2","https://x.com/fedwastafedeg1"],["ثريدز","https://www.threads.com/@fedwastafed_eg"]];
 function ytid(u){var m=/^https:\/\/(?:www\.)?(?:youtube\.com\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u||"");return m?m[1]:null}
 async function home(){loading();
-  var posts=[];try{posts=await api("site_posts?select=*&order=sort.desc.nullsfirst,id.desc&limit=6")}catch(e){return fail()}
+  var posts=[];try{posts=await api("site_posts?select=*&kind=neq.hidden&order=sort.desc.nullsfirst,id.desc&limit=6")}catch(e){return fail()}
   clear(app);
   var h=el("div",{class:"hero big"},[el("span",{class:"logo lg",role:"img","aria-label":"شعار فيد واستفيد"}),el("div",{},[el("h1",{text:"هل تعلم؟ معلومة في فيديو قصير"}),el("p",{text:"فيديوهات بالمصري عن حقائق ومعلومات بتفاجئك."}),
     el("div",{class:"chips"},[el("span",{class:"chip",text:"فيديوهين كل يوم"}),el("span",{class:"chip",text:"1 ظهرًا و9 مساءً بتوقيت مصر"})]),
@@ -78,7 +78,7 @@ function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||
   c.appendChild(el("h3",{text:p.title}));if(p.body)c.appendChild(el("p",{text:p.body}));
   var ch=el("div",{class:"links"});PN.forEach(function(n){if(L[n[0]]&&OK.test(L[n[0]]))ch.appendChild(el("a",{class:"lk","data-pl":n[0],"data-vt":p.title,href:L[n[0]],target:"_blank",rel:"noopener noreferrer",text:n[1]}))});
   if(ch.childNodes.length)c.appendChild(ch);return c}
-var ORD="site_posts?select=*&order=sort.desc.nullsfirst,id.desc";
+var ORD="site_posts?select=*&kind=neq.hidden&order=sort.desc.nullsfirst,id.desc";
 async function videos(){loading();var posts;try{posts=await api(ORD)}catch(e){return fail()}
   clear(app);app.appendChild(hero("المحتوى","كل فيديو بيفتح على المنصة نفسها. اختار المنصة اللي تحبها."));
   var bar=el("div",{class:"filters"}),g=el("div",{class:"cards"});
@@ -228,7 +228,7 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
       if(x.plat==="x"||x.plat==="x2")det.appendChild(el("p",{class:"cap",text:"مشاهدات إكس = مجموع العدّاد تحت كل بوست، مش مشاهدات فيديو."}));
       if(x.plat==="ig")det.appendChild(el("p",{class:"cap",text:"رقم إنستجرام = مشاهدات آخر 30 يوم من تحليلات إنستجرام (مقروءة من الويب في وضع الموبايل)."}));
       det.appendChild(el("a",{class:"btn sm",href:PURL[x.plat]||"#",target:"_blank",rel:"noopener noreferrer",text:"افتح الحساب"}));
-      var card=el("div",{class:"pc"+(isF?"":" old")+(isO?" open":"")},[head,el("div",{class:"ms"},[mm(nfm(x.followers),"متابع"),mm(nfm(x.items),x.plat==="x"?"بوست":"منشور"),mm(x.views==null?"-":nfm(x.views),x.plat==="x"?"مشاهدات بوستات":"مشاهدات")]),el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?"اتقرأت النهارده":"قراءة "+(x.as_of||"-")]),det]);
+      var card=el("div",{class:"pc"+(isF?"":" old")+(isO?" open":"")},[head,el("div",{class:"ms"},[mm(nfm(x.followers),"متابع"),mm(nfm(x.items),(x.plat==="x"||x.plat==="x2")?"بوست":"منشور"),mm(x.views==null?"-":nfm(x.views),(x.plat==="x"||x.plat==="x2")?"مشاهدات بوستات":"مشاهدات")].concat(x.likes!=null?[mm(nfm(x.likes),"لايك")]:[])),el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?"اتقرأت النهارده":"قراءة "+(x.as_of||"-")]),det]);
       head.addEventListener("click",function(){var o=card.classList.toggle("open");head.setAttribute("aria-expanded",o?"true":"false");if(o)OPENP[x.plat]=1;else delete OPENP[x.plat];try{sessionStorage.setItem("fwa_openp",JSON.stringify(OPENP))}catch(e){}});
       pg.appendChild(card)});body.appendChild(pg);
     var vids=m.vids.slice().sort(function(a,b){return b.sum-a.sum});sec("trophy","أعلى الفيديوهات","يوتيوب + تيك توك");var vm2=vids.length?Math.max(1,vids[0].sum):1;
