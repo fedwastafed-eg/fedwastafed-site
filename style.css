@@ -220,3 +220,18 @@ html{scrollbar-gutter:stable}
 .ch{font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:1px 8px;direction:ltr;line-height:16px}
 .fill{min-width:3px}
 @media(max-width:600px){.ch{font-size:10.5px;padding:1px 7px}.rch{gap:4px}}
+.tabs{padding-inline:14px;scroll-padding-inline:14px;gap:8px}
+.tabs button{white-space:nowrap;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+.tabs button .ico,.tabs button svg{flex:none;margin:0}
+.dot.p-x,.ch.p-x{box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.vg{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.vgt{margin-bottom:8px;font-size:13.5px}
+.vcells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vcell{display:flex;flex-direction:column;gap:2px;padding:5px 6px;border-radius:10px;background:var(--pink);min-width:0}
+.vcell .vcl{font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.vcell b{font-size:13px;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.vcell.na b{font-size:10.5px;font-weight:600;color:var(--ink2);direction:rtl}
+.vcell.na{opacity:.75}
+.vrow.na .hv{font-size:10.5px;color:var(--ink2);font-weight:600;direction:rtl}
+.vrow{grid-template-columns:104px 1fr 58px}
+@media(max-width:420px){.vcells{grid-template-columns:repeat(4,minmax(0,1fr))}.vrow{grid-template-columns:96px 1fr 54px}}
