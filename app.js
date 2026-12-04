@@ -186,7 +186,7 @@ async function panel(tab){
       PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=x.as_of===today;var f=el("span",{class:"fill"+(isF?"":" old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
         var m=function(v,l){return el("div",{},[el("b",{text:v}),el("span",{text:l})])};
         pg.appendChild(el("div",{class:"pc"+(isF?"":" old")},[el("div",{class:"pch"},[el("span",{class:"pb "+x.plat,text:CODE[x.plat]||"?"}),el("b",{text:x.title})]),
-          el("div",{class:"ms"},[m(nf(x.followers),"متابع"),m(nf(x.items),x.plat==="x"?"بوست":"منشور"),m(x.views==null?"-":nf(x.views),x.plat==="x"?"مشاهدات البوستات":"مشاهدات")]),
+          el("div",{class:"ms"},[m(nf(x.followers),"متابع"),m(nf(x.items),x.plat==="x"?"بوست":"منشور"),m(x.views==null?"-":nf(x.views),x.plat==="x"?"مشاهدات بوستات":"مشاهدات")]),
           el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?"اتقرأت النهارده":"قراءة "+(x.as_of||"-")])]))});
       body.appendChild(pg);
       var by={};VS.forEach(function(v){var o=by[v.key]||(by[v.key]={t:v.title,k:v.key,yt:null,tt1:null,tt2:null});o[v.plat]=v.views});
