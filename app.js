@@ -107,7 +107,7 @@ async function mfaStep(j){var tok=j.access_token,factors=((j.user&&j.user.factor
     var ch=await auth("factors/"+fid+"/challenge",tok);if(!ch.ok)return"تعذر بدء التحقق.";
     var v=await auth("factors/"+fid+"/verify",tok,"POST",{challenge_id:ch.j.id,code:code});if(!v.ok||!v.j.access_token)return"الكود غلط.";
     await done(v.j)})}
-function loginView(msg){clear(app);app.appendChild(hero("لوحة التحكم","خاصة بصاحب الموقع. الدخول بالإيميل وكلمة السر ثم كود التحقق."));
+function loginView(msg){clear(app);app.appendChild(hero("لوحة التحكم","خاصة بصاحب الموقع. الدخول بالإيميل وكلمة السر."));
   var err=el("p",{class:"err",text:msg||""});
   var em=el("input",{type:"email",autocomplete:"username",required:"required",dir:"ltr"});
   var pw=el("input",{type:"password",autocomplete:"current-password",required:"required",dir:"ltr"});
@@ -116,11 +116,11 @@ function loginView(msg){clear(app);app.appendChild(hero("لوحة التحكم",
     var L=lockLeft();if(L){err.textContent="محاولات كتير. استنى "+Math.ceil(L/60000)+" دقيقة.";return}
     try{var r=await fetch(C.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:C.key,"Content-Type":"application/json"},body:JSON.stringify({email:em.value.trim(),password:pw.value})});
       var j=await r.json();if(!r.ok||!j.access_token){failed();err.textContent="الإيميل أو كلمة السر غلط.";return}
-      pw.value="";await mfaStep(j)}catch(e){err.textContent="حصل خطأ في الاتصال."}});
+      pw.value="";setSess({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)});okLogin();panel("log")}catch(e){err.textContent="حصل خطأ في الاتصال."}});
   app.appendChild(f)}
 var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["quiz","سؤال اليوم"],["work","شغل المساعد"],["dash","لوحة الأرقام"],["stats","الإحصائيات"],["post","نشر محتوى"]];
 async function panel(tab){
-  var tk=await token();if(!tk||aal(tk)!=="aal2")return loginView();
+  var tk=await token();if(!tk)return loginView();
   tab=tab||"log";clear(app);app.appendChild(hero("لوحة التحكم","الحسابات والمهام والمنفذ. بدون أي باسوردات."));
   var bar=el("div",{class:"tabs"});tabs.forEach(function(t){var b=el("button",{type:"button",text:t[1],class:t[0]===tab?"on":""});b.addEventListener("click",function(){panel(t[0])});bar.appendChild(b)});
   var out=el("button",{type:"button",class:"ghost",text:"خروج"});out.addEventListener("click",function(){setSess(null);loginView()});bar.appendChild(out);
