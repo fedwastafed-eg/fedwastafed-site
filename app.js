@@ -42,7 +42,7 @@ async function home(){loading();
   app.appendChild(el("h2",{text:"تابعنا على"}));
   var pl=el("div",{class:"chips plat"});PL.forEach(function(x){pl.appendChild(el("a",{class:"chip link",href:x[1],target:"_blank",rel:"noopener noreferrer",text:x[0]}))});app.appendChild(pl)}
 var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],["ig","إنستجرام"],["fb","فيسبوك"],["x","إكس"],["th","ثريدز"]];
-var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|www\.facebook\.com|x\.com|www\.threads\.com)\//;
+var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|(?:www\.)?facebook\.com|x\.com|www\.threads\.com)\//;
 function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||p.url);
   var main=null;["yt","ig","fb","x","th","tt1","tt2"].forEach(function(k){if(!main&&L[k]&&OK.test(L[k]))main=L[k]});if(!main&&p.url&&/^https:\/\//.test(p.url))main=p.url;
   var th=el(main?"a":"div",{class:"thumb"+(id?"":" ph")});if(main){th.setAttribute("href",main);th.setAttribute("target","_blank");th.setAttribute("rel","noopener noreferrer");th.setAttribute("aria-label",p.title)}
