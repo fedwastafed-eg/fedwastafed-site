@@ -118,7 +118,6 @@ label{font-size:13px;color:var(--ink2)}form{max-width:480px}
 [data-theme=dark] .foot{background:linear-gradient(160deg,#0e0809,#2a1015)}
 [data-theme=dark] input,[data-theme=dark] textarea,[data-theme=dark] select{color:var(--ink)}
 [data-theme=dark] .cd.now{background:#2e9e57}
-[data-theme=dark] a{color:var(--red)}
 [data-theme=dark] .btn{color:#fff}
 [data-theme=dark] .btn.light{color:#c8202e}
 .ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
