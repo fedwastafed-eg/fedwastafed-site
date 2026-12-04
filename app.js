@@ -118,7 +118,7 @@ function loginView(msg){clear(app);app.appendChild(hero("لوحة التحكم",
       var j=await r.json();if(!r.ok||!j.access_token){failed();err.textContent="الإيميل أو كلمة السر غلط.";return}
       pw.value="";await mfaStep(j)}catch(e){err.textContent="حصل خطأ في الاتصال."}});
   app.appendChild(f)}
-var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["quiz","سؤال اليوم"],["stats","الإحصائيات"],["post","نشر محتوى"]];
+var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["quiz","سؤال اليوم"],["dash","لوحة الأرقام"],["stats","الإحصائيات"],["post","نشر محتوى"]];
 async function panel(tab){
   var tk=await token();if(!tk||aal(tk)!=="aal2")return loginView();
   tab=tab||"log";clear(app);app.appendChild(hero("لوحة التحكم","الحسابات والمهام والمنفذ. بدون أي باسوردات."));
@@ -134,6 +134,30 @@ async function panel(tab){
     if(tab==="accounts"){var a=await api("panel_accounts?select=*&order=sort");var last="";a.forEach(function(x){if(x.grp!==last){last=x.grp;body.appendChild(el("h2",{text:x.grp}))}body.appendChild(row(x.name,x.handle,x.note))});
       body.appendChild(el("p",{class:"note",text:"الأسماء فقط. الباسوردات في الخزنة."}))}
     if(tab==="open"){var o=await api("panel_open?select=*&order=sort");o.forEach(function(x){body.appendChild(row(x.name,"",x.detail))})}
+    if(tab==="dash"){var ds=await api("panel_stats?select=*&order=sort");var PS=ds.filter(function(x){return x.kind==="plat"}),VS=ds.filter(function(x){return x.kind==="video"});
+      var nf=function(n){return n==null?"-":Number(n).toLocaleString("en-US")};var today=cairoDay();
+      var fresh=PS.filter(function(x){return x.as_of===today&&x.views!=null});var totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
+      var best=fresh.slice().sort(function(a,b){return b.views-a.views})[0];
+      var asof=PS.map(function(x){return x.as_of}).sort().slice(-1)[0];
+      body.appendChild(el("div",{class:"stats"},[el("div",{class:"stat"},[el("b",{text:nf(totV)}),el("span",{text:"مشاهدات (المنصات المحدّثة اليوم)"})]),el("div",{class:"stat"},[el("b",{text:nf(totF)}),el("span",{text:"إجمالي المتابعين"})]),el("div",{class:"stat"},[el("b",{text:best?best.title:"-"}),el("span",{text:"أقوى منصة"})]),el("div",{class:"stat"},[el("b",{text:String(VS.filter(function(x){return x.plat==="yt"}).length)}),el("span",{text:"فيديوهات يوتيوب مقيسة"})])]));
+      body.appendChild(el("h2",{text:"مقارنة المنصات (المشاهدات)"}));
+      var mx=1;PS.forEach(function(x){if(x.views>mx)mx=x.views});
+      var hb=function(label,val,w,tag,cls){var f=el("span",{class:"fill"+(cls?" "+cls:"")});f.style.width=Math.max(1,w)+"%";var r=el("div",{class:"hrow"},[el("span",{class:"hl",text:label}),el("span",{class:"htr"},[f]),el("span",{class:"hv",text:val})]);if(tag)r.appendChild(el("span",{class:"tag",text:tag}));return r};
+      PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){body.appendChild(hb(x.title,x.views==null?"غير متاح":nf(x.views),x.views==null?0:Math.round(x.views/mx*100),x.as_of===today?"":"قراءة "+x.as_of,x.as_of===today?"":"old"))});
+      body.appendChild(el("h2",{text:"المتابعين والمحتوى"}));
+      var tb=el("div",{class:"tbl"});[["المنصة","المتابعين","المنشورات","المشاهدات","آخر قراءة"]].concat(PS.map(function(x){return [x.title,nf(x.followers),nf(x.items),x.views==null?"-":nf(x.views),x.as_of]})).forEach(function(r,i){var rr=el("div",{class:"tr"+(i?"":" th")});r.forEach(function(c){rr.appendChild(el("span",{text:c}))});tb.appendChild(rr)});body.appendChild(tb);
+      var by={};VS.forEach(function(v){var o=by[v.key]||(by[v.key]={t:v.title,k:v.key,yt:null,tt1:null,tt2:null});o[v.plat]=v.views});
+      var vids=Object.keys(by).map(function(k){var o=by[k];o.sum=(o.yt||0)+(o.tt1||0)+(o.tt2||0);return o}).sort(function(a,b){return b.sum-a.sum});
+      body.appendChild(el("h2",{text:"أعلى الفيديوهات (يوتيوب + تيك توك)"}));
+      var vm=vids.length?vids[0].sum:1;
+      vids.slice(0,10).forEach(function(o,i){var wrap=el("div",{class:"hrow"},[el("span",{class:"hl",text:(i+1)+". "+o.t})]);var tr=el("span",{class:"htr"});
+        [["yt","y"],["tt1","t1"],["tt2","t2"]].forEach(function(p){if(o[p[0]]){var f=el("span",{class:"fill "+p[1]});f.style.width=(o[p[0]]/vm*100)+"%";tr.appendChild(f)}});
+        wrap.appendChild(tr);wrap.appendChild(el("span",{class:"hv",text:nf(o.sum)}));body.appendChild(wrap)});
+      body.appendChild(el("p",{class:"legend"},[el("span",{class:"dot y"}),document.createTextNode(" يوتيوب  "),el("span",{class:"dot t1"}),document.createTextNode(" تيك توك القديم  "),el("span",{class:"dot t2"}),document.createTextNode(" تيك توك الجديد")]));
+      body.appendChild(el("h2",{text:"نفس الفيديو على كل منصة"}));
+      var mt=el("div",{class:"tbl"});[["الفيديو","يوتيوب","تيك توك القديم","تيك توك الجديد"]].forEach(function(r){var rr=el("div",{class:"tr th c4"});r.forEach(function(c){rr.appendChild(el("span",{text:c}))});mt.appendChild(rr)});
+      vids.forEach(function(o){var rr=el("div",{class:"tr c4"});rr.appendChild(el("span",{text:o.t}));var m=Math.max(o.yt||0,o.tt1||0,o.tt2||0);["yt","tt1","tt2"].forEach(function(k){var c=el("span",{text:o[k]==null?"-":nf(o[k])});if(o[k]!=null&&o[k]===m&&m>0)c.className="best";rr.appendChild(c)});mt.appendChild(rr)});body.appendChild(mt);
+      body.appendChild(el("p",{class:"note",text:"أرقام يوتيوب وتيك توك مقروءة من حسابات القناة يوم "+asof+". فيسبوك وإنستجرام وثريدز: المشاهدات من قراءة 1 ديسمبر (المتابعين اتحدّثوا). إكس مش بيعرض مشاهدات من غير اشتراك مدفوع. الأرقام لقطة وقت القراءة مش لحظية."}))}
     if(tab==="quiz"){var qf=el("form",{},[el("label",{text:"السؤال"}),el("input",{name:"q",required:"required",maxlength:"200"}),el("label",{text:"الاختيار 1"}),el("input",{name:"o0",required:"required",maxlength:"80"}),el("label",{text:"الاختيار 2"}),el("input",{name:"o1",required:"required",maxlength:"80"}),el("label",{text:"الاختيار 3"}),el("input",{name:"o2",required:"required",maxlength:"80"}),
         el("label",{text:"رقم الإجابة الصح"}),el("select",{name:"a"},[el("option",{value:"0",text:"1"}),el("option",{value:"1",text:"2"}),el("option",{value:"2",text:"3"})]),
         el("label",{text:"توضيح قصير"}),el("input",{name:"n",maxlength:"300"}),el("label",{text:"اسم المصدر"}),el("input",{name:"sn",required:"required",maxlength:"80"}),el("label",{text:"رابط المصدر (https)"}),el("input",{name:"su",required:"required",dir:"ltr"}),
