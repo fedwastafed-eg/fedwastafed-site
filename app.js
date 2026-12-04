@@ -118,7 +118,7 @@ function loginView(msg){clear(app);app.appendChild(hero("لوحة التحكم",
       var j=await r.json();if(!r.ok||!j.access_token){failed();err.textContent="الإيميل أو كلمة السر غلط.";return}
       pw.value="";await mfaStep(j)}catch(e){err.textContent="حصل خطأ في الاتصال."}});
   app.appendChild(f)}
-var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["quiz","سؤال اليوم"],["dash","لوحة الأرقام"],["stats","الإحصائيات"],["post","نشر محتوى"]];
+var tabs=[["log","سجل المنفذ"],["tasks","المهام الدورية"],["accounts","الحسابات"],["open","المعلّق"],["quiz","سؤال اليوم"],["work","شغل المساعد"],["dash","لوحة الأرقام"],["stats","الإحصائيات"],["post","نشر محتوى"]];
 async function panel(tab){
   var tk=await token();if(!tk||aal(tk)!=="aal2")return loginView();
   tab=tab||"log";clear(app);app.appendChild(hero("لوحة التحكم","الحسابات والمهام والمنفذ. بدون أي باسوردات."));
@@ -134,6 +134,14 @@ async function panel(tab){
     if(tab==="accounts"){var a=await api("panel_accounts?select=*&order=sort");var last="";a.forEach(function(x){if(x.grp!==last){last=x.grp;body.appendChild(el("h2",{text:x.grp}))}body.appendChild(row(x.name,x.handle,x.note))});
       body.appendChild(el("p",{class:"note",text:"الأسماء فقط. الباسوردات في الخزنة."}))}
     if(tab==="open"){var o=await api("panel_open?select=*&order=sort");o.forEach(function(x){body.appendChild(row(x.name,"",x.detail))})}
+    if(tab==="work"){var wk=await api("panel_work?select=*&order=sort");var tk2=wk.filter(function(x){return x.kind==="task"}),nt=wk.filter(function(x){return x.kind==="note"});
+      var cnt={};tk2.forEach(function(x){cnt[x.status]=(cnt[x.status]||0)+1});
+      var SC={"جاري":"run","مستني ردك":"wait","مركون":"park","خلص":"done"};
+      body.appendChild(el("div",{class:"stats"},["جاري","مستني ردك","مركون","خلص"].map(function(k){return el("div",{class:"stat"},[el("b",{text:String(cnt[k]||0)}),el("span",{text:k})])})));
+      ["جاري","مستني ردك","خلص","مركون"].forEach(function(k){var g=tk2.filter(function(x){return x.status===k});if(!g.length)return;body.appendChild(el("h2",{text:k+" ("+g.length+")"}));
+        g.forEach(function(x){body.appendChild(el("div",{class:"wk"},[el("div",{class:"wh"},[el("b",{text:x.title}),el("span",{class:"bd "+SC[k],text:k})]),el("p",{},[el("span",{class:"lb",text:"اللي تم: "}),document.createTextNode(x.done||"-")]),el("p",{},[el("span",{class:"lb",text:"آخر تطور: "}),document.createTextNode(x.latest||"-")])]))})});
+      if(nt.length){body.appendChild(el("h2",{text:"حاجات مهمة"}));var ul=el("ul",{class:"nl"});nt.forEach(function(x){ul.appendChild(el("li",{text:x.done}))});body.appendChild(ul)}
+      body.appendChild(el("p",{class:"note",text:"آخر تحديث للقائمة: "+(tk2[0]?tk2[0].updated:"-")+". القائمة لقطة بتتحدث لما المساعد يحدّثها، مش لحظية."}))}
     if(tab==="dash"){var ds=await api("panel_stats?select=*&order=sort");var PS=ds.filter(function(x){return x.kind==="plat"}),VS=ds.filter(function(x){return x.kind==="video"});
       var nf=function(n){return n==null?"-":Number(n).toLocaleString("en-US")};var today=cairoDay();
       var fresh=PS.filter(function(x){return x.as_of===today&&x.views!=null});var totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
