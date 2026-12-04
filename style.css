@@ -131,7 +131,7 @@ label{font-size:13px;color:var(--ink2)}form{max-width:480px}
 .pi .ib{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
 .pi .ib .ico{width:19px;height:19px}.pi small{display:block;font-size:11.5px;color:var(--ink2);line-height:1.4}.pi b{font-size:13.5px;line-height:1.45;display:block}
 .pi .cd{margin:2px 0 0;font-size:13px}
-.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;gap:8px;position:sticky;top:57px;z-index:5;background:var(--bg)}.tabs::-webkit-scrollbar{display:none}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;gap:8px;position:sticky;top:var(--hh,57px);z-index:5;background:var(--bg)}.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;gap:7px;border-radius:12px;padding:6px 14px;border:1px solid var(--line)}
 .tabs button .ico{width:17px;height:17px}
 .tabs button.on{border-color:transparent;box-shadow:0 4px 12px rgba(160,30,40,.3)}
@@ -160,7 +160,14 @@ label{font-size:13px;color:var(--ink2)}form{max-width:480px}
 .rk .rn{min-width:0}.rk .rn span{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk .htr{height:8px;margin-top:5px}
 .rk .hv{font-size:14px}
 .kind{margin:22px 0 -4px}
-@media(max-width:600px){.tabs{top:96px}.kpi b{font-size:22px}}
+@media(max-width:600px){.kpi b{font-size:22px}}
 
 .bd.sch{background:var(--pink);color:var(--red);border:1px solid var(--red3)}
 .wk .cd{display:inline-block}
+
+html{scrollbar-gutter:stable}
+.pbody{min-height:55vh;transition:opacity .15s}.pbody.busy{opacity:.55}
+.fade{animation:fd .18s ease both}@keyframes fd{from{opacity:.3}to{opacity:1}}
+.pstrip{min-height:68px}
+.cd{min-width:9.5em;text-align:center}
+.tabs{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
