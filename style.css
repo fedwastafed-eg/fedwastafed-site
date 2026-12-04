@@ -235,3 +235,5 @@ html{scrollbar-gutter:stable}
 .vrow.na .hv{font-size:10.5px;color:var(--ink2);font-weight:600;direction:rtl}
 .vrow{grid-template-columns:104px 1fr 58px}
 @media(max-width:420px){.vcells{grid-template-columns:repeat(4,minmax(0,1fr))}.vrow{grid-template-columns:96px 1fr 54px}}
+.segs{overflow-x:auto;scrollbar-width:none;padding-inline:8px;scroll-padding-inline:8px}.segs::-webkit-scrollbar{display:none}.seg{flex:none;white-space:nowrap}
+.vrow{grid-template-columns:116px 1fr 56px}.vrow .vl{white-space:nowrap;font-size:12px}
