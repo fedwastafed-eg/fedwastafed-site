@@ -140,7 +140,7 @@ function cdTick(){var ns=document.querySelectorAll(".cd");if(!ns.length){clearIn
     if(src.indexOf("T")>-1){var d=Math.round((Date.parse(src)-Date.now())/1000);if(d<=0){n.textContent="حان الوقت"+(lab?" · "+lab:"");n.classList.add("now")}else{n.textContent=clock(d)+(lab?" · "+lab:"")}}
     else{var r=nextIn(src);n.textContent=clock(r[0])+" · "+t12(r[1]);n.classList.toggle("soon",r[0]<600)}})}
 function cdStart(){cdTick();if(!TICK)TICK=setInterval(cdTick,1000)}
-var tabs=[["dash","لوحة الأرقام","grid"],["tasks","المهام الدورية","repeat"],["open","المعلّق","inbox"],["work","شغل المساعد","brief"],["accounts","الحسابات","users"],["stats","الإحصائيات","trend"],["quiz","سؤال اليوم","help"],["post","نشر محتوى","edit"],["log","سجل المنفذ","file"]];
+var tabs=[["dash","لوحة الأرقام","grid"],["tasks","المهام الدورية","repeat"],["open","المعلّق","inbox"],["work","شغل المساعد","brief"],["accounts","الحسابات","users"],["stats","الإحصائيات","trend"],["quiz","سؤال اليوم","help"],["post","نشر محتوى","edit"],["log","سجل المنفذ","file"],["audit","فحص الموقع","check"]];
 var PSN={yt:"يوتيوب",tt1:"تيك توك قديم",tt2:"تيك توك جديد",fb:"فيسبوك",ig:"إنستجرام",x:"إكس 1",x2:"إكس 2",th:"ثريدز"};
 var VP=["yt","tt1","tt2","fb","ig","x","x2","th"],PSH={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",x2:"X2",th:"TH"};
 function vmax(o){var m=0;VP.forEach(function(p){if(o.v[p]!=null&&o.v[p]>m)m=o.v[p]});return m}
@@ -315,6 +315,44 @@ async function fillTab(tab,body){
       var f=el("form",{},[el("label",{text:"مهمة جديدة"}),el("input",{name:"t",required:"required"}),el("label",{text:"تفاصيل"}),el("input",{name:"d"}),el("button",{type:"submit",text:"إضافة للسجل"})]);
       f.addEventListener("submit",async function(ev){ev.preventDefault();await api("panel_log",{method:"POST",prefer:"return=minimal",body:{title:f.t.value,detail:f.d.value}});panel("log")});
       body.appendChild(f);body.appendChild(el("h2",{text:"المنفذ (الأحدث أولًا)"}));l.forEach(function(x){body.appendChild(row(x.title,"",(x.detail?x.detail+" · ":"")+fmt(x.created_at)))})}
+    if(tab==="audit"){
+      var mm=await api("site_meta?select=*"),run=null,fx=[];
+      mm.forEach(function(m){if(m.key==="audit_run")run=m;else if(m.key.indexOf("audit_fix")===0)fx.push(m)});
+      var D=null;if(run&&run.note){try{D=JSON.parse(run.note)}catch(e){}}
+      fx.sort(function(a,b){return new Date(b.at)-new Date(a.at)});
+      var at=run?new Date(run.at):null,maxAge=(D&&D.pass==="full")?9*3600e3:2.5*3600e3,stale=!at||(Date.now()-at.getTime()>maxAge);
+      function bd(t,c){var b=el("span",{class:"bd",text:t});if(c)b.style.background=c;return b}
+      var head=el("div",{class:"wk"});
+      if(!D){head.appendChild(el("div",{class:"wh"},[el("b",{text:"آخر فحص"}),bd("مفيش تسجيل","#7a7172")]));head.appendChild(el("p",{text:"مفيش فحص اتسجل لسه، فمفيش دليل على حالة الموقع دلوقتي."}))}
+      else{
+        var cl=D.status==="clean";
+        head.appendChild(el("div",{class:"wh"},[el("b",{text:"آخر فحص: "+(D.pass==="full"?"فحص كامل":"فحص سريع")}),bd(stale?"قديم":(cl?"نضيف":String(D.problems||0)+" مشاكل"),stale?"#7a7172":(cl?"#2e9e57":"#c62828"))]));
+        head.appendChild(el("p",{},[el("span",{class:"lb",text:"اتعمل: "}),document.createTextNode(fmt(run.at))]));
+        if(stale)head.appendChild(el("p",{text:"الفحص أقدم من المعتاد، فالنتيجة دي مش دليل على حالة الموقع دلوقتي."}));
+        head.appendChild(el("p",{},[el("span",{class:"lb",text:"النتيجة: "}),document.createTextNode(cl?"مفيش مشاكل مفتوحة":String(D.problems||0)+" مشكلة محتاجة إصلاح")]));
+      }
+      body.appendChild(head);
+      if(D&&D.counts){var cs=D.counts;body.appendChild(el("div",{class:"stats"},[
+        el("div",{class:"stat"},[el("b",{text:String(cs.rows||0)}),el("span",{text:"صفوف على الموقع"})]),
+        el("div",{class:"stat"},[el("b",{text:String(cs.links_checked||0)}),el("span",{text:"لينك اتفحص"})]),
+        el("div",{class:"stat"},[el("b",{text:String(D.problems||0)}),el("span",{text:"مشاكل مفتوحة"})]),
+        el("div",{class:"stat"},[el("b",{text:String(D.unverified||0)}),el("span",{text:"لسه متأكدش"})])]))}
+      body.appendChild(el("h2",{text:"الفحوصات"}));
+      var MAP={pass:["عدّى","#2e9e57"],fail:["فشل","#c62828"],skip:["في الفحص الكامل","#7a7172"]};
+      var cks=(D&&D.checks)||[];
+      if(!cks.length)body.appendChild(el("p",{class:"note",text:"لسه مفيش تفاصيل فحوصات مسجلة."}));
+      cks.forEach(function(c){var v=MAP[c.state]||MAP.skip;body.appendChild(el("div",{class:"wk"},[el("div",{class:"wh"},[el("b",{text:c.label}),bd(v[0],v[1])]),el("p",{text:c.note||""})]))});
+      body.appendChild(el("h2",{text:"آخر الإصلاحات"}));
+      if(!fx.length)body.appendChild(el("p",{class:"note",text:"مفيش إصلاحات مسجلة."}));
+      fx.slice(0,8).forEach(function(f){var o=null;try{o=JSON.parse(f.note)}catch(e){}
+        var card=el("div",{class:"wk"},[el("div",{class:"wh"},[el("b",{text:(o&&o.changed)||"إصلاح"}),el("span",{class:"bd sch",text:fmtS(f.at)})])]);
+        if(o&&o.wrong)card.appendChild(el("p",{},[el("span",{class:"lb",text:"كان إيه الغلط: "}),document.createTextNode(o.wrong)]));
+        if(o&&o.evidence)card.appendChild(el("p",{},[el("span",{class:"lb",text:"الدليل: "}),document.createTextNode(o.evidence)]));
+        body.appendChild(card)});
+      if(D&&D.next_at)body.appendChild(el("p",{class:"note",text:"الفحص الجاي: "+fmt(D.next_at)}));
+      body.appendChild(el("p",{class:"note",text:"الشاشة للقراءة بس. الفحص السريع كل ساعة، والكامل كل 6 ساعات: 3:20 ص، 9:20 ص، 3:20 م، 9:20 م."}));
+    }
+
     if(tab==="tasks"){var t=await api("panel_tasks?select=*&order=sort");t.forEach(function(x){body.appendChild(el("div",{class:"wk"},[el("div",{class:"wh"},[el("b",{text:x.name}),el("span",{class:"bd sch",text:x.schedule||""})]),(x.times?cdBadge(x.times):document.createTextNode("")),el("p",{text:x.detail||""})]))});cdStart()}
     if(tab==="accounts"){var a=await api("panel_accounts?select=*&order=sort");var last="";a.forEach(function(x){if(x.grp!==last){last=x.grp;body.appendChild(el("h2",{text:x.grp}))}body.appendChild(row(x.name,x.handle,x.note))});
       body.appendChild(el("p",{class:"note",text:"الأسماء فقط. الباسوردات في الخزنة."}))}
