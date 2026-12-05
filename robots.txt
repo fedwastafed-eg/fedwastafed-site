@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fedwastafed-site.pages.dev/sitemap.xml
