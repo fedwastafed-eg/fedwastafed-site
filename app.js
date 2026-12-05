@@ -29,6 +29,7 @@ function applyTheme(t){document.documentElement.setAttribute("data-theme",t);var
 applyTheme(theme());
 (function(){var b=document.getElementById("theme");if(b)b.addEventListener("click",function(){var t=theme()==="dark"?"light":"dark";try{localStorage.setItem("fwa_theme",t)}catch(e){}applyTheme(t)})})();
 function fmtS(d){try{return new Date(d).toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Cairo"})}catch(e){return d}}
+function fmtA(d){return (d&&String(d).indexOf("T")>0)?fmtS(d):(d||"-")}
 var META=null;
 async function meta(){try{var r=await api("site_meta?select=*");var o={};r.forEach(function(x){o[x.key]=x.at});META=o}catch(e){META=META||{}}return META}
 async function pubUpd(){var m=await meta(),u=document.getElementById("upd");if(!u)return;while(u.firstChild)u.removeChild(u.firstChild);if(m.links_at){u.appendChild(ico("refresh"));u.appendChild(document.createTextNode("آخر تحديث للروابط والمحتوى: "+fmtS(m.links_at)))}}
@@ -219,13 +220,13 @@ function lessonsOf(m){var out=[],PS=m.PS;
   if(gaps)out.push("نفس الفيديو بيعمل أرقام مختلفة جدًا حسب المنصة ("+gaps+" فيديو فرقه 5 أضعاف أو أكتر). المشكلة في التوزيع والمنصة، مش في المعلومة.");
   var low=PS.filter(function(x){return x.followers!=null&&x.followers<=5}).length;
   if(low)out.push(low+" منصة من "+PS.length+" عندها 5 متابعين أو أقل. قبل أي حاجة، كل فيديو لازم يطلب المتابعة بصوت عالي وواضح.");
-  var old=PS.filter(function(x){return x.as_of&&x.as_of<m.today}).length;
+  var old=PS.filter(function(x){return x.as_of&&String(x.as_of).slice(0,10)<m.today}).length;
   if(old)out.push(old+" منصة قراءتها مش بتاعة النهارده. متقارنش منصة قديمة بمنصة متقراة النهارده.");
   if(m.vids.length)out.push("العينة "+m.vids.length+" فيديو. أي حكم على \"أحسن فيديو\" لسه مبدئي لحد 15 فيديو.");
   out.push("الدرس العملي: اللي نجح على منصة أعلى، اعمله نفس الشكل على المنصة الأقل، مش محتوى جديد من الصفر.");
   return out}
 function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,today=m.today;
-  var lastD=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0],fresh=PS.filter(function(x){return x.as_of===lastD&&x.views!=null}),totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
+  var lastD=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0],lastDd=String(lastD||"").slice(0,10),fresh=PS.filter(function(x){return x.as_of&&String(x.as_of).slice(0,10)===lastDd&&x.views!=null}),totV=0,totF=0;fresh.forEach(function(x){totV+=x.views});PS.forEach(function(x){totF+=x.followers||0});
   var best=fresh.slice().sort(function(a,b){return b.views-a.views})[0],asof=PS.map(function(x){return x.as_of}).filter(Boolean).sort().slice(-1)[0];
   var sec=function(ic,t,cap){body.appendChild(el("h2",{class:"sec"},[ico(ic),t]));if(cap)body.appendChild(el("p",{class:"cap",text:cap}))};
   var segs=[["ov","نظرة عامة","grid"],["an","التحليل","trend"],["pr","المشاكل والحلول","help"],["vd","تحليل الفيديوهات","film"],["tp","نصائح وأفكار","trophy"]];
@@ -235,17 +236,17 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
     body.appendChild(el("div",{class:"kpis"},[kp("eye",nfm(totV),"مشاهدات المنصات في آخر قراءة"),kp("users",nfm(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة في آخر قراءة",1),(function(){var yn=m.VS.filter(function(x){return x.plat==="yt"}).length,pi=(m.PS.filter(function(x){return x.plat==="yt"})[0]||{}).items;return kp("film",String(yn),"فيديوهات يوتيوب مقيسة"+(pi!=null&&pi!==yn?" (القناة عليها "+pi+")":""))})()]));
     sec("grid","المنصات","اضغط على أي منصة لتفاصيلها. الأخضر يعني اتقرأت النهارده.");
     var mx=1;PS.forEach(function(x){if(x.views>mx)mx=x.views});var CODE={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",x2:"X2",th:"TH"};var pg=el("div",{class:"pgrid"});
-    PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=x.as_of===today;var f=el("span",{class:"fill "+(isF?"p-"+x.plat:"old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
+    PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=String(x.as_of||"").slice(0,10)===today;var f=el("span",{class:"fill "+(isF?"p-"+x.plat:"old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
       var mm=function(v,l){return el("div",{},[el("b",{text:v}),el("span",{text:l})])};var isO=!!OPENP[x.plat];
       var head=el("button",{type:"button",class:"pch","aria-expanded":isO?"true":"false"},[el("span",{class:"pb "+x.plat,text:CODE[x.plat]||"?"}),el("b",{text:x.title}),el("span",{class:"chev"},[ico("chev")])]);
       var vs=m.VS.filter(function(v){return v.plat===x.plat}).sort(function(a,b){return (b.views||0)-(a.views||0)}),vm=vs.length?Math.max(1,vs[0].views||1):1;
-      var det=el("div",{class:"pdet"},[el("div",{class:"kv"},[["المتابعين",nfm(x.followers)],["المنشورات",nfm(x.items)],["المشاهدات",x.views==null?"-":nfm(x.views)],["متوسط المنشور",x.views!=null&&x.items>0?nfm(Math.round(x.views/x.items)):"-"],["آخر قراءة",x.as_of||"-"]].map(function(r){return el("div",{},[el("span",{text:r[0]}),el("b",{text:r[1]})])}))]);
+      var det=el("div",{class:"pdet"},[el("div",{class:"kv"},[["المتابعين",nfm(x.followers)],["المنشورات",nfm(x.items)],["المشاهدات",x.views==null?"-":nfm(x.views)],["متوسط المنشور",x.views!=null&&x.items>0?nfm(Math.round(x.views/x.items)):"-"],["آخر قراءة",fmtA(x.as_of)]].map(function(r){return el("div",{},[el("span",{text:r[0]}),el("b",{text:r[1]})])}))]);
       if(vs.length){det.appendChild(el("p",{class:"cap",text:"مشاهدات كل فيديو"}));vs.forEach(function(v){var ff=el("span",{class:"fill"});ff.style.width=Math.max(1,Math.round((v.views||0)/vm*100))+"%";det.appendChild(el("div",{class:"hrow"},[el("span",{class:"hl",text:v.title}),el("span",{class:"htr"},[ff]),el("span",{class:"hv",text:v.views==null?"لم يُقرأ":nfm(v.views)})]))})}
       else det.appendChild(el("p",{class:"cap",text:"مفيش أرقام لكل فيديو على المنصة دي حاليًا."}));
       if(x.plat==="x"||x.plat==="x2")det.appendChild(el("p",{class:"cap",text:"مشاهدات إكس = مجموع العدّاد تحت كل بوست، مش مشاهدات فيديو."}));
       if(x.plat==="ig")det.appendChild(el("p",{class:"cap",text:"رقم إنستجرام = مشاهدات آخر 30 يوم من تحليلات إنستجرام (مقروءة من الويب في وضع الموبايل)."}));
       det.appendChild(el("a",{class:"btn sm",href:PURL[x.plat]||"#",target:"_blank",rel:"noopener noreferrer",text:"افتح الحساب"}));
-      var card=el("div",{class:"pc"+(isF?"":" old")+(isO?" open":"")},[head,el("div",{class:"ms"},[mm(nfm(x.followers),"متابع"),mm(nfm(x.items),(x.plat==="x"||x.plat==="x2")?"بوست":"منشور"),mm(x.views==null?"-":nfm(x.views),(x.plat==="x"||x.plat==="x2")?"مشاهدات بوستات":"مشاهدات")].concat(x.likes!=null?[mm(nfm(x.likes),"لايك")]:[])),el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?"اتقرأت النهارده":"قراءة "+(x.as_of||"-")]),det]);
+      var card=el("div",{class:"pc"+(isF?"":" old")+(isO?" open":"")},[head,el("div",{class:"ms"},[mm(nfm(x.followers),"متابع"),mm(nfm(x.items),(x.plat==="x"||x.plat==="x2")?"بوست":"منشور"),mm(x.views==null?"-":nfm(x.views),(x.plat==="x"||x.plat==="x2")?"مشاهدات بوستات":"مشاهدات")].concat(x.likes!=null?[mm(nfm(x.likes),"لايك")]:[])),el("span",{class:"htr"},[f]),el("div",{class:"pfoot"+(isF?" fr":"")},[ico(isF?"check":"clock"),isF?("اتقرأت النهارده · "+fmtA(x.as_of)):(x.as_of?("قراءة "+fmtA(x.as_of)):"مفيش قراءة")]),det]);
       head.addEventListener("click",function(){var o=card.classList.toggle("open");head.setAttribute("aria-expanded",o?"true":"false");if(o)OPENP[x.plat]=1;else delete OPENP[x.plat];try{sessionStorage.setItem("fwa_openp",JSON.stringify(OPENP))}catch(e){}});
       pg.appendChild(card)});body.appendChild(pg);
     var vids=m.vids.slice().sort(function(a,b){return b.sum-a.sum});sec("trophy","أعلى الفيديوهات","مجموع كل المنصات اللي اتقرا فيها الفيديو. الشريط ملوّن بنصيب كل منصة");var vm2=vids.length?Math.max(1,vids[0].sum):1;
@@ -276,7 +277,7 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
       body.appendChild(c)})}
   if(DSEG==="tp"){sec("trophy","نصائح للنمو والانتشار");TIPS.forEach(function(t){body.appendChild(el("div",{class:"ins"},[el("span",{class:"tg2 e",text:t[0]}),el("p",{text:t[1]})]))});
     sec("edit","أفكار محتوى");IDEAS.forEach(function(t){body.appendChild(el("div",{class:"ins"},[el("b",{text:t[0]}),el("p",{text:t[1]})]))})}
-  body.appendChild(el("p",{class:"note",text:"الأرقام بتتقرأ من حسابات القناة نفسها (آخر قراءة "+(asof||"-")+"). إكس: مجموع العدّاد تحت كل بوست، مش مشاهدات فيديو. الأرقام لقطة وقت القراءة مش لحظية."}))}
+  body.appendChild(el("p",{class:"note",text:"الأرقام بتتقرأ من حسابات القناة نفسها (آخر قراءة "+fmtA(asof)+"). إكس: مجموع العدّاد تحت كل بوست، مش مشاهدات فيديو. الأرقام لقطة وقت القراءة مش لحظية."}))}
 var SH=null,CUR=null,RQ=0;
 var PLATN={tiktok:"تيك توك",youtube:"يوتيوب",facebook:"فيسبوك",instagram:"إنستجرام",x:"إكس",threads:"ثريدز"};
 async function probCount(){try{if(!SH||!SH.bar.isConnected)return;var b=SH.bar.querySelector("button[data-t=problems]");if(!b)return;var bd=b.querySelector("[data-prob]");if(!bd)return;var r=await api("panel_problems?select=id&status=eq.open");var n=r.length;bd.textContent=n?String(n):"";bd.style.display=n?"inline-block":"none"}catch(e){}}
