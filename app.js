@@ -146,7 +146,7 @@ function cdStart(){cdTick();if(!TICK)TICK=setInterval(cdTick,1000)}
 var tabs=[["dash","لوحة الأرقام","grid"],["problems","مشاكل","alert"],["tasks","المهام الدورية","repeat"],["open","المعلّق","inbox"],["work","شغل المساعد","brief"],["accounts","الحسابات","users"],["stats","الإحصائيات","trend"],["quiz","سؤال اليوم","help"],["post","نشر محتوى","edit"],["log","سجل المنفذ","file"],["audit","فحص الموقع","check"]];
 var PSN={yt:"يوتيوب",tt1:"تيك توك قديم",tt2:"تيك توك جديد",fb:"فيسبوك",ig:"إنستجرام",x:"إكس 1",x2:"إكس 2",th:"ثريدز"};
 var MLAB={followers:"المتابعين",views:"المشاهدات",likes:"لايكات",comments:"كومنتات",shares:"مشاركات",posts:"المنشورات",reach:"الوصول",retention:"نسبة الاستمرار",avgview:"متوسط وقت المشاهدة",watchtime:"وقت المشاهدة",saves:"حفظ",reposts:"ريبوستات"};
-function extraRows(x){var E=x.extra||{},out=[];Object.keys(E).forEach(function(k){if(k==="admin")return;var m=E[k]||{},v=(m.t!=null?m.t:(m.v!=null?nfm(m.v):"-"));out.push([MLAB[k]||k,v+(m.at?(" · "+fmtA(m.at)):"")+(m.src?(" · "+m.src):"")])});if(E.admin&&E.admin.length)out.push(["محتاج جلسة أدمن",E.admin.join("، ")]);return out}
+function extraRows(x){var E=x.extra||{},out=[];Object.keys(E).forEach(function(k){if(k==="admin"||k==="read"||k==="followers"||k==="views")return;var m=E[k]||{},v=(m.t!=null?m.t:(m.v!=null?nfm(m.v):"-"));out.push([MLAB[k]||k,v+(m.at?(" · "+fmtA(m.at)):"")+(m.src?(" · "+m.src):"")])});if(E.admin&&E.admin.length)out.push(["محتاج جلسة أدمن",E.admin.join("، ")]);return out}
 var VP=["yt","tt1","tt2","fb","ig","x","x2","th"],PSH={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",x2:"X2",th:"TH"};
 function vmax(o){var m=0;VP.forEach(function(p){if(o.v[p]!=null&&o.v[p]>m)m=o.v[p]});return m}
 var DATA=null,DSEG="ov",OPENP={};
