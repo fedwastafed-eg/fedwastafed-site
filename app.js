@@ -33,6 +33,7 @@ var META=null;
 async function meta(){try{var r=await api("site_meta?select=*");var o={};r.forEach(function(x){o[x.key]=x.at});META=o}catch(e){META=META||{}}return META}
 async function pubUpd(){var m=await meta(),u=document.getElementById("upd");if(!u)return;while(u.firstChild)u.removeChild(u.firstChild);if(m.links_at){u.appendChild(ico("refresh"));u.appendChild(document.createTextNode("آخر تحديث للروابط والمحتوى: "+fmtS(m.links_at)))}}
 function fmt(d){try{return new Date(d).toLocaleString("ar-EG",{dateStyle:"full",timeStyle:"short",timeZone:"Africa/Cairo"})}catch(e){return d}}
+function shortD(s){try{return new Date(String(s)+"T12:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",timeZone:"Africa/Cairo"})}catch(e){return s}}
 function hero(t,p){return el("div",{class:"hero"},[el("h1",{text:t}),el("p",{text:p})])}
 function loading(){clear(app);app.appendChild(el("div",{class:"sk h"}));var g=el("div",{class:"cards"});for(var i=0;i<4;i++)g.appendChild(el("div",{class:"sk c"}));app.appendChild(g)}
 var SEEN=false;
@@ -153,7 +154,7 @@ var IDEAS=[["أغرب 3 حقائق عن مصر القديمة","قائمة قص�
 var PLFLOW={yt:"مشاهدات الفيديو في تبويب الفيديوهات أو Shorts.",tt1:"مشاهدات كل فيديو من البروفايل.",tt2:"مشاهدات كل فيديو من البروفايل.",fb:"تبويب الريلز بيعرض المشاهدات بالترتيب من غير عنوان.",ig:"شبكة الريلز بالترتيب من غير رقم لكل ريل.",x:"العدّاد تحت كل بوست.",th:"لوحة التحليلات 30 يوم."};
 function nfm(n){return n==null?"-":Number(n).toLocaleString("en-US")}
 function dashModel(ds){var PS=ds.filter(function(x){return x.kind==="plat"}),VS=ds.filter(function(x){return x.kind==="video"}),today=cairoDay(),by={};
-  VS.forEach(function(v){var o=by[v.key]||(by[v.key]={t:v.title,k:v.key,v:{}});o.v[v.plat]=v.views});
+  VS.forEach(function(v){var o=by[v.key]||(by[v.key]={t:v.title,k:v.key,v:{},d:{}});o.v[v.plat]=v.views;if(v.as_of)o.d[v.plat]=v.as_of});
   var vids=Object.keys(by).map(function(k){var o=by[k],sum=0,n=0;VP.forEach(function(p){if(o.v[p]!=null){sum+=o.v[p];n++}});o.sum=sum;o.n=n;return o});
   return{PS:PS,VS:VS,today:today,vids:vids}}
 function analysisOf(m){var out=[],PS=m.PS,tv=0;PS.forEach(function(x){if(x.views!=null)tv+=x.views});
@@ -231,7 +232,7 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
   var sb=el("div",{class:"segs",role:"tablist"});segs.forEach(function(g){var b=el("button",{type:"button",role:"tab",class:"seg"+(g[0]===DSEG?" on":""),"aria-selected":g[0]===DSEG?"true":"false"},[ico(g[2]),g[1]]);b.addEventListener("click",function(){DSEG=g[0];try{sessionStorage.setItem("fwa_seg",DSEG)}catch(e){}renderDash(body)});sb.appendChild(b)});body.appendChild(sb);setTimeout(function(){var b=sb.querySelector(".seg.on");if(!b)return;var bl=sb.getBoundingClientRect(),r=b.getBoundingClientRect();sb.scrollLeft+=(r.left+r.width/2)-(bl.left+bl.width/2)},0);
   var kp=function(ic,v,l,tx){return el("div",{class:"kpi"},[el("span",{class:"ib"},[ico(ic)]),el("b",{class:tx?"tx":"",text:v}),el("span",{text:l})])};
   if(DSEG==="ov"){
-    body.appendChild(el("div",{class:"kpis"},[kp("eye",nfm(totV),"مشاهدات المنصات في آخر قراءة"),kp("users",nfm(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة في آخر قراءة",1),kp("film",String(m.VS.filter(function(x){return x.plat==="yt"}).length),"فيديوهات يوتيوب مقيسة")]));
+    body.appendChild(el("div",{class:"kpis"},[kp("eye",nfm(totV),"مشاهدات المنصات في آخر قراءة"),kp("users",nfm(totF),"إجمالي المتابعين"),kp("trophy",best?best.title:"-","أقوى منصة في آخر قراءة",1),(function(){var yn=m.VS.filter(function(x){return x.plat==="yt"}).length,pi=(m.PS.filter(function(x){return x.plat==="yt"})[0]||{}).items;return kp("film",String(yn),"فيديوهات يوتيوب مقيسة"+(pi!=null&&pi!==yn?" (القناة عليها "+pi+")":""))})()]));
     sec("grid","المنصات","اضغط على أي منصة لتفاصيلها. الأخضر يعني اتقرأت النهارده.");
     var mx=1;PS.forEach(function(x){if(x.views>mx)mx=x.views});var CODE={yt:"YT",tt1:"TT",tt2:"TT2",fb:"FB",ig:"IG",x:"X",x2:"X2",th:"TH"};var pg=el("div",{class:"pgrid"});
     PS.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){var isF=x.as_of===today;var f=el("span",{class:"fill "+(isF?"p-"+x.plat:"old")});f.style.width=Math.max(1,x.views==null?0:Math.round(x.views/mx*100))+"%";
@@ -252,7 +253,7 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
       body.appendChild(el("div",{class:"rk"},[el("i",{text:String(i+1)}),el("div",{class:"rn"},[el("span",{text:o.t}),el("span",{class:"htr"},[stk])]),el("span",{class:"hv",text:nfm(o.sum)})]))});
     body.appendChild(legendEl());
     sec("film","نفس الفيديو على كل منصة","الرقم بلون منصته. \"-\" يعني مفيش نسخة على المنصة، و\"؟\" يعني متنشر ولسه ما اتقراش.");var mt=el("div",{class:"tbl t9"});var hr=el("div",{class:"tr th"});hr.appendChild(el("span",{class:"hd",text:"الفيديو"}));VP.forEach(function(p){hr.appendChild(el("span",{class:"tc"},[el("i",{class:"dot p-"+p}),el("em",{text:PSH[p]})]))});mt.appendChild(hr);
-    vids.forEach(function(o){var rr=el("div",{class:"tr"}),mxv=vmax(o);rr.appendChild(el("span",{class:"tt",text:o.t}));VP.forEach(function(p){var v=o.v[p],has=o.v.hasOwnProperty(p);rr.appendChild(el("span",{class:v!=null?"num c-"+p+(v===mxv&&mxv>0?" best":""):"num na",text:v!=null?nfm(v):(has?"؟":"-")}))});mt.appendChild(rr)});body.appendChild(mt)}
+    vids.forEach(function(o){var rr=el("div",{class:"tr"}),mxv=vmax(o);var nm=el("span",{class:"tt",text:o.t});var ds=Object.keys(o.d||{}).map(function(k){return o.d[k]}).filter(Boolean);var uq=ds.filter(function(x,i){return ds.indexOf(x)===i}).sort();if(uq.length){var sd=el("span",{text:"قراءة "+uq.map(shortD).join(" و ")});sd.style.display="block";sd.style.fontSize="10.5px";sd.style.opacity="0.65";sd.style.marginTop="2px";nm.appendChild(sd)}rr.appendChild(nm);VP.forEach(function(p){var v=o.v[p],has=o.v.hasOwnProperty(p);rr.appendChild(el("span",{class:v!=null?"num c-"+p+(v===mxv&&mxv>0?" best":""):"num na",text:v!=null?nfm(v):(has?"؟":"-")}))});mt.appendChild(rr)});body.appendChild(mt)}
   if(DSEG==="an"){sec("trend","التحليل","كل رقم هنا من القراءات الحالية في الجدول. \"مقاس\" يعني رقم اتقرأ، و\"تقدير\" يعني استنتاج مني.");
     var an=analysisOf(m);if(!an.length)body.appendChild(el("p",{class:"muted",text:"لسه مفيش أرقام كفاية للتحليل."}));
     an.forEach(function(a){body.appendChild(el("div",{class:"ins"},[el("span",{class:"tg2 "+(a[0]==="مقاس"?"m":"e"),text:a[0]}),el("p",{text:a[1]})]))});
