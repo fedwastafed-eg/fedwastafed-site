@@ -143,7 +143,7 @@ function cdTick(){var ns=document.querySelectorAll(".cd");if(!ns.length){clearIn
     if(src.indexOf("T")>-1){var d=Math.round((Date.parse(src)-Date.now())/1000);if(d<=0){n.textContent="حان الوقت"+(lab?" · "+lab:"");n.classList.add("now")}else{n.textContent=clock(d)+(lab?" · "+lab:"")}}
     else{var r=nextIn(src);n.textContent=clock(r[0])+" · "+t12(r[1]);n.classList.toggle("soon",r[0]<600)}})}
 function cdStart(){cdTick();if(!TICK)TICK=setInterval(cdTick,1000)}
-var tabs=[["dash","لوحة الأرقام","grid"],["problems","مشاكل","alert"],["tasks","المهام الدورية","repeat"],["open","المعلّق","inbox"],["work","شغل المساعد","brief"],["accounts","الحسابات","users"],["stats","الإحصائيات","trend"],["quiz","سؤال اليوم","help"],["post","نشر محتوى","edit"],["log","سجل المنفذ","file"],["audit","فحص الموقع","check"]];
+var tabs=[["dash","لوحة الأرقام","grid"],["problems","مشاكل","alert"],["orders","الأوامر","brief"],["tasks","المهام الدورية","repeat"],["open","المعلّق","inbox"],["work","شغل المساعد","brief"],["accounts","الحسابات","users"],["stats","الإحصائيات","trend"],["quiz","سؤال اليوم","help"],["post","نشر محتوى","edit"],["log","سجل المنفذ","file"],["audit","فحص الموقع","check"]];
 var PSN={yt:"يوتيوب",tt1:"تيك توك قديم",tt2:"تيك توك جديد",fb:"فيسبوك",ig:"إنستجرام",x:"إكس 1",x2:"إكس 2",th:"ثريدز"};
 var MLAB={followers:"المتابعين",views:"المشاهدات",likes:"لايكات",comments:"كومنتات",shares:"مشاركات",posts:"المنشورات",reach:"الوصول",retention:"نسبة الاستمرار",avgview:"متوسط وقت المشاهدة",watchtime:"وقت المشاهدة",saves:"حفظ",reposts:"ريبوستات"};
 function extraRows(x){var E=x.extra||{},out=[];Object.keys(E).forEach(function(k){if(k==="admin"||k==="read"||k==="followers"||k==="views"||k==="posts")return;var m=E[k]||{},v=(m.t!=null?m.t:(m.v!=null?nfm(m.v):"-"));out.push([MLAB[k]||k,v+(m.at?(" · "+fmtA(m.at)):"")+(m.src?(" · "+m.src):"")])});if(E.admin&&E.admin.length)out.push(["محتاج جلسة أدمن",E.admin.join("، ")]);return out}
@@ -373,6 +373,14 @@ async function fillTab(tab,body){
       cdStart();
       if(nt.length){body.appendChild(el("h2",{text:"حاجات مهمة"}));var ul=el("ul",{class:"nl"});nt.forEach(function(x){ul.appendChild(el("li",{text:x.done}))});body.appendChild(ul)}
       body.appendChild(el("p",{class:"note",text:"آخر تحديث للقائمة: "+(tk2[0]?tk2[0].updated:"-")+". القائمة لقطة بتتحدث لما المساعد يحدّثها، مش لحظية."}))}
+    if(tab==="orders"){
+      var od=[];try{od=await api("panel_orders?select=*&order=sort,id")}catch(e){}
+      var SEC=[["pause","متوقف دلوقتي"],["progress","شغال عليه دلوقتي"],["order","ترتيب النشر المعتمد"],["rules","قواعد التعامل مع المنصات"],["content","قواعد المحتوى"]];
+      body.appendChild(el("p",{class:"note",text:"كل أمر هنا من كلامك أو موافقتك بس، ومعاه وقت ما قلته. مفيش حاجة مفترضة. أي أمر جديد بيتضاف هنا."}));
+      SEC.forEach(function(sc){var L=od.filter(function(x){return x.sec===sc[0]});if(!L.length)return;
+        body.appendChild(el("h2",{text:sc[1]+" ("+L.length+")"}));
+        L.forEach(function(x,i){var c=el("div",{class:"wk"},[el("div",{class:"wh"},[el("b",{text:(sc[0]==="order"?(i+1)+". ":"")+x.txt}),el("span",{class:"bd sch",text:x.said_at||""})])]);if(x.note)c.appendChild(el("p",{text:x.note}));body.appendChild(c)})});
+      if(!od.length)body.appendChild(el("p",{class:"muted",text:"لسه مفيش أوامر مسجلة."}))}
     if(tab==="problems"){
       var pv=[];try{pv=await api("panel_problems?select=*&order=detected_at.desc")}catch(e){}
       var mm3=await meta(),pcx=null;try{pcx=JSON.parse(mm3.problems_check||"null")}catch(e){}
