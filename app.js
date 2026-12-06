@@ -63,7 +63,7 @@ async function home(){loading();
   var posts=[];try{posts=await api("site_posts?select=*&kind=neq.hidden&order=sort.desc.nullsfirst,id.desc&limit=6")}catch(e){return fail()}
   clear(app);
   var h=el("div",{class:"hero big"},[el("span",{class:"logo lg",role:"img","aria-label":"شعار فيد واستفيد"}),el("div",{},[el("h1",{text:"هل تعلم؟ معلومة في فيديو قصير"}),el("p",{text:"فيديوهات بالمصري عن حقائق ومعلومات بتفاجئك."}),
-    el("div",{class:"chips"},[el("span",{class:"chip",text:"فيديوهين كل يوم"}),el("span",{class:"chip",text:"1 ظهرًا و9 مساءً بتوقيت مصر"})]),
+    el("div",{class:"chips"},[el("span",{class:"chip",text:"معلومة في دقيقة"}),el("span",{class:"chip",text:"محتوى بالمصري"})]),
     el("div",{class:"cta"},[el("a",{class:"btn light",href:"#/videos",text:"شوف المحتوى"}),el("a",{class:"btn",href:"#/platforms",text:"تابعنا"})])])]);
   app.appendChild(h);var qc=await quizCard();if(qc)app.appendChild(qc);
   app.appendChild(el("h2",{text:"آخر المنشور"}));
