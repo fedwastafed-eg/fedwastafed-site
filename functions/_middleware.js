@@ -6,7 +6,7 @@ const PREFIX = '/office';
 const PUBLIC = new Set([PREFIX + '/gate', PREFIX + '/gate.css', PREFIX + '/reset']);
 const COOKIE = 'office_session';
 const SESSION_DAYS = 30;
-const ITERATIONS = 120000;
+const ITERATIONS = 100000;
 
 function json(body, status, extra) {
     const headers = Object.assign({
