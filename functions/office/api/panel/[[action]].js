@@ -87,7 +87,7 @@ const WRITES = {
             source_name: sourceName,
             source_url: sourceUrl,
             day: day || null,
-            sort: Date.now()
+            sort: Math.floor(Date.now() / 1000)
         };
         await supabase(env, 'site_quiz', 'POST', row, 'return=minimal');
         return { ok: true };
