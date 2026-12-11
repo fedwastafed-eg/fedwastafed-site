@@ -465,7 +465,7 @@ async function fillTab(tab,body){
   return true
 }
 var routes={"":home,"/":home,"/videos":videos,"/platforms":platforms,"/about":about,"/panel":function(){panel()}};
-function route(){var h=location.hash.replace(/^#/,"")||"/";var key=h==="/"?"home":h.slice(1);
+function route(){var h=location.hash.replace(/^#/,"")||(/^\/panel(\.html)?\/?$/.test(location.pathname)?"/panel":"/");var key=h==="/"?"home":h.slice(1);
   document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-r")===key)});
   (routes[h]||home)();window.scrollTo(0,0);if(h!=="/panel")track("view",{path:(h==="/"?"/":h).slice(0,80)})}
 window.addEventListener("hashchange",route);route();pubUpd();setInterval(pubUpd,600000);
