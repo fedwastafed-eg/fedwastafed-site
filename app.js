@@ -272,7 +272,8 @@ function renderDash(body){clear(body);var ds=DATA||[],m=dashModel(ds),PS=m.PS,to
       var mm=function(v,l){return el("div",{},[el("b",{text:v}),el("span",{text:l})])};var isO=!!OPENP[x.plat];
       var hk=[el("span",{class:"pb "+x.plat,text:CODE[x.plat]||"?"}),el("b",{text:x.title})];
       var rd=(x.extra&&x.extra.read&&x.extra.read.at)||x.as_of;
-      if(!isF)hk.push(el("span",{class:"stale",text:rd?("آخر قراءة "+fmtA(rd)):"من غير قراءة"}));
+      var staleH=rd?(Date.now()-Date.parse(rd))/3600000:999;
+      if(staleH>36)hk.push(el("span",{class:"stale",text:rd?("آخر قراءة "+fmtA(rd)):"من غير قراءة"}));
       hk.push(el("span",{class:"chev"},[ico("chev")]));
       var head=el("button",{type:"button",class:"pch","aria-expanded":isO?"true":"false"},hk);
       var vs=m.VS.filter(function(v){return v.plat===x.plat}).sort(function(a,b){return (b.views||0)-(a.views||0)}),vm=vs.length?Math.max(1,vs[0].views||1):1;
