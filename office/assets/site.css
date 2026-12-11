@@ -703,3 +703,8 @@ body { background: var(--ds-page); }
 .panel-error { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--ds-danger-wash); color: var(--ds-danger); font-size: 12px; }
 .panel-chart { display: flex; align-items: flex-end; gap: 4px; height: 90px; padding: 8px 0; }
 .panel-bar { flex: 1; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--ds-teal) 60%, var(--ds-white)); }
+
+/* two-account rows on a card */
+.office-acc-rows{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.office-acc-row{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--ds-ink-2);border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+.office-acc-row b{color:var(--ds-ink);font-size:12.5px}

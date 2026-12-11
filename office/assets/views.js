@@ -124,6 +124,9 @@
                 (p.chip ? chip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</div>' +
                 '<p class="office-person-role">' + bdi(p.role) + '</p>' +
                 (p.line ? '<p class="office-person-line">' + txt(p.line) + '</p>' : '') +
+                (p.accounts ? '<ul class="office-acc-rows">' + p.accounts.map(function (a) {
+                    return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
+                }).join('') + '</ul>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: ' + bdi(st.last) + '</p>' +
                 (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') + '</article>';
         }).join('');
