@@ -16,7 +16,7 @@
             d.people.forEach(function (p) { counts[personStateOf(p.name).state] += 1; });
         });
         var links = [
-            ['/tasks', 'المهام'], ['/log', 'السجل'], ['/projects', 'مشاريع'],
+            ['/videos', 'الفيديوهات'], ['/tasks', 'المهام'], ['/log', 'السجل'], ['/projects', 'مشاريع'],
             ['/site-team', 'الموقع'], ['/numbers', 'الأرقام'], ['/live', 'المباشر']
         ].map(function (pair) {
             return '<a href="' + OFFICE_BASE + pair[0] + '" class="office-screen-link">' + esc(pair[1]) + '</a>';

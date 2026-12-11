@@ -191,6 +191,11 @@
         var html = null;
         if (window.OFFICE_LIVE) { window.OFFICE_LIVE.stop(); }
         if (path === '/') { html = V.screen(); }
+        else if (path === '/videos' && window.OFFICE_PANEL) {
+            app.innerHTML = '';
+            window.OFFICE_PANEL.render('videos').then(function (markup) { app.innerHTML = markup; });
+            return;
+        }
         else if (path === '/projects') { html = V.projects(); }
         else if (path === '/site-team') { html = V.siteTeam(); }
         else if (path === '/live') { html = window.OFFICE_LIVE ? window.OFFICE_LIVE.render() : V.tasks(); }

@@ -19,6 +19,7 @@ const READS = {
     quiz: { path: 'site_quiz?select=*&order=sort.asc,id.asc' },
     meta: { path: 'site_meta?select=*&order=key.asc' },
     videoNumbers: { path: 'site_video_numbers?select=*' },
+    videos: { path: 'office_videos?select=*&order=sort.asc,id.asc' },
     siteStats: { compute: 'stats' }
 };
 

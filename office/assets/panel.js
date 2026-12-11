@@ -219,6 +219,50 @@
                 '<section class="pg-group"><p class="pg-label">التفاصيل</p><h2 class="pg-heading">كل بند وآخر حاجة فيه</h2>' + list + '</section>';
         });
     };
+
+    VIEWS.videos = function () {
+        return get('videos').then(function (rows) {
+            var ORDER = ['جاهز — مستني موافقته', 'مستني قرارك', 'شغال عليه', 'مركون', 'محتاج تأكيد', 'مخطط', 'منشور'];
+            var TONE = {
+                'جاهز — مستني موافقته': 'waiting',
+                'مستني قرارك': 'waiting',
+                'شغال عليه': 'working',
+                'مركون': 'stopped',
+                'محتاج تأكيد': 'stopped',
+                'مخطط': 'stopped',
+                'منشور': 'working'
+            };
+            var counts = {};
+            rows.forEach(function (r) { counts[r.state] = (counts[r.state] || 0) + 1; });
+            var kpis = '<div class="panel-kpis">' + ORDER.filter(function (k) { return counts[k]; }).map(function (k) {
+                return '<div class="panel-kpi"><b>' + ar(counts[k]) + '</b><span>' + esc(k) + '</span></div>';
+            }).join('') + '</div>';
+
+            function card(r) {
+                var bits = [];
+                if (r.kind) { bits.push(chip(r.kind, 'ready')); }
+                if (r.seconds) { bits.push('<span class="panel-read">' + esc(String(Number(r.seconds).toFixed(1))) + ' ثانية</span>'); }
+                if (r.size) { bits.push('<span class="panel-read">' + bdi(r.size) + '</span>'); }
+                var plats = (r.platforms || []).map(function (x) { return chip(x, 'ready'); }).join('');
+                return '<article class="panel-card"><div class="panel-card-top"><b>' + bdi(r.title) + '</b>' +
+                    legend(r.state, TONE[r.state] || 'waiting') + '</div>' +
+                    (r.note ? '<p class="panel-line">' + bdi(r.note) + '</p>' : '') +
+                    ((bits.length || plats) ? '<p class="panel-read">' + bits.join(' · ') + (plats ? ' · ' + plats : '') + '</p>' : '') +
+                    (r.url ? '<a class="office-reply panel-link" href="' + esc(r.url) + '" target="_blank" rel="noreferrer">افتح الفيديو</a>' : '') +
+                    (r.source ? '<p class="panel-read">المصدر: ' + bdi(r.source) + '</p>' : '') +
+                    '</article>';
+            }
+
+            var sections = ORDER.filter(function (k) { return counts[k]; }).map(function (k) {
+                var list = rows.filter(function (r) { return r.state === k; }).map(card).join('');
+                return '<section class="pg-group"><p class="pg-label">' + esc(k) + '</p>' +
+                    '<h2 class="pg-heading">' + ar(counts[k]) + ' فيديو</h2>' + list + '</section>';
+            }).join('');
+
+            return head('الفيديوهات', ar(rows.length) + ' فيديو مسجل، وكل واحد بحالته') + kpis + sections;
+        });
+    };
+
     VIEWS.accounts = function () {
         return get('accounts').then(function (rows) {
             var groups = {}, order = [];
