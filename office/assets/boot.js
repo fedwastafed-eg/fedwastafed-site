@@ -172,6 +172,25 @@
         loadStats().then(paintStats);
     };
 
+    /* ---------- reply on any item ---------- */
+    document.addEventListener('click', function (event) {
+        var close = event.target.closest('[data-reply-close]');
+        if (close) { var open = document.querySelector('.office-reply-sheet'); if (open) { open.parentNode.removeChild(open); } var mask = document.querySelector('.office-sheet-mask'); if (mask) { mask.parentNode.removeChild(mask); } return; }
+        var copy = event.target.closest('[data-reply-copy]');
+        if (copy) {
+            var text = copy.getAttribute('data-reply-copy') || '';
+            if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(function () {}); }
+            copy.textContent = 'اتنسخ — افتح التطبيق والصقه';
+            return;
+        }
+        var button = event.target.closest('[data-reply]');
+        if (!button) { return; }
+        event.preventDefault();
+        var old = document.querySelector('.office-reply-sheet'); if (old) { old.parentNode.removeChild(old); }
+        var oldMask = document.querySelector('.office-sheet-mask'); if (oldMask) { oldMask.parentNode.removeChild(oldMask); }
+        document.body.insertAdjacentHTML('beforeend', U.replySheet(button.getAttribute('data-reply'), button.getAttribute('data-page')));
+    }, true);
+
     /* ---------- routing ---------- */
     var TAB_ROUTES = {
         numbers: 'dash', problems: 'problems', orders: 'orders', tasks: 'tasks', open: 'open',

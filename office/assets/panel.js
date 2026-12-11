@@ -3,7 +3,7 @@
 (function () {
     'use strict';
     var U = window.OFFICE_UI;
-    var icon = U.icon, esc = U.esc, txt = U.txt, bdi = U.bdi, chip = U.chip, legend = U.legend;
+    var icon = U.icon, esc = U.esc, txt = U.txt, bdi = U.bdi, chip = U.chip, legend = U.legend, replyPicker = U.replyPicker;
     var ar = window.OFFICE_DATA.arabicDigits;
     var B = '/office';
     var ROUTE = { dash: 'numbers' };
@@ -134,6 +134,7 @@
                     '<p class="panel-read">آخر قراءة: ' + esc(read) + '</p>' +
                     (list ? '<div class="panel-vlist">' + list + '</div>' : empty('مفيش أرقام لكل فيديو على المنصة دي.')) +
                     (rowLink(p) ? '<a class="office-reply panel-link" href="' + esc(rowLink(p)) + '" target="_blank" rel="noreferrer">افتح الحساب</a>' : '') +
+                    replyPicker(rowName(p), 'الأرقام') +
                     '</article>';
             }).join('');
 
@@ -178,6 +179,7 @@
                     '<p class="panel-line">' + bdi(r.reason || '') + '</p>' +
                     '<p class="panel-read">اتكشفت: ' + esc(dateOf(r.detected_at)) + '</p>' +
                     '<button type="button" class="office-reply panel-write" data-problem="' + esc(r.id) + '" data-status="' + esc(next) + '">' + esc(label) + '</button>' +
+                    replyPicker(r.title, 'المشاكل') +
                     '</article>';
             }).join('');
             return head('مشاكل', 'كل مشكلة وحالتها، والحالة بتتغير من هنا') + filters +
@@ -209,7 +211,7 @@
                 return '<article class="panel-card"><div class="panel-card-top"><b>' + bdi(r.name) + '</b>' +
                     (r.times ? legend(r.times, 'waiting') : '') + '</div>' +
                     (r.detail ? '<p class="panel-line">' + bdi(r.detail) + '</p>' : '') +
-                    '<p class="panel-read">' + bdi(r.schedule || '') + '</p></article>';
+                    '<p class="panel-read">' + bdi(r.schedule || '') + '</p>' + replyPicker(r.name, 'المهام الدورية') + '</article>';
             }).join('');
             return head('المهام الدورية', ar(rows.length) + ' مهمة ومواعيدها') +
                 '<section class="pg-group"><p class="pg-label">المهام</p><h2 class="pg-heading">اللي بتتكرر</h2>' + list + '</section>';
@@ -220,7 +222,7 @@
         return get('open').then(function (rows) {
             var list = rows.map(function (r) {
                 return '<article class="panel-card"><b>' + bdi(r.name) + '</b>' +
-                    (r.detail ? '<p class="panel-line">' + bdi(r.detail) + '</p>' : '') + '</article>';
+                    (r.detail ? '<p class="panel-line">' + bdi(r.detail) + '</p>' : '') + replyPicker(r.name, 'المعلّق') + '</article>';
             }).join('');
             return head('المعلّق', ar(rows.length) + ' حاجة مستنية') +
                 '<section class="pg-group"><p class="pg-label">مستني</p><h2 class="pg-heading">اللي واقف على حاجة</h2>' + (list || empty('مفيش حاجة معلقة.')) + '</section>';
@@ -239,7 +241,7 @@
                     legend(r.status || '-', r.status === 'خلص' ? 'working' : 'waiting') + '</div>' +
                     (r.done ? '<p class="panel-line">اتعمل: ' + bdi(r.done) + '</p>' : '') +
                     (r.latest ? '<p class="panel-read">' + bdi(r.latest) + '</p>' : '') +
-                    '<p class="panel-read">' + esc(dateOf(r.updated)) + (r.next_label ? ' · ' + bdi(r.next_label) : '') + '</p></article>';
+                    '<p class="panel-read">' + esc(dateOf(r.updated)) + (r.next_label ? ' · ' + bdi(r.next_label) : '') + '</p>' + replyPicker(r.title, 'شغل المساعد') + '</article>';
             }).join('');
             return head('شغل المساعد', ar(rows.length) + ' بند شغل') + summary +
                 '<section class="pg-group"><p class="pg-label">التفاصيل</p><h2 class="pg-heading">كل بند وآخر حاجة فيه</h2>' + list + '</section>';
@@ -276,6 +278,7 @@
                     ((bits.length || plats) ? '<p class="panel-read">' + bits.join(' · ') + (plats ? ' · ' + plats : '') + '</p>' : '') +
                     (r.url ? '<a class="office-reply panel-link" href="' + esc(r.url) + '" target="_blank" rel="noreferrer">افتح الفيديو</a>' : '') +
                     (r.source ? '<p class="panel-read">المصدر: ' + bdi(r.source) + '</p>' : '') +
+                    replyPicker(r.title, 'الفيديوهات') +
                     '</article>';
             }
 

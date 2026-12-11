@@ -3,7 +3,7 @@
     'use strict';
     var D = window.OFFICE_DATA;
     var U = window.OFFICE_UI;
-    var icon = U.icon, esc = U.esc, txt = U.txt, bdi = U.bdi, chip = U.chip, legend = U.legend, bar = U.bar, header = U.header, group = U.group, closing = U.closing, replyButton = U.replyButton;
+    var icon = U.icon, esc = U.esc, txt = U.txt, bdi = U.bdi, chip = U.chip, legend = U.legend, bar = U.bar, header = U.header, group = U.group, closing = U.closing, replyButton = U.replyButton, replyPicker = U.replyPicker;
     var ar = D.arabicDigits;
     var V = {};
 
@@ -68,6 +68,7 @@
             (person.line ? '<p class="office-solo-line">' + txt(person.line) + '</p>' : '') +
             '<p class="office-solo-last"><span class="office-solo-label">آخر حاجة:</span> ' + bdi(st.last) + '</p>' +
             (person.checks ? '<p class="office-solo-checks">' + person.checks.map(bdi).join(' · ') + '</p>' : '') +
+            replyPicker(person.name, dept.title) +
             '<button type="button" class="office-solo-back" data-solo-back>رجوع للمكتب</button></div>';
     };
 
@@ -131,7 +132,8 @@
                     return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
                 }).join('') + '</ul>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: ' + bdi(st.last) + '</p>' +
-                (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') + '</article>';
+                (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') +
+                replyPicker(p.name, d.title) + '</article>';
         }).join('');
         return bar(U.DEPT_ICONS[d.id] || 'dot') +
             header(d.title, d.people.length === 1 ? 'شخص واحد' : ar(d.people.length) + ' أشخاص', d.line) +

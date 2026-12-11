@@ -90,13 +90,29 @@
     }
     function chip(label, tone) { return '<span class="office-chip is-' + esc(tone) + '">' + esc(label) + '</span>'; }
     function legend(label, state) { return '<span class="office-legend is-' + esc(state) + '">' + esc(label) + '</span>'; }
-    function replyHref(topic, line) {
-        var short = line.length > 120 ? line.slice(0, 120).trim() + '…' : line;
-        var text = 'بخصوص ' + topic + ' — ' + short + ': ';
-        return 'https://wa.me/16508702892?text=' + encodeURIComponent(text);
+    var WA = '201002524186';
+    var TG = 'https://t.me/instinct_telegram_bot';
+    function replyText(topic, page) {
+        return 'بخصوص ' + topic + ' في المكتب' + (page ? ' — صفحة ' + page : '') + ': ';
     }
-    function replyButton(topic, line) {
-        return '<a class="office-reply" href="' + replyHref(topic, line) + '" target="_blank" rel="noreferrer">رد</a>';
+    function replyHref(topic, page) {
+        return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(replyText(topic, page));
+    }
+    function replyPicker(topic, page) {
+        return '<button type="button" class="office-reply" data-reply="' + esc(topic) + '" data-page="' + esc(page || '') + '">رد</button>';
+    }
+    function replySheet(topic, page) {
+        var text = replyText(topic, page);
+        var enc = encodeURIComponent(text);
+        return '<div class="office-sheet-mask" data-reply-close></div>' +
+            '<div class="office-reply-sheet" role="dialog" aria-label="رد على ' + esc(topic) + '">' +
+            '<p class="office-reply-title">رد على: ' + bdi(topic) + '</p>' +
+            '<a class="office-reply-opt" href="https://wa.me/' + WA + '?text=' + enc + '" target="_blank" rel="noreferrer">واتساب</a>' +
+            '<a class="office-reply-opt" href="' + TG + '?text=' + enc + '" target="_blank" rel="noreferrer">تليجرام</a>' +
+            '<button type="button" class="office-reply-opt" data-reply-copy="' + esc(text) + '">تطبيق إنستنت — انسخ النص</button>' +
+            '<p class="office-reply-note">تليجرام بيفتح البوت ومعاه النص لو التطبيق بيقبلها؛ لو مالقيتش النص، انسخه من هنا والصقه.</p>' +
+            '<button type="button" class="office-reply-close" data-reply-close>إلغاء</button>' +
+            '</div>';
     }
     function themeToggle() {
         var dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -116,5 +132,5 @@
     }
     function closing(text) { return '<p class="pg-closing">' + txt(text) + '</p>'; }
 
-    window.OFFICE_UI = { icon: icon, esc: esc, txt: txt, bdi: bdi, fmtDateTime: fmtDateTime, clock: clock, ltr: ltr, chip: chip, legend: legend, replyButton: replyButton, replyHref: replyHref, themeToggle: themeToggle, bar: bar, header: header, group: group, closing: closing, DEPT_ICONS: DEPT_ICONS, PERSON_ICONS: PERSON_ICONS };
+    window.OFFICE_UI = { icon: icon, esc: esc, txt: txt, bdi: bdi, fmtDateTime: fmtDateTime, clock: clock, ltr: ltr, chip: chip, legend: legend, replyButton: replyButton, replyHref: replyHref, replyPicker: replyPicker, replySheet: replySheet, replyText: replyText, themeToggle: themeToggle, bar: bar, header: header, group: group, closing: closing, DEPT_ICONS: DEPT_ICONS, PERSON_ICONS: PERSON_ICONS };
 })();
