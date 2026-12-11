@@ -192,6 +192,14 @@
         else if (path === '/numbers') { html = V.numbers(); }
         else if (path === '/live') { html = window.OFFICE_LIVE ? window.OFFICE_LIVE.render() : V.tasks(); }
         else if (path.indexOf('/d/') === 0) { html = V.department(path.slice(3)); }
+        else if (path === '/panel' || path.indexOf('/panel/') === 0) {
+            var tab = path.replace(/^\/panel\/?/, '') || 'dash';
+            if (window.OFFICE_PANEL) {
+                app.innerHTML = '';
+                window.OFFICE_PANEL.render(tab).then(function (markup) { app.innerHTML = markup; });
+                return;
+            }
+        }
         if (!html) {
             html = bar('question') + header('الصفحة مش موجودة', 'اللينك ده مش في المكتب', 'ارجع للمكتب من فوق واختار اللي إنت عايزه.');
             app.innerHTML = html;
@@ -229,6 +237,32 @@
             if (box) { box.innerHTML = ''; }
             return;
         }
+        var filter = target.closest('[data-filter]');
+        if (filter) {
+            window.PANEL_FILTER = filter.getAttribute('data-filter');
+            render();
+            return;
+        }
+        var problem = target.closest('[data-problem]');
+        if (problem) {
+            var id = problem.getAttribute('data-problem');
+            var status = problem.getAttribute('data-status');
+            problem.disabled = true;
+            problem.textContent = 'بيغيّر…';
+            window.OFFICE_PANEL.post('problem-status', { id: Number(id), status: status }).then(function (r) {
+                if (!r.ok) { throw new Error(r.error || 'write'); }
+                render();
+            }).catch(function () { problem.disabled = false; problem.textContent = 'مقدرتش أغيّر — جرب تاني'; });
+            return;
+        }
+        var del = target.closest('[data-quiz-delete]');
+        if (del) {
+            if (!window.confirm('تمسح السؤال ده؟')) { return; }
+            window.OFFICE_PANEL.post('quiz-delete', { id: Number(del.getAttribute('data-quiz-delete')) })
+                .then(function (r) { if (!r.ok) { throw new Error(r.error || 'write'); } render(); })
+                .catch(function () { window.alert('مقدرتش أمسح السؤال.'); });
+            return;
+        }
         var link = target.closest('a');
         if (link && link.origin === location.origin && link.target !== '_blank' && !link.hasAttribute('download')) {
             var url = link.pathname.replace(/^\/office/, '') || '/';
@@ -237,6 +271,41 @@
                 navigate(url);
             }
         }
+    });
+
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-form')) { return; }
+        event.preventDefault();
+        var data = {};
+        new FormData(form).forEach(function (value, key) { data[key] = String(value); });
+        var action = form.querySelector('.panel-submit');
+        var label = action ? action.textContent : '';
+        if (action) { action.disabled = true; action.textContent = 'بيبعت…'; }
+        function fail(message) {
+            if (action) { action.disabled = false; action.textContent = label; }
+            window.alert(message || 'مقدرش يبعت.');
+        }
+        var body = null;
+        if (data.o0 !== undefined) {
+            body = {
+                q: data.q, options: [data.o0, data.o1, data.o2], answer: Number(data.answer),
+                source_name: data.source_name, source_url: data.source_url
+            };
+            window.OFFICE_PANEL.post('quiz-add', body)
+                .then(function (r) { if (!r.ok) { throw new Error(r.field || r.error); } render(); })
+                .catch(function (e) { fail('راجع البيانات: ' + (e.message || '')); });
+            return;
+        }
+        if (data.kind !== undefined) {
+            window.OFFICE_PANEL.post('post-add', { kind: data.kind, title: data.title, body: data.body || '', url: data.url || '' })
+                .then(function (r) { if (!r.ok) { throw new Error(r.field || r.error); } render(); })
+                .catch(function (e) { fail('راجع البيانات: ' + (e.message || '')); });
+            return;
+        }
+        window.OFFICE_PANEL.post('log-add', { title: data.title, detail: data.detail || '' })
+            .then(function (r) { if (!r.ok) { throw new Error(r.field || r.error); } render(); })
+            .catch(function (e) { fail('راجع البيانات: ' + (e.message || '')); });
     });
 
     window.addEventListener('popstate', render);
