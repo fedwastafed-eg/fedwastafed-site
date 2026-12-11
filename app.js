@@ -79,7 +79,7 @@ var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],
 var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|(?:www\.)?facebook\.com|x\.com|www\.threads\.com)\//;
 var NUMS={};
 var SHOW_NUMS=false; /* hidden from the public site by the 3:38 AM decision: numbers live in the panel only. Code kept, switch on when asked. */
-async function numsMap(){if(!SHOW_NUMS)return NUMS;try{var r=await api("site_video_numbers?select=title,plat,views,as_of");var o={};(r||[]).forEach(function(x){if(x.views==null)return;(o[x.title]=o[x.title]||[]).push(x)});NUMS=o}catch(e){NUMS=NUMS||{}}return NUMS}
+async function numsMap(){if(!SHOW_NUMS&&!sessionStorage.getItem("fwa_session"))return NUMS;try{var r=await api("site_video_numbers?select=title,plat,views,as_of");var o={};(r||[]).forEach(function(x){if(x.views==null)return;(o[x.title]=o[x.title]||[]).push(x)});NUMS=o}catch(e){NUMS=NUMS||{}}return NUMS}
 var NSTOP={"تعرف":1,"إن":1,"ايه":1,"إيه":1,"ازاي":1,"إزاي":1,"في":1,"من":1,"على":1,"عن":1,"مع":1,"اللي":1,"هو":1,"هي":1,"ده":1,"دي":1,"كل":1,"بعد":1,"قبل":1,"بين":1};
 function nnorm(x){return String(x||"").replace(/[^0-9A-Za-z\u0600-\u06FF]+/g,"").toLowerCase()}
 function ntoks(x){return String(x||"").replace(/[^0-9A-Za-z\u0600-\u06FF]+/g," ").trim().split(/\s+/).filter(function(t){return t.length>1&&!NSTOP[t]})}
