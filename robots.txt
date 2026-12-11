@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /panel
-Disallow: /panel.html
 
 Sitemap: https://fedwastafed-site.pages.dev/sitemap.xml
