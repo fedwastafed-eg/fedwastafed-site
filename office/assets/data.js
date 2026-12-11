@@ -97,7 +97,7 @@ var departments = [
         people: [
             { name: 'Google Flow (Veo)', role: 'كليب فيديو حقيقي، حوالي ٥ كليبات في اليوم', chip: { label: 'متاح', tone: 'live' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند — شغال' }, { n: 'الحساب ٢', state: 'حسابك الشخصي — محتاج تأكيد' }]},
             { name: 'Dreamina', role: 'صور وكليبات', chip: { label: 'كريدت صفر', tone: 'zero' } },
-            { name: 'Meta Muse', role: 'كليبات متحركة، ومحدود في مصر', chip: { label: 'محدود', tone: 'limited' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند — محدود في مصر' }, { n: 'الحساب ٢', state: 'محتاج تأكيد — مفيش حساب تاني مسجل' }]},
+            { name: 'Meta Muse', role: 'كليبات متحركة، ومحدود في مصر', chip: { label: 'محدود', tone: 'limited' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند fedwastafed_eg — الخطة المجانية، من غير توكنز' }, { n: 'الحساب ٢', state: 'حسابك الشخصي godlenmack — عليه الكريدت (آخر رقم مسجل ٩٢٨ مليون)، وآخر فيلم اتعمل عليه' }], line: 'الاتنين تحت نفس حساب ميتا، وميوز واحد من البروفايلات اللي تحته.'},
             { name: 'Wan 2.2', role: 'كليبات قصيرة بترخيص تجاري', chip: { label: 'متاح', tone: 'live' } },
             { name: 'FLUX', role: 'صور بديلة', chip: { label: 'متاح', tone: 'live' } },
             { name: 'Gemini TTS Rasalgethi', role: 'التعليق الصوتي', chip: { label: 'متاح', tone: 'live' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند — شغال' }, { n: 'الحساب ٢', state: 'حسابك الشخصي — محتاج تأكيد' }]},
