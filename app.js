@@ -78,7 +78,8 @@ async function home(){loading();
 var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],["ig","إنستجرام"],["fb","فيسبوك"],["x","إكس"],["x2","إكس 2"],["th","ثريدز"]];
 var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|(?:www\.)?facebook\.com|x\.com|www\.threads\.com)\//;
 var NUMS={};
-async function numsMap(){try{var r=await api("site_video_numbers?select=title,plat,views,as_of");var o={};(r||[]).forEach(function(x){if(x.views==null)return;(o[x.title]=o[x.title]||[]).push(x)});NUMS=o}catch(e){NUMS=NUMS||{}}return NUMS}
+var SHOW_NUMS=false; /* hidden from the public site by the 3:38 AM decision: numbers live in the panel only. Code kept, switch on when asked. */
+async function numsMap(){if(!SHOW_NUMS)return NUMS;try{var r=await api("site_video_numbers?select=title,plat,views,as_of");var o={};(r||[]).forEach(function(x){if(x.views==null)return;(o[x.title]=o[x.title]||[]).push(x)});NUMS=o}catch(e){NUMS=NUMS||{}}return NUMS}
 var NSTOP={"تعرف":1,"إن":1,"ايه":1,"إيه":1,"ازاي":1,"إزاي":1,"في":1,"من":1,"على":1,"عن":1,"مع":1,"اللي":1,"هو":1,"هي":1,"ده":1,"دي":1,"كل":1,"بعد":1,"قبل":1,"بين":1};
 function nnorm(x){return String(x||"").replace(/[^0-9A-Za-z\u0600-\u06FF]+/g,"").toLowerCase()}
 function ntoks(x){return String(x||"").replace(/[^0-9A-Za-z\u0600-\u06FF]+/g," ").trim().split(/\s+/).filter(function(t){return t.length>1&&!NSTOP[t]})}
@@ -93,7 +94,7 @@ function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||
   if(id)th.appendChild(el("img",{src:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",alt:"",loading:"lazy"}));else th.appendChild(el("span",{class:"phtxt",text:p.title}));
   if(main)th.appendChild(el("span",{class:"play",text:"\u25B6"}));c.appendChild(th);
   c.appendChild(el("h3",{text:p.title}));if(p.body)c.appendChild(el("p",{text:p.body}));
-  var NN=numsFor(p.title);
+  var NN=SHOW_NUMS?numsFor(p.title):null;
   if(NN&&NN.length){var nrow=el("div",{class:"nums"}),rows=NN.slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
     var dts=rows.map(function(x){return String(x.as_of||"").slice(0,10)}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort();
     rows.forEach(function(x){var chip=el("span",{class:"nchip"},[el("i",{class:"dot p-"+x.plat}),document.createTextNode(" "+(PSN[x.plat]||x.plat)+" "+nfm(x.views))]);
