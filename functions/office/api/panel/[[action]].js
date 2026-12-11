@@ -19,8 +19,86 @@ const READS = {
     quiz: { path: 'site_quiz?select=*&order=sort.asc,id.asc' },
     meta: { path: 'site_meta?select=*&order=key.asc' },
     videoNumbers: { path: 'site_video_numbers?select=*' },
-    siteStats: { path: 'rpc/get_stats', method: 'POST', body: {} }
+    siteStats: { compute: 'stats' }
 };
+
+
+/* The same numbers get_stats returns, computed here from site_events with the same definitions:
+ * Cairo days, 60-day window, views = kind 'view', clicks = kind 'click', distinct visitors by vid. */
+const cairoDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+function dayOf(ts) { return cairoDay.format(new Date(ts)); }
+
+function shiftDay(day, days) {
+    const d = new Date(day + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+}
+
+async function siteEvents(env) {
+    const since = new Date(Date.now() - 60 * 86400000).toISOString();
+    const rows = [];
+    for (let page = 0; page < 12; page += 1) {
+        const batch = await supabase(env,
+            'site_events?select=kind,path,target,plat,vid,ts&ts=gt.' + encodeURIComponent(since) +
+            '&order=ts.asc&limit=1000&offset=' + (page * 1000));
+        if (!Array.isArray(batch) || !batch.length) { break; }
+        rows.push(...batch);
+        if (batch.length < 1000) { break; }
+    }
+    return rows;
+}
+
+async function computeStats(env) {
+    const rows = await siteEvents(env);
+    const today = cairoDay.format(new Date());
+    const d7 = shiftDay(today, -7);
+    const d30 = shiftDay(today, -30);
+    const d14 = shiftDay(today, -14);
+
+    const visitors = { today: new Set(), d7: new Set(), d30: new Set() };
+    let viewsToday = 0, views7 = 0, views30 = 0;
+    const pages = new Map(), videos = new Map(), plats = new Map(), days = new Map();
+
+    rows.forEach((row) => {
+        const d = dayOf(row.ts);
+        if (row.kind === 'view') {
+            if (d === today) { viewsToday += 1; if (row.vid) { visitors.today.add(row.vid); } }
+            if (d > d7) { views7 += 1; if (row.vid) { visitors.d7.add(row.vid); } }
+            if (d > d30) {
+                views30 += 1;
+                if (row.vid) { visitors.d30.add(row.vid); }
+                const key = row.path || '';
+                pages.set(key, (pages.get(key) || 0) + 1);
+            }
+        }
+        if (row.kind === 'click' && d > d30) {
+            const target = row.target || '';
+            videos.set(target, (videos.get(target) || 0) + 1);
+            const plat = row.plat || '';
+            plats.set(plat, (plats.get(plat) || 0) + 1);
+        }
+        if (d > d14) {
+            const entry = days.get(d) || { v: 0, u: new Set() };
+            if (row.kind === 'view') { entry.v += 1; if (row.vid) { entry.u.add(row.vid); } }
+            days.set(d, entry);
+        }
+    });
+
+    const top = (map, keyName, limit) => Array.from(map.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, limit || 100)
+        .map((entry) => ({ [keyName]: entry[0], n: entry[1] }));
+
+    return {
+        visitors: { today: visitors.today.size, d7: visitors.d7.size, d30: visitors.d30.size },
+        views: { today: viewsToday, d7: views7, d30: views30 },
+        pages: top(pages, 'p', 8),
+        videos: top(videos, 't', 10),
+        plats: top(plats, 'p'),
+        days: Array.from(days.entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((entry) => ({ d: entry[0], v: entry[1].v, u: entry[1].u.size }))
+    };
+}
 
 function json(body, status) {
     return new Response(JSON.stringify(body), {
@@ -152,7 +230,7 @@ export async function onRequest(context) {
             return json({ error: 'not_allowed' }, 404);
         }
         try {
-            const data = await supabase(env, read.path, read.method || 'GET', read.body);
+            const data = read.compute === 'stats' ? await computeStats(env) : await supabase(env, read.path, read.method || 'GET', read.body);
             return json({ ok: true, data: data === null ? [] : data });
         } catch (error) {
             audit(env, request, action, 'read_failed');
