@@ -82,12 +82,11 @@ async function numsMap(){try{var r=await api("site_video_numbers?select=title,pl
 var NSTOP={"تعرف":1,"إن":1,"ايه":1,"إيه":1,"ازاي":1,"إزاي":1,"في":1,"من":1,"على":1,"عن":1,"مع":1,"اللي":1,"هو":1,"هي":1,"ده":1,"دي":1,"كل":1,"بعد":1,"قبل":1,"بين":1};
 function nnorm(x){return String(x||"").replace(/[^0-9A-Za-z\u0600-\u06FF]+/g,"").toLowerCase()}
 function ntoks(x){return String(x||"").replace(/[^0-9A-Za-z\u0600-\u06FF]+/g," ").trim().split(/\s+/).filter(function(t){return t.length>1&&!NSTOP[t]})}
-function numsFor(t){if(!t)return null;if(NUMS[t])return NUMS[t];var k=nnorm(t),keys=Object.keys(NUMS),best=null;
- keys.forEach(function(q){var qk=nnorm(q);if(k&&qk&&(qk.indexOf(k)>-1||k.indexOf(qk)>-1)){if(!best)best=q}});
- if(best)return NUMS[best];
- var T=ntoks(t),bs=0;if(!T.length)return null;
- keys.forEach(function(q){var B=ntoks(q);if(!B.length)return;var h=0;T.forEach(function(x){if(B.indexOf(x)>-1)h++});var sc=h/Math.min(T.length,B.length);if(sc>bs){bs=sc;best=q}});
- return bs>=0.7?NUMS[best]:null}
+function numsFor(t){if(!t)return null;if(NUMS[t])return NUMS[t];var k=nnorm(t),keys=Object.keys(NUMS),c=[];
+ keys.forEach(function(q){var qk=nnorm(q);if(k&&qk&&(qk.indexOf(k)>-1||k.indexOf(qk)>-1)){c.push(q);return}
+  var T=ntoks(t),B=ntoks(q);if(!T.length||!B.length)return;var sh=T.length<=B.length?T:B,lo=T.length<=B.length?B:T,ok=true;
+  sh.forEach(function(x){if(lo.indexOf(x)<0)ok=false});if(ok)c.push(q)});
+ return c.length===1?NUMS[c[0]]:null}
 function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||p.url);
   var RM=p.links_removed||{};var main=null;["yt","ig","fb","x","th","tt1","tt2"].forEach(function(k){if(!main&&L[k]&&OK.test(L[k])&&!RM[k])main=L[k]});if(!main&&p.url&&/^https:\/\//.test(p.url))main=p.url;
   var th=el(main?"a":"div",{class:"thumb"+(id?"":" ph")});if(main){th.setAttribute("href",main);th.setAttribute("target","_blank");th.setAttribute("rel","noopener noreferrer");th.setAttribute("aria-label",p.title);th.setAttribute("data-pl","main");th.setAttribute("data-vt",p.title)}
