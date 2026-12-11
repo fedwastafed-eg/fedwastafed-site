@@ -174,7 +174,7 @@
                 var label = next === 'appealed' ? 'استئناف' : next === 'resolved' ? 'اتحلت' : 'إرجاع لمفتوحة';
                 return '<article class="panel-card"><div class="panel-card-top"><b>' + bdi(r.title) + '</b>' +
                     legend(r.status === 'resolved' ? 'اتحلت' : r.status === 'appealed' ? 'استئناف' : 'مفتوحة', r.status === 'resolved' ? 'working' : r.status === 'appealed' ? 'waiting' : 'stopped') + '</div>' +
-                    '<p class="panel-read">' + esc(PLAT[r.plat] || r.plat) + ' · ' + bdi(r.account || '') + ' · ' + esc(r.kind || '') + '</p>' +
+                    '<p class="panel-read">' + bdi(r.account || '') + ' · ' + esc(r.kind || '') + '</p>' +
                     '<p class="panel-line">' + bdi(r.reason || '') + '</p>' +
                     '<p class="panel-read">اتكشفت: ' + esc(dateOf(r.detected_at)) + '</p>' +
                     '<button type="button" class="office-reply panel-write" data-problem="' + esc(r.id) + '" data-status="' + esc(next) + '">' + esc(label) + '</button>' +
