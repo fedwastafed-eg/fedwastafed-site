@@ -253,3 +253,17 @@ html{scrollbar-gutter:stable}
 .rk .rn span.htr{display:flex;height:8px;margin-top:6px;overflow:hidden}
 .rk .rn span.stk{display:flex;height:100%;border-radius:8px;overflow:hidden;gap:1px;flex:none}
 .rk .rn span.stk .sg{display:block;height:100%;min-width:2px;flex-shrink:1}
+
+/* --- 11 Dec 2026: nav icons, search, per-post numbers, stale badges --- */
+nav a{gap:6px}
+nav a svg.ico{width:15px;height:15px;flex:none;opacity:.9}
+.upd .nx{display:inline-flex;align-items:center;gap:5px;margin-inline-start:8px;padding-inline-start:10px;border-inline-start:1px solid rgba(255,255,255,.25)}
+.upd .nx svg.ico{width:13px;height:13px;opacity:.9}
+.upd .nx .cd{font-variant-numeric:tabular-nums}
+.search{display:flex;align-items:center;gap:8px;max-width:430px;margin:0 auto 12px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.search svg.ico{width:16px;height:16px;flex:none;opacity:.55}
+.search .srch{border:0;outline:0;background:transparent;width:100%;font:inherit;font-size:14px;color:inherit;min-height:26px}
+.nums{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 4px 8px;font-size:12.5px;color:var(--ink2)}
+.nums .nchip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.nums .ndt{font-size:11.5px;opacity:.7;white-space:nowrap}
+.stale{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--badbg);color:var(--badtx);border:1px solid var(--line2);white-space:nowrap}
