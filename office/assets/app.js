@@ -98,6 +98,9 @@
     function replyHref(topic, page) {
         return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(replyText(topic, page));
     }
+    function replyButton(topic, page) {
+        return replyPicker(topic, page);
+    }
     function replyPicker(topic, page) {
         return '<button type="button" class="office-reply" data-reply="' + esc(topic) + '" data-page="' + esc(page || '') + '">رد</button>';
     }
