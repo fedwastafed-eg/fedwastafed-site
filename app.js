@@ -94,9 +94,13 @@ function card(p){var L=p.links||{},c=el("div",{class:"card"});var id=ytid(L.yt||
   if(main)th.appendChild(el("span",{class:"play",text:"\u25B6"}));c.appendChild(th);
   c.appendChild(el("h3",{text:p.title}));if(p.body)c.appendChild(el("p",{text:p.body}));
   var NN=numsFor(p.title);
-  if(NN&&NN.length){var nrow=el("div",{class:"nums"});NN.slice().sort(function(a,b){return (b.views||0)-(a.views||0)}).forEach(function(x){nrow.appendChild(el("span",{class:"nchip"},[el("i",{class:"dot p-"+x.plat}),document.createTextNode(" "+(PSN[x.plat]||x.plat)+" "+nfm(x.views))]))});
-    var dts=NN.map(function(x){return String(x.as_of||"").slice(0,10)}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort();
-    if(dts.length)nrow.appendChild(el("span",{class:"ndt",text:"قراءة "+dts.map(function(d){return fmtA(d)}).join(" و ")}));c.appendChild(nrow)}
+  if(NN&&NN.length){var nrow=el("div",{class:"nums"}),rows=NN.slice().sort(function(a,b){return (b.views||0)-(a.views||0)});
+    var dts=rows.map(function(x){return String(x.as_of||"").slice(0,10)}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort();
+    rows.forEach(function(x){var chip=el("span",{class:"nchip"},[el("i",{class:"dot p-"+x.plat}),document.createTextNode(" "+(PSN[x.plat]||x.plat)+" "+nfm(x.views))]);
+      if(dts.length>1&&x.as_of)chip.appendChild(el("span",{style:"font-size:10.5px;opacity:.6",text:" \u00b7 "+fmtA(x.as_of)}));
+      nrow.appendChild(chip)});
+    if(dts.length===1)nrow.appendChild(el("span",{class:"ndt",text:"\u0642\u0631\u0627\u0621\u0629 "+fmtA(dts[0])}));
+    c.appendChild(nrow)}
   var ch=el("div",{class:"links"});PN.forEach(function(n){if(L[n[0]]&&OK.test(L[n[0]])){if(RM[n[0]]){var gs=el("span",{class:"lk",text:n[1]+" · "+RM[n[0]]});gs.style.opacity=".55";gs.style.textDecoration="line-through";gs.setAttribute("aria-label",n[1]+": "+RM[n[0]]);ch.appendChild(gs)}else ch.appendChild(el("a",{class:"lk","data-pl":n[0],"data-vt":p.title,href:L[n[0]],target:"_blank",rel:"noopener noreferrer",text:n[1]}))}});
   if(ch.childNodes.length)c.appendChild(ch);return c}
 var ORD="site_posts?select=*&kind=neq.hidden&order=sort.desc.nullsfirst,id.desc";
