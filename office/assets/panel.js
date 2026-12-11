@@ -249,14 +249,16 @@
                     return '<div class="panel-vrow"><span>' + bdi(String(x[key] || x.p || x.title || '-')) + '</span><b>' + num(x.n || x.clicks || x.views) + '</b></div>';
                 }).join('') + '</div>';
             }
-            var days = Array.isArray(s.daily) ? s.daily : (Array.isArray(s.chart) ? s.chart : []);
+            var days = Array.isArray(s.days) ? s.days : [];
+            var peak = days.reduce(function (m, d) { return Math.max(m, Number(d.v || 0)); }, 0) || 1;
             var chart = days.length ? '<div class="panel-chart">' + days.slice(-14).map(function (d) {
-                var h = Math.max(2, Math.min(100, Number(d.n || d.views || 0)));
-                return '<span class="panel-bar" style="height:' + h + '%" title="' + esc(String(d.d || '')) + '"></span>';
-            }).join('') + '</div>' : '';
+                var h = Math.max(3, Math.round(Number(d.v || 0) / peak * 100));
+                return '<span class="panel-bar" style="height:' + h + '%" title="' + esc(String(d.d || '') + ' · ' + Number(d.v || 0)) + '"></span>';
+            }).join('') + '</div>' +
+                '<p class="panel-read">' + ar(days.length) + ' يوم · أعلى يوم ' + num(peak) + ' مشاهدة</p>' : '';
             return head('الإحصائيات', 'زوار ومشاهدات الموقع من إحصائيات الموقع') + kpis +
                 '<section class="pg-group"><p class="pg-label">الصفحات</p><h2 class="pg-heading">أكتر صفحات بتتفتح</h2>' + rows(s.pages, 'pages', 'p') + '</section>' +
-                '<section class="pg-group"><p class="pg-label">الفيديوهات</p><h2 class="pg-heading">أكتر فيديوهات بتتدوس</h2>' + rows(s.videos || s.clicks, 'videos', 'vid') + '</section>' +
+                '<section class="pg-group"><p class="pg-label">الفيديوهات</p><h2 class="pg-heading">أكتر فيديوهات بتتدوس</h2>' + rows(s.videos || s.clicks, 'videos', 't') + '</section>' +
                 (chart ? '<section class="pg-group"><p class="pg-label">آخر ١٤ يوم</p><h2 class="pg-heading">الحركة اليومية</h2>' + chart + '</section>' : '');
         });
     };
