@@ -1,4 +1,4 @@
-/* The twelve panel tabs, as office pages under /office/panel/*. Every read and write goes through
+/* The twelve panel tabs, as short office routes (/office/numbers, /office/stats, ...). Every read and write goes through
  * the allow-listed Function; nothing here talks to Supabase directly. */
 (function () {
     'use strict';
@@ -6,6 +6,7 @@
     var icon = U.icon, esc = U.esc, txt = U.txt, bdi = U.bdi, chip = U.chip, legend = U.legend;
     var ar = window.OFFICE_DATA.arabicDigits;
     var B = '/office';
+    var ROUTE = { dash: 'numbers' };
 
     var TABS = [
         ['dash', 'لوحة الأرقام', 'chart'],
@@ -37,7 +38,7 @@
 
     function bar(active) {
         var links = TABS.map(function (t) {
-            return '<a href="' + B + '/panel/' + t[0] + '" class="panel-tab' + (t[0] === active ? ' is-on' : '') + '">' + icon(t[2], 13) + esc(t[1]) + '</a>';
+            return '<a href="' + B + '/' + (ROUTE[t[0]] || t[0]) + '" class="panel-tab' + (t[0] === active ? ' is-on' : '') + '">' + icon(t[2], 13) + esc(t[1]) + '</a>';
         }).join('');
         return '<div class="office-dept-bar"><a href="' + B + '/" class="office-back">رجوع للمكتب</a>' +
             '<span class="office-bar-end">' + U.themeToggle() + '<span class="office-icon-badge">' + icon('layout', 18) + '</span></span></div>' +

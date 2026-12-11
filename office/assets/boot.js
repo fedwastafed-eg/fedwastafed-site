@@ -173,6 +173,12 @@
     };
 
     /* ---------- routing ---------- */
+    var TAB_ROUTES = {
+        numbers: 'dash', problems: 'problems', orders: 'orders', tasks: 'tasks', open: 'open',
+        work: 'work', accounts: 'accounts', stats: 'stats', quiz: 'quiz', post: 'post',
+        log: 'log', audit: 'audit'
+    };
+    var SHORT_OF = { dash: 'numbers' };
     function pathOf() {
         var path = location.pathname.replace(/\/+$/, '');
         if (path === '/office') { return '/'; }
@@ -185,20 +191,19 @@
         var html = null;
         if (window.OFFICE_LIVE) { window.OFFICE_LIVE.stop(); }
         if (path === '/') { html = V.screen(); }
-        else if (path === '/tasks') { html = V.tasks(); }
-        else if (path === '/log') { html = V.log(); }
         else if (path === '/projects') { html = V.projects(); }
         else if (path === '/site-team') { html = V.siteTeam(); }
-        else if (path === '/numbers') { html = V.numbers(); }
         else if (path === '/live') { html = window.OFFICE_LIVE ? window.OFFICE_LIVE.render() : V.tasks(); }
         else if (path.indexOf('/d/') === 0) { html = V.department(path.slice(3)); }
+        else if (TAB_ROUTES[path.slice(1)] && window.OFFICE_PANEL) {
+            app.innerHTML = '';
+            window.OFFICE_PANEL.render(TAB_ROUTES[path.slice(1)]).then(function (markup) { app.innerHTML = markup; });
+            return;
+        }
         else if (path === '/panel' || path.indexOf('/panel/') === 0) {
-            var tab = path.replace(/^\/panel\/?/, '') || 'dash';
-            if (window.OFFICE_PANEL) {
-                app.innerHTML = '';
-                window.OFFICE_PANEL.render(tab).then(function (markup) { app.innerHTML = markup; });
-                return;
-            }
+            var legacy = path.replace(/^\/panel\/?/, '') || 'dash';
+            location.replace('/office/' + (SHORT_OF[legacy] || legacy) + location.search + location.hash);
+            return;
         }
         if (!html) {
             html = bar('question') + header('الصفحة مش موجودة', 'اللينك ده مش في المكتب', 'ارجع للمكتب من فوق واختار اللي إنت عايزه.');
@@ -206,7 +211,6 @@
             return;
         }
         app.innerHTML = html;
-        if (path === '/numbers') { V.afterNumbers(); }
         if (path === '/live' && window.OFFICE_LIVE) { window.OFFICE_LIVE.start(); }
     }
 
