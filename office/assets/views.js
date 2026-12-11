@@ -62,6 +62,9 @@
             '<div class="office-solo-head"><span class="office-node-circle is-' + st.state + '">' + icon(U.PERSON_ICONS[person.name] || 'dot', 16) + '</span>' +
             '<span class="office-solo-titles"><span class="office-solo-name">' + bdi(person.name) + '</span><span class="office-solo-role">' + txt(role) + '</span></span>' +
             legend(D.stateLabels[st.state], st.state) + '</div>' +
+            (person.accounts ? '<ul class="office-acc-rows">' + person.accounts.map(function (a) {
+                return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
+            }).join('') + '</ul>' : '') +
             (person.line ? '<p class="office-solo-line">' + txt(person.line) + '</p>' : '') +
             '<p class="office-solo-last"><span class="office-solo-label">آخر حاجة:</span> ' + bdi(st.last) + '</p>' +
             (person.checks ? '<p class="office-solo-checks">' + person.checks.map(bdi).join(' · ') + '</p>' : '') +
