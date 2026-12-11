@@ -75,6 +75,32 @@
         th: 'https://www.threads.com/@fedwastafed_eg'
     };
 
+
+    /* A platform row's own title wins over its key: tt1/tt2 are swapped between the link data and
+     * panel_stats, so a key must never name a platform here. Links are matched on the title too. */
+    var TITLE_LINK = [
+        ['القديم', 'https://www.tiktok.com/@fedwastafed.eg'],
+        ['الجديد', 'https://www.tiktok.com/@fedwastafed_eg'],
+        ['fedwastafedeg1', 'https://x.com/fedwastafedeg1'],
+        ['fedwastafed_eg', 'https://x.com/fedwastafed_eg'],
+        ['يوتيوب', 'https://www.youtube.com/channel/UCR62izgkSqFxdeSN948Io6w'],
+        ['فيسبوك', 'https://www.facebook.com/fedwastafed.eg'],
+        ['إنستجرام', 'https://www.instagram.com/fedwastafed_eg/'],
+        ['ثريدز', 'https://www.threads.com/@fedwastafed_eg']
+    ];
+    function rowName(row) {
+        return (row && (row.title || row.name)) || PLAT[row && row.plat] || (row && row.plat) || '-';
+    }
+    function rowLink(row) {
+        var own = row && (row.url || (row.extra && (row.extra.url || (row.extra.link || (row.extra.read && row.extra.read.url)))));
+        if (own) { return own; }
+        var name = String(rowName(row));
+        for (var i = 0; i < TITLE_LINK.length; i += 1) {
+            if (name.indexOf(TITLE_LINK[i][0]) >= 0) { return TITLE_LINK[i][1]; }
+        }
+        return '';
+    }
+
     var VIEWS = {};
 
     VIEWS.dash = function () {
@@ -97,7 +123,7 @@
                     return '<div class="panel-vrow"><span>' + bdi(v.title) + '</span><b>' + num(v.views) + '</b></div>';
                 }).join('');
                 return '<article class="panel-card">' +
-                    '<div class="panel-card-top"><b>' + esc(PLAT[p.plat] || p.title || p.plat) + '</b>' +
+                    '<div class="panel-card-top"><b>' + esc(rowName(p)) + '</b>' +
                     (stale ? legend('قراءة قديمة', 'stopped') : legend('متقراة', 'working')) + '</div>' +
                     '<div class="panel-nums">' +
                     '<span>متابعين <b>' + (p.followers_text || num(p.followers)) + '</b></span>' +
@@ -107,7 +133,7 @@
                     '</div>' +
                     '<p class="panel-read">آخر قراءة: ' + esc(read) + '</p>' +
                     (list ? '<div class="panel-vlist">' + list + '</div>' : empty('مفيش أرقام لكل فيديو على المنصة دي.')) +
-                    '<a class="office-reply panel-link" href="' + (PURL[p.plat] || '#') + '" target="_blank" rel="noreferrer">افتح الحساب</a>' +
+                    (rowLink(p) ? '<a class="office-reply panel-link" href="' + esc(rowLink(p)) + '" target="_blank" rel="noreferrer">افتح الحساب</a>' : '') +
                     '</article>';
             }).join('');
 
