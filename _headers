@@ -12,18 +12,3 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-/data/*
-  Access-Control-Allow-Origin: *
-  Content-Type: application/json; charset=utf-8
-  Cache-Control: public, max-age=300
-  X-Content-Type-Options: nosniff
-
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://tqkwiwahdyqztavqopge.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'
-  Access-Control-Allow-Origin: https://fedwastafed-site.pages.dev
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Cross-Origin-Opener-Policy: same-origin
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
