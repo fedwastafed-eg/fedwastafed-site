@@ -52,38 +52,6 @@ function row(n,v,d){var r=el("div",{class:"row"},[el("b",{text:n})]);if(v)r.appe
 var PL=[["يوتيوب","https://www.youtube.com/channel/UCR62izgkSqFxdeSN948Io6w"],["تيك توك","https://www.tiktok.com/@fedwastafed_eg"],["إنستجرام","https://www.instagram.com/fedwastafed_eg/"],["فيسبوك","https://www.facebook.com/fedwastafed.eg"],["إكس","https://x.com/fedwastafed_eg"],["إكس 2","https://x.com/fedwastafedeg1"],["ثريدز","https://www.threads.com/@fedwastafed_eg"]];
 function ytid(u){var m=/^https:\/\/(?:www\.)?(?:youtube\.com\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(u||"");return m?m[1]:null}
 
-/* ---------- تطبيق One: نسخة واحدة بتتقرا من version.json ---------- */
-var ONE_URL="https://one-social.pages.dev/version.json";
-var ONE_APK="https://one-social.pages.dev/one-1.0.0.apk";
-function oneSize(b){if(!b||isNaN(b))return "";var kb=b/1024;return (kb>=1024?(kb/1024).toFixed(1)+" ميجا":Math.round(kb)+" كيلو")}
-function oneDate(d){if(!d)return "";var p=String(d).slice(0,10).split("-");return p.length===3?(+p[2])+" / "+(+p[1])+" / "+p[0]:String(d)}
-function oneCard(){
-  var box=el("div",{class:"one-card"});
-  var h=el("div",{class:"one-head"},[el("b",{class:"one-name",text:"تطبيق One"})]);
-  var meta=el("p",{class:"one-meta",text:"بيقرا النسخة من المصدر…"});
-  var notes=el("p",{class:"one-notes"});
-  var btn=el("a",{class:"btn",href:ONE_APK,rel:"noopener noreferrer",download:"one-1.0.0.apk",text:"نزّل الـAPK"});
-  box.appendChild(h);box.appendChild(meta);box.appendChild(notes);box.appendChild(btn);
-  function paint(v){
-    if(!v||!v.version){meta.textContent="مقدرناش نقرا بيانات النسخة دلوقتي.";return}
-    var bits=["الإصدار "+v.version];
-    if(v.size)bits.push(oneSize(v.size));
-    if(v.date)bits.push(oneDate(v.date));
-    meta.textContent=bits.join(" · ");
-    notes.textContent=v.notes||"";
-    if(v.url&&/^https:\/\//.test(v.url)){btn.setAttribute("href",v.url);btn.setAttribute("download","one-"+v.version+".apk")}
-    box.setAttribute("data-version",v.version);
-  }
-  var last=null;
-  function pull(){
-    fetch(ONE_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})
-      .then(function(v){var key=JSON.stringify(v);if(key!==last){last=key;paint(v)}})
-      .catch(function(){if(!last){meta.textContent="مقدرناش نقرا بيانات النسخة دلوقتي."}});
-  }
-  pull();setInterval(pull,60000);
-  return box;
-}
-
 async function home(){loading();
   var posts=[];try{posts=await api("site_posts?select=*&kind=neq.hidden&order=sort.desc.nullsfirst,id.desc&limit=6")}catch(e){return fail()}
   await numsMap();
@@ -91,7 +59,7 @@ async function home(){loading();
   var h=el("div",{class:"hero big"},[el("span",{class:"logo lg",role:"img","aria-label":"شعار فيد واستفيد"}),el("div",{},[el("h1",{text:"هل تعلم؟ معلومة في فيديو قصير"}),el("p",{text:"فيديوهات بالمصري عن حقائق ومعلومات بتفاجئك."}),
     el("div",{class:"chips"},[el("span",{class:"chip",text:"معلومة في دقيقة"}),el("span",{class:"chip",text:"محتوى بالمصري"})]),
     el("div",{class:"cta"},[el("a",{class:"btn light",href:"#/videos",text:"شوف المحتوى"}),el("a",{class:"btn",href:"#/platforms",text:"تابعنا"})])])]);
-  app.appendChild(h);app.appendChild(oneCard());var qc=await quizCard();if(qc)app.appendChild(qc);
+  app.appendChild(h);var qc=await quizCard();if(qc)app.appendChild(qc);
   app.appendChild(el("h2",{text:"آخر المنشور"}));
   var g=el("div",{class:"cards"});posts.forEach(function(p){g.appendChild(card(p))});app.appendChild(g);
   app.appendChild(el("p",{},[el("a",{href:"#/videos",text:"كل المحتوى"})]));
@@ -143,7 +111,6 @@ async function videos(){loading();var posts;try{posts=await api(ORD)}catch(e){re
 async function platforms(){loading();var ps;try{ps=await api("site_platforms?select=*&order=sort")}catch(e){return fail()}
   clear(app);app.appendChild(hero("منصاتنا","تابعنا في أي مكان."));
   ps.forEach(function(p){var r=row(p.name,p.handle);if(p.url&&/^https:\/\//.test(p.url)){r.appendChild(el("a",{class:"btn sm",href:p.url,target:"_blank",rel:"noopener noreferrer",text:"افتح الصفحة"}))}app.appendChild(r)});
-  app.appendChild(oneCard());
   app.appendChild(el("p",{class:"note",text:"الاسم @fedwastafed_eg في معظم المنصات. على فيسبوك بنقطة بدل الشرطة التحتية."}))}
 function about(){clear(app);app.appendChild(hero("عن فيد واستفيد","قناة معلومات بالمصري."));
   app.appendChild(el("p",{text:"كل فيديو قصير فيه معلومة واحدة واضحة."}));
