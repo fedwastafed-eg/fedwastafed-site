@@ -195,11 +195,3 @@ nav a svg.ico{width:15px;height:15px;flex:none;opacity:.9}
 .nums .nchip{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .nums .ndt{font-size:11.5px;opacity:.7;white-space:nowrap}
 .stale{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--badbg);color:var(--badtx);border:1px solid var(--line2);white-space:nowrap}
-
-/* تطبيق One */
-.one-card{margin:18px 0;padding:16px 18px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
-.one-name{font-size:17px}
-.one-meta{margin:6px 0 4px;font-size:13px;color:var(--ink2);direction:rtl}
-.one-notes{margin:0 0 12px;font-size:13px;line-height:1.7;color:var(--ink2)}
-.one-card .btn{display:inline-block}
-@media(max-width:600px){.one-card{padding:14px}.one-card .btn{display:block;text-align:center;padding:11px 14px;font-size:15px}}
