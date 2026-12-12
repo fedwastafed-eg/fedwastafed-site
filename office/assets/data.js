@@ -118,6 +118,24 @@ var departments = [
         ],
     },
     {
+        id: 'ai',
+        path: '/ai',
+        title: 'فريق AI',
+        line: 'أدوات شغالة كموظفين: كل واحدة بدورها وحالتها وآخر حاجة اتعملت عليها.',
+        people: [
+            { name: 'Manus', role: 'وكيل تنفيذ — سلايدات، مواقع، فيديو، تصميم، بحث، أتمتة', chip: { label: 'متاح', tone: 'live' }, last: 'اتجرّب الدخول، الحساب شغال.' },
+            { name: 'Monica', role: 'مساعد بموديلات متعددة + توليد صور وفيديو وصوت + ChatPDF وترجمة', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'Gamma', role: 'سلايدات بالعربي وتصدير PPTX', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'Canva', role: 'تصميم بوستات وستوري وسلايدات، وأفضل دعم للخطوط العربية', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'Kling AI', role: 'توليد فيديو وصور (Kling 4.0)', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'Perplexity', role: 'بحث بمصادر في كل إجابة + وكلاء', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'Z.ai', role: 'شات بموديلات GLM-5.2 Max', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'SlidesAI', role: 'سلايدات من نص أو ملف', chip: { label: 'متاح', tone: 'live' }, last: 'مفيش استخدام مسجل.' },
+            { name: 'Qwen', role: 'شات بموديلات Qwen', chip: { label: 'متاح', tone: 'live' }, last: 'الحساب اتعمل والكابتشا اتعدّت، الحساب جاهز.' },
+            { name: 'Reflex', role: 'لوجو وبوستات وستوري بالمقاسات، صور وتعديلها، وفيديو بتعليق عربي', chip: { label: 'متاح', tone: 'live' }, last: 'اتجرّبت النهاردة: لوجو تجريبي استهلك ٣ وحدات، فاضل ٢٧ من ٣٠.' }
+        ],
+    },
+    {
         id: 'follow',
         path: '/follow',
         title: 'المتابعة',
