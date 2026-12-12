@@ -114,7 +114,7 @@ var departments = [
             { name: 'Perplexity', role: 'بحث بمصادر في كل إجابة + وكلاء', chip: { label: 'متاح', tone: 'live' }, url: 'https://perplexity.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — استخدام يومي محدود على المجاني' }], line: 'مفيش كارت.' },
             { name: 'Z.ai', role: 'شات بموديلات GLM-5.2 Max', chip: { label: 'متاح', tone: 'live' }, url: 'https://chat.z.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], line: 'مفيش اشتراك مدفوع ولا كارت.' },
             { name: 'SlidesAI', role: 'سلايدات من نص أو ملف', chip: { label: 'متاح', tone: 'live' }, url: 'https://app.slidesai.io', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free: ٢٠٠ كريدت شهريًا، ٢٥٠٠ حرف للعرض' }], line: 'مفيش كارت.' },
-            { name: 'Qwen', role: 'شات بموديلات Qwen', chip: { label: 'واقف على كابتشا', tone: 'wait' }, url: 'https://chat.qwen.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], line: 'واقف على كابتشا عند الدخول، ومحتاج تتفتح من إيدك قبل أي استخدام.' },
+            { name: 'Qwen', role: 'شات بموديلات Qwen', chip: { label: 'متاح', tone: 'live' }, url: 'https://chat.qwen.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], line: 'مجاني، ومفيش اشتراك مدفوع ولا كارت.' },
         ],
     },
     {
@@ -215,7 +215,7 @@ var personState = {
     'Perplexity': { state: 'ready', short: 'Perplexity', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Z.ai': { state: 'ready', short: 'Z.ai', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'SlidesAI': { state: 'ready', short: 'SlidesAI', last: 'مفيش استخدام مسجل في الذاكرة.' },
-    'Qwen': { state: 'waiting', short: 'Qwen', last: 'واقف على كابتشا عند الدخول.' },
+    'Qwen': { state: 'ready', short: 'Qwen', last: 'الحساب اتعمل والكابتشا اتعدّت، الحساب جاهز.' },
     'مراقب الأخبار': { state: 'ready', last: 'آخر دفعة أخبار مسجلة: ٣ ديسمبر.' },
     'ناشر القرآن': { state: 'ready', last: 'آخر صفحة: صفحة ٢٨، ٧ ديسمبر ٩:٠٧ الصبح.' },
     'صاحب الأرقام': { state: 'ready', last: 'مفيش سجل لآخر قراءة في الذاكرة.' },
