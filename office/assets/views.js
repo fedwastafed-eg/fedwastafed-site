@@ -65,6 +65,7 @@
             (person.accounts ? '<ul class="office-acc-rows">' + person.accounts.map(function (a) {
                 return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
             }).join('') + '</ul>' : '') +
+            (person.url ? '<p class="office-solo-checks"><a href="' + esc(person.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
             (person.line ? '<p class="office-solo-line">' + txt(person.line) + '</p>' : '') +
             '<p class="office-solo-last"><span class="office-solo-label">آخر حاجة:</span> ' + bdi(st.last) + '</p>' +
             (person.checks ? '<p class="office-solo-checks">' + person.checks.map(bdi).join(' · ') + '</p>' : '') +
@@ -131,6 +132,7 @@
                 (p.accounts ? '<ul class="office-acc-rows">' + p.accounts.map(function (a) {
                     return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
                 }).join('') + '</ul>' : '') +
+                (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: ' + bdi(st.last) + '</p>' +
                 (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') +
                 replyPicker(p.name, d.title) + '</article>';
