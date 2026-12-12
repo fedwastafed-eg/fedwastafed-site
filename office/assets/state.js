@@ -101,6 +101,67 @@
         });
     }
 
+    var KIND_TONE = { 'نشر': 'live', 'بناء': 'live', 'قرار': 'wait', 'ملف': 'off', 'مشكلة': 'zero', 'تنفيذ': 'live' };
+
+    function pathIs(prefix) {
+        var p = location.pathname.replace(/\/+$/, '');
+        return p === prefix;
+    }
+
+    function timeOf(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) { return ''; }
+        return clock.format(d);
+    }
+
+    function eventRow(e) {
+        var row = document.createElement('li');
+        row.className = 'office-event-row';
+        row.style.cssText = 'display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(0,0,0,.06)';
+        var badge = document.createElement('span');
+        badge.textContent = e.kind || 'تنفيذ';
+        badge.style.cssText = 'flex:0 0 auto;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid rgba(0,0,0,.14)';
+        if (KIND_TONE[e.kind] === 'zero') { badge.style.borderColor = '#b33'; badge.style.color = '#b33'; }
+        var body = document.createElement('span');
+        body.style.cssText = 'flex:1 1 auto;font-size:13px;line-height:1.6';
+        body.textContent = e.title + (e.detail ? ' — ' + e.detail : '');
+        var when = document.createElement('span');
+        when.style.cssText = 'flex:0 0 auto;font-size:11px;opacity:.7;direction:ltr';
+        when.textContent = timeOf(e.at);
+        row.appendChild(badge); row.appendChild(body); row.appendChild(when);
+        return row;
+    }
+
+    function renderEvents(events) {
+        if (!events || !events.length) { return; }
+        var host = document.querySelector('[data-live-events]');
+        if (!host) {
+            if (!(pathIs('/office') || pathIs('/office/log'))) { return; }
+            var app = document.getElementById('app');
+            if (!app) { return; }
+            host = document.createElement('section');
+            host.setAttribute('data-live-events', '');
+            host.style.cssText = 'margin:0 0 18px';
+            var title = document.createElement('p');
+            title.textContent = pathIs('/office/log') ? 'الأحداث (آخر ١٠٠)' : 'آخر الأحداث';
+            title.style.cssText = 'font-weight:600;margin:0 0 6px';
+            host.appendChild(title);
+            var list = document.createElement('ul');
+            list.style.cssText = 'list-style:none;margin:0;padding:0';
+            host.appendChild(list);
+            app.insertBefore(host, app.firstChild);
+        }
+        var ul = host.querySelector('ul');
+        if (!ul) { return; }
+        var limit = pathIs('/office/log') ? 100 : 5;
+        var next = document.createDocumentFragment();
+        events.slice(0, limit).forEach(function (e) { next.appendChild(eventRow(e)); });
+        var changed = ul.childElementCount !== Math.min(events.length, limit);
+        ul.textContent = '';
+        ul.appendChild(next);
+        if (changed) { flash(ul); }
+    }
+
     function apply(data) {
         var stamp = stampOf(data);
         if (stamp && stamp === lastStamp) { return; }
@@ -109,6 +170,7 @@
         showClock(stamp, data && data.source_label ? data.source_label : '');
         applyTasks(data && data.tasks);
         applyAgents(data && data.agents);
+        renderEvents(data && data.events);
         document.documentElement.setAttribute('data-live-state', stamp ? 'on' : 'empty');
     }
 
