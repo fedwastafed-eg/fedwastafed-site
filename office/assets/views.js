@@ -77,6 +77,37 @@
             '<button type="button" class="office-solo-back" data-solo-back>رجوع للمكتب</button></div>';
     };
 
+    /* ---------- one tool / person, as its own page ---------- */
+    V.detail = function (deptId, name) {
+        var d = D.departments.filter(function (x) { return x.id === deptId; })[0];
+        if (!d) { return null; }
+        var p = d.people.filter(function (x) { return x.name === name; })[0];
+        if (!p) { return null; }
+        var st = personStateOf(p.name);
+        var rows = '';
+        function line(label, value) {
+            if (!value) { return ''; }
+            return '<p class="office-person-line"><b>' + bdi(label) + ':</b> ' + bdi(value) + '</p>';
+        }
+        rows += line('الدور', p.role);
+        rows += line('الحالة', p.chip ? p.chip.label : D.stateLabels[st.state]);
+        (p.accounts || []).forEach(function (a) { rows += line('الحساب', a.n + ' — ' + a.state); });
+        rows += line('إيه اللي بيعمله', p.line);
+        rows += line('الحد المجاني', p.limit);
+        rows += line('آخر حاجة', st.last);
+        if (p.lastAt) { rows += line('وقتها', U.fmtDateTime ? U.fmtDateTime(p.lastAt) : p.lastAt); }
+        return bar(U.DEPT_ICONS[d.id] || 'dot') +
+            '<p style="margin:0 0 6px"><a href="/office/d/' + esc(d.id) + '" class="file-hover-underline">رجوع لـ' + txt(d.title) + '</a></p>' +
+            '<div class="office-solo">' +
+            '<div class="office-solo-head"><span class="office-node-circle is-' + st.state + '">' + icon(U.PERSON_ICONS[p.name] || 'dot', 16) + '</span>' +
+            '<span class="office-solo-titles"><span class="office-solo-name">' + bdi(p.name) + '</span>' +
+            '<span class="office-solo-role">' + txt(p.role) + '</span></span>' +
+            (p.chip ? liveChip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</div>' +
+            rows +
+            (p.url ? '<p class="office-solo-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="office-chip is-live" style="text-decoration:none">افتح الأداة</a></p>' : '') +
+            '</div>';
+    };
+
     /* ---------- tasks: the manager, the log, what runs now, the departments ---------- */
     V.tasks = function () {
         var manager = '<div class="office-manager"><div class="office-manager-top"><p class="office-manager-name">' + icon('crown', 20) + 'إنستنكت</p>' +
@@ -128,7 +159,7 @@
         if (!d) { return null; }
         var people = d.people.map(function (p) {
             var st = personStateOf(p.name);
-            return '<article class="office-person" data-agent="' + esc(p.name) + '"><div class="office-person-top"><div class="office-person-head">' +
+            return '<a class="office-person" data-agent="' + esc(p.name) + '" href="/office/d/' + esc(d.id) + '?p=' + encodeURIComponent(p.name) + '" style="text-decoration:none;color:inherit"><div class="office-person-top"><div class="office-person-head">' +
                 icon(U.PERSON_ICONS[p.name] || 'dot') + '<h3 class="office-person-name">' + bdi(p.name) + '</h3></div>' +
                 '<span data-agent-state>' + (p.chip ? liveChip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</span></div>' +
                 '<p class="office-person-role">' + bdi(p.role) + '</p>' +
@@ -139,7 +170,7 @@
                 (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: <span data-agent-last>' + bdi(st.last) + '</span></p>' +
                 (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') +
-                replyPicker(p.name, d.title) + '</article>';
+                replyPicker(p.name, d.title) + '</a>';
         }).join('');
         return bar(U.DEPT_ICONS[d.id] || 'dot') +
             header(d.title, d.people.length === 1 ? 'شخص واحد' : ar(d.people.length) + ' أشخاص', d.line) +
