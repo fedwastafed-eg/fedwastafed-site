@@ -93,7 +93,7 @@ var departments = [
         id: 'visual',
         path: '/visual',
         title: 'الصورة واللقطات',
-        line: 'أدوات المكتب: اللي بتطلّع الصور والكليبات والصوت، ووكلاء بيشتغلوا من المتصفح.',
+        line: 'أدوات المكتب: صور وكليبات وصوت وسلايدات وبحث، ووكلاء بيشتغلوا من المتصفح.',
         people: [
             { name: 'Google Flow (Veo)', role: 'كليب فيديو حقيقي، حوالي ٥ كليبات في اليوم', chip: { label: 'متاح', tone: 'live' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند — شغال' }, { n: 'الحساب ٢', state: 'حسابك الشخصي — محتاج تأكيد' }]},
             { name: 'Dreamina', role: 'صور وكليبات', chip: { label: 'كريدت صفر', tone: 'zero' } },
@@ -108,6 +108,10 @@ var departments = [
             { name: 'Manus', role: 'وكيل تنفيذ — سلايدات، مواقع، فيديو، تصميم، بحث، أتمتة', chip: { label: 'متاح', tone: 'live' }, url: 'https://manus.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free، ٣٠٠ كريديت كل يوم' }], line: 'بيشتغل من المتصفح، مفيش اشتراك مدفوع ولا كارت.' },
             { name: 'Monica', role: 'مساعد بموديلات متعددة (Gemini 4 Neon، GPT-6.2، Kimi K3.1) + توليد صور وفيديو وصوت + ChatPDF وترجمة وإضافة كروم', chip: { label: 'متاح', tone: 'live' }, url: 'https://monica.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free، ٤٠ استخدام في اليوم' }], line: 'بيشتغل من المتصفح، مفيش كارت.' },
             { name: 'Cue', role: 'وكلاء شخصيين — رقم وإيميل ومحفظة وكمبيوتر خاص بكل وكيل', chip: { label: 'محتاج تطبيق', tone: 'wait' }, url: 'https://cue.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free' }], line: 'مفيش نسخة ويب: بيشتغل من تطبيق الموبايل أو الماك أو واتساب، فمستني التطبيق قبل أي استخدام.' },
+            { name: 'Gamma', role: 'سلايدات بالعربي وتصدير PPTX', chip: { label: 'متاح', tone: 'live' }, url: 'https://gamma.app', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — خطة Free: ٤٠٠ كريديت عند التسجيل، ١٠ سلايدات للأمر، وبشعار Gamma' }], line: 'مفيش اشتراك مدفوع ولا كارت.' },
+            { name: 'Canva', role: 'تصميم بوستات وستوري وسلايدات، وأفضل دعم للخطوط العربية', chip: { label: 'متاح', tone: 'live' }, url: 'https://canva.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — خطة Free' }], line: 'مفيش كارت.' },
+            { name: 'Kling AI', role: 'توليد فيديو وصور (Kling 4.0)', chip: { label: 'متاح', tone: 'live' }, url: 'https://kling.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — كريديت يومي مجاني' }], line: 'مفيش كارت؛ الاستخدام على الكريديت المجاني اليومي.' },
+            { name: 'Perplexity', role: 'بحث بمصادر في كل إجابة + وكلاء', chip: { label: 'متاح', tone: 'live' }, url: 'https://perplexity.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — استخدام يومي محدود على المجاني' }], line: 'مفيش كارت.' },
         ],
     },
     {
@@ -159,7 +163,6 @@ var tasks = [
 var parked = [
     { name: 'PixVerse', why: 'المخرج مش صالح للنشر.', chip: { label: 'مرفوض', tone: 'off' } },
     { name: 'Vidu', why: 'المخرج مش صالح للنشر.', chip: { label: 'مرفوض', tone: 'off' } },
-    { name: 'Kling', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
     { name: 'Runway', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
     { name: 'ElevenLabs', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
 ];
@@ -203,6 +206,10 @@ var personState = {
     'Manus': { state: 'ready', short: 'Manus', last: 'اتجرّب الدخول، الحساب شغال.' },
     'Monica': { state: 'ready', short: 'Monica', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Cue': { state: 'waiting', short: 'Cue', last: 'مستني تطبيق الموبايل أو الماك، مفيش نسخة ويب.' },
+    'Gamma': { state: 'ready', short: 'Gamma', last: 'مفيش استخدام مسجل في الذاكرة.' },
+    'Canva': { state: 'ready', short: 'Canva', last: 'مفيش استخدام مسجل في الذاكرة.' },
+    'Kling AI': { state: 'ready', short: 'Kling', last: 'مفيش استخدام مسجل في الذاكرة.' },
+    'Perplexity': { state: 'ready', short: 'Perplexity', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'مراقب الأخبار': { state: 'ready', last: 'آخر دفعة أخبار مسجلة: ٣ ديسمبر.' },
     'ناشر القرآن': { state: 'ready', last: 'آخر صفحة: صفحة ٢٨، ٧ ديسمبر ٩:٠٧ الصبح.' },
     'صاحب الأرقام': { state: 'ready', last: 'مفيش سجل لآخر قراءة في الذاكرة.' },
