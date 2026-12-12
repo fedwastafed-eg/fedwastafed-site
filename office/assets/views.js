@@ -4,6 +4,10 @@
     var D = window.OFFICE_DATA;
     var U = window.OFFICE_UI;
     var icon = U.icon, esc = U.esc, txt = U.txt, bdi = U.bdi, chip = U.chip, legend = U.legend, bar = U.bar, header = U.header, group = U.group, closing = U.closing, replyButton = U.replyButton, replyPicker = U.replyPicker;
+    /* the same chip, but tagged so the live poller can rewrite it in place */
+    function liveChip(label, tone) {
+        return String(chip(label, tone)).replace('<span ', '<span data-chip data-tone="' + esc(tone || '') + '" ');
+    }
     var ar = D.arabicDigits;
     var V = {};
 
@@ -87,8 +91,8 @@
             '<span class="office-log-card-open file-hover-underline">افتح السجل</span></a>';
 
         var tasks = '<ul class="office-tasks">' + D.tasks.map(function (t) {
-            return '<li class="office-task"><div class="office-task-main"><p class="office-task-name">' + bdi(t.name) + '</p>' +
-                (t.detail ? '<p class="office-task-detail">' + bdi(t.detail) + '</p>' : '') + '</div>' + chip(t.chip.label, t.chip.tone) + '</li>';
+            return '<li class="office-task" data-task="' + esc(t.name) + '"><div class="office-task-main"><p class="office-task-name">' + bdi(t.name) + '</p>' +
+                (t.detail ? '<p class="office-task-detail">' + bdi(t.detail) + '</p>' : '') + '</div>' + liveChip(t.chip.label, t.chip.tone) + '</li>';
         }).join('') + '</ul>';
 
         var depts = '<div class="office-depts">' + D.departments.map(function (d) {
@@ -124,16 +128,16 @@
         if (!d) { return null; }
         var people = d.people.map(function (p) {
             var st = personStateOf(p.name);
-            return '<article class="office-person"><div class="office-person-top"><div class="office-person-head">' +
+            return '<article class="office-person" data-agent="' + esc(p.name) + '"><div class="office-person-top"><div class="office-person-head">' +
                 icon(U.PERSON_ICONS[p.name] || 'dot') + '<h3 class="office-person-name">' + bdi(p.name) + '</h3></div>' +
-                (p.chip ? chip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</div>' +
+                '<span data-agent-state>' + (p.chip ? liveChip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</span></div>' +
                 '<p class="office-person-role">' + bdi(p.role) + '</p>' +
                 (p.line ? '<p class="office-person-line">' + txt(p.line) + '</p>' : '') +
                 (p.accounts ? '<ul class="office-acc-rows">' + p.accounts.map(function (a) {
                     return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
                 }).join('') + '</ul>' : '') +
                 (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
-                '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: ' + bdi(st.last) + '</p>' +
+                '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: <span data-agent-last>' + bdi(st.last) + '</span></p>' +
                 (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') +
                 replyPicker(p.name, d.title) + '</article>';
         }).join('');
