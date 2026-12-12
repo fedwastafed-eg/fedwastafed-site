@@ -88,8 +88,12 @@
         var ad = window.OFFICE_DATA.arabicDigits;
         return ad(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + ad(d.getFullYear()) + ' · <bdi dir="ltr">' + clock(iso) + '</bdi>';
     }
-    function chip(label, tone) { return '<span class="office-chip is-' + esc(tone) + '">' + esc(label) + '</span>'; }
-    function legend(label, state) { return '<span class="office-legend is-' + esc(state) + '">' + esc(label) + '</span>'; }
+    /* A tool or agent that is stopped, waiting on something, or blocked reads red, not amber.
+       Owner's rule (12 Dec): موقوف / واقف / محتاج حاجة => red badge and red dot. متاح stays as it is. */
+    var STOP_WORDS = /موقوف|واقف|محتاج|موقوفة|واقفة/;
+    function toneOf(label, tone) { return STOP_WORDS.test(String(label || '')) ? 'stop' : tone; }
+    function chip(label, tone) { return '<span class="office-chip is-' + esc(toneOf(label, tone)) + '">' + esc(label) + '</span>'; }
+    function legend(label, state) { return '<span class="office-legend is-' + esc(STOP_WORDS.test(String(label || '')) ? 'stop' : state) + '">' + esc(label) + '</span>'; }
     var WA = '201002524186';
     var TG = 'https://t.me/instinct_telegram_bot';
     function replyText(topic, page) {
