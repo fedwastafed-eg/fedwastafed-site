@@ -120,7 +120,7 @@ var departments = [
             { name: 'ChatGPT', role: 'شات وموديلات OpenAI', chip: { label: 'متاح', tone: 'live' }, line: 'شات وموديلات OpenAI على خطة Free.', url: 'https://chatgpt.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'خطة Free', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Gemini', role: 'شات جوجل', chip: { label: 'متاح', tone: 'live' }, line: 'شات جوجل، مجاني بحساب جوجل.', url: 'https://gemini.google.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني بحساب جوجل', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Kimi', role: 'شات وموديل استدلال', chip: { label: 'واقف', tone: 'wait' }, line: 'شات وموديل استدلال. واقف عند التسجيل لأنه محتاج رقم صيني أو WeChat.', url: 'https://kimi.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '2026-12-12T10:54:00+02:00', last: 'واقف عند التسجيل (رقم صيني أو WeChat)' },
-            { name: 'Copilot', role: 'مساعد مايكروسوفت', chip: { label: 'واقف على تحقق بشري', tone: 'wait' }, line: 'مساعد مايكروسوفت. واقف على تحقق بشري Press & Hold.', url: 'https://copilot.microsoft.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '2026-12-12T10:54:00+02:00', last: 'واقف على تحقق بشري Press & Hold' }
+            { name: 'Copilot', role: 'مساعد مايكروسوفت', chip: { label: 'شغال', tone: 'live' }, line: 'مساعد مايكروسوفت. دخل بحساب جوجل ووصل لواجهة المحادثة، مفيش تحقق بشري.', url: 'https://copilot.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — دخول بجوجل، مفيش باسورد' }], limit: 'شخصي مجاني، من غير كارت', lastAt: '2026-12-12T12:15:00+02:00', last: 'شغال — اتأكدت بجلسة نظيفة ووصلت لواجهة المحادثة' }
         ],
     },
     {
@@ -227,7 +227,7 @@ var personState = {
     'ChatGPT': { state: 'ready', short: 'ChatGPT', last: 'مفيش استخدام مسجل.' },
     'Gemini': { state: 'ready', short: 'Gemini', last: 'مفيش استخدام مسجل.' },
     'Kimi': { state: 'waiting', short: 'Kimi', last: 'واقف عند التسجيل.' },
-    'Copilot': { state: 'waiting', short: 'Copilot', last: 'واقف على تحقق بشري.' },
+    'Copilot': { state: 'ready', short: 'Copilot', last: 'شغال — اتأكدت بجلسة نظيفة ووصلت لواجهة المحادثة.' },
     'مراقب الأخبار': { state: 'ready', last: 'آخر دفعة أخبار مسجلة: ٣ ديسمبر.' },
     'ناشر القرآن': { state: 'ready', last: 'آخر صفحة: صفحة ٢٨، ٧ ديسمبر ٩:٠٧ الصبح.' },
     'صاحب الأرقام': { state: 'ready', last: 'مفيش سجل لآخر قراءة في الذاكرة.' },
