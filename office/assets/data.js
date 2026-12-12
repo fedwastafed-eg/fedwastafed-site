@@ -93,7 +93,7 @@ var departments = [
         id: 'visual',
         path: '/visual',
         title: 'الصورة واللقطات',
-        line: 'الأدوات اللي بتطلّع الصور والكليبات والصوت والموسيقى.',
+        line: 'أدوات المكتب: اللي بتطلّع الصور والكليبات والصوت، ووكلاء بيشتغلوا من المتصفح.',
         people: [
             { name: 'Google Flow (Veo)', role: 'كليب فيديو حقيقي، حوالي ٥ كليبات في اليوم', chip: { label: 'متاح', tone: 'live' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند — شغال' }, { n: 'الحساب ٢', state: 'حسابك الشخصي — محتاج تأكيد' }]},
             { name: 'Dreamina', role: 'صور وكليبات', chip: { label: 'كريدت صفر', tone: 'zero' } },
@@ -105,6 +105,9 @@ var departments = [
             { name: 'Stable Audio', role: 'موسيقى ومؤثرات', chip: { label: 'متاح', tone: 'live' } },
             { name: 'Pixabay', role: 'ستوك', chip: { label: 'متاح', tone: 'live' } },
             { name: 'Reflex AI', role: 'لوجو وبوستات وستوري بالمقاسات، صور وتعديلها، وملفات PDF/Excel، وفيديو موشن بتعليق عربي', chip: { label: 'متاح', tone: 'live' }, url: 'https://reflexai.online', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free، ٣٠ وحدة في اليوم، مفيش اشتراك مدفوع ولا كارت' }], line: 'ميزته إن النص العربي في التصميم بيطلع سليم. موقع جديد لسه مش معروف، ومفيش كارت ولا حسابات مربوطة بيه، والباسورد في الخزنة مش في الشات.' },
+            { name: 'Manus', role: 'وكيل تنفيذ — سلايدات، مواقع، فيديو، تصميم، بحث، أتمتة', chip: { label: 'متاح', tone: 'live' }, url: 'https://manus.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free، ٣٠٠ كريديت كل يوم' }], line: 'بيشتغل من المتصفح، مفيش اشتراك مدفوع ولا كارت.' },
+            { name: 'Monica', role: 'مساعد بموديلات متعددة (Gemini 4 Neon، GPT-6.2، Kimi K3.1) + توليد صور وفيديو وصوت + ChatPDF وترجمة وإضافة كروم', chip: { label: 'متاح', tone: 'live' }, url: 'https://monica.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free، ٤٠ استخدام في اليوم' }], line: 'بيشتغل من المتصفح، مفيش كارت.' },
+            { name: 'Cue', role: 'وكلاء شخصيين — رقم وإيميل ومحفظة وكمبيوتر خاص بكل وكيل', chip: { label: 'محتاج تطبيق', tone: 'wait' }, url: 'https://cue.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free' }], line: 'مفيش نسخة ويب: بيشتغل من تطبيق الموبايل أو الماك أو واتساب، فمستني التطبيق قبل أي استخدام.' },
         ],
     },
     {
@@ -159,7 +162,6 @@ var parked = [
     { name: 'Kling', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
     { name: 'Runway', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
     { name: 'ElevenLabs', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
-    { name: 'Cue', why: 'مفيش نسخة ويب، محتاج موبايل أو برنامج.', chip: { label: 'مركون', tone: 'off' } },
 ];
 
 var staffCount = departments.reduce((total, department) => total + department.people.length, 0);
@@ -198,6 +200,9 @@ var personState = {
     'Stable Audio': { state: 'ready', short: 'Audio', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Pixabay': { state: 'ready', short: 'Pixabay', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Reflex AI': { state: 'ready', short: 'Reflex', last: 'اتجرّبت النهاردة: لوجو تجريبي استهلك ٣ وحدات، فاضل ٢٧ من ٣٠.' },
+    'Manus': { state: 'ready', short: 'Manus', last: 'اتجرّب الدخول، الحساب شغال.' },
+    'Monica': { state: 'ready', short: 'Monica', last: 'مفيش استخدام مسجل في الذاكرة.' },
+    'Cue': { state: 'waiting', short: 'Cue', last: 'مستني تطبيق الموبايل أو الماك، مفيش نسخة ويب.' },
     'مراقب الأخبار': { state: 'ready', last: 'آخر دفعة أخبار مسجلة: ٣ ديسمبر.' },
     'ناشر القرآن': { state: 'ready', last: 'آخر صفحة: صفحة ٢٨، ٧ ديسمبر ٩:٠٧ الصبح.' },
     'صاحب الأرقام': { state: 'ready', last: 'مفيش سجل لآخر قراءة في الذاكرة.' },
