@@ -104,6 +104,7 @@ var departments = [
             { name: 'NotebookLM', role: 'تدقيق المعلومات', chip: { label: 'متاح', tone: 'live' } , accounts: [{ n: 'الحساب ١', state: 'حساب البراند — شغال' }, { n: 'الحساب ٢', state: 'حسابك الشخصي — محتاج تأكيد' }]},
             { name: 'Stable Audio', role: 'موسيقى ومؤثرات', chip: { label: 'متاح', tone: 'live' } },
             { name: 'Pixabay', role: 'ستوك', chip: { label: 'متاح', tone: 'live' } },
+            { name: 'Reflex AI', role: 'لوجو وبوستات وستوري بالمقاسات، صور وتعديلها، وملفات PDF/Excel، وفيديو موشن بتعليق عربي', chip: { label: 'متاح', tone: 'live' }, url: 'https://reflexai.online', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — باقة Free، ٣٠ وحدة في اليوم، مفيش اشتراك مدفوع ولا كارت' }], line: 'ميزته إن النص العربي في التصميم بيطلع سليم. موقع جديد لسه مش معروف، ومفيش كارت ولا حسابات مربوطة بيه، والباسورد في الخزنة مش في الشات.' },
         ],
     },
     {
@@ -196,6 +197,7 @@ var personState = {
     'NotebookLM': { state: 'ready', short: 'Notebook', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Stable Audio': { state: 'ready', short: 'Audio', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Pixabay': { state: 'ready', short: 'Pixabay', last: 'مفيش استخدام مسجل في الذاكرة.' },
+    'Reflex AI': { state: 'ready', short: 'Reflex', last: 'اتجرّبت النهاردة: لوجو تجريبي استهلك ٣ وحدات، فاضل ٢٧ من ٣٠.' },
     'مراقب الأخبار': { state: 'ready', last: 'آخر دفعة أخبار مسجلة: ٣ ديسمبر.' },
     'ناشر القرآن': { state: 'ready', last: 'آخر صفحة: صفحة ٢٨، ٧ ديسمبر ٩:٠٧ الصبح.' },
     'صاحب الأرقام': { state: 'ready', last: 'مفيش سجل لآخر قراءة في الذاكرة.' },
