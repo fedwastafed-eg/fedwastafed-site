@@ -336,6 +336,16 @@
             .catch(function (e) { fail('راجع البيانات: ' + (e.message || '')); });
     });
 
+    /* live state: one poller for every office page, loaded once */
+    (function liveState() {
+        if (window.OFFICE_STATE_LOADED) { return; }
+        window.OFFICE_STATE_LOADED = true;
+        var tag = document.createElement('script');
+        tag.src = '/office/assets/state.js?v=1';
+        tag.defer = true;
+        document.head.appendChild(tag);
+    })();
+
     window.addEventListener('popstate', render);
     render();
 })();
