@@ -25,7 +25,7 @@ function fmtA(d){if(!d)return"-";var v=String(d);if(v.indexOf("T")>0)return fmtS
 function readLabel(x){var e=(x&&x.extra)||{};var r=e.read||{};return fmtA(r.at||(x&&x.as_of))}
 var META=null;
 async function meta(){try{var r=await api("site_meta?select=*");var o={};r.forEach(function(x){o[x.key]=x.at});META=o}catch(e){META=META||{}}return META}
-async function pubUpd(){var m=await meta(),u=document.getElementById("upd");if(!u)return;while(u.firstChild)u.removeChild(u.firstChild);if(m.links_at){u.appendChild(ico("refresh"));u.appendChild(document.createTextNode("آخر تحديث للروابط والمحتوى: "+fmtS(m.links_at)))}u.appendChild(el("span",{class:"nx"},[ico("clock"),document.createTextNode(" التحديث الجاي "),cdBadge("23:30")]));cdStart()}
+async function pubUpd(){var m=await meta(),u=document.getElementById("upd");if(!u)return;while(u.firstChild)u.removeChild(u.firstChild);if(m.links_at){u.appendChild(ico("refresh"));u.appendChild(document.createTextNode("آخر تحديث للروابط والمحتوى: "+fmtS(m.links_at)))}if(m.nums_at){u.appendChild(document.createTextNode(" · "));u.appendChild(ico("clock"));u.appendChild(document.createTextNode("آخر قراءة أرقام: "+fmtS(m.nums_at)))}u.appendChild(el("span",{class:"nx"},[ico("clock"),document.createTextNode(" التحديث الجاي "),cdBadge("23:30")]));cdStart()}
 function fmt(d){try{return new Date(d).toLocaleString("ar-EG",{dateStyle:"full",timeStyle:"short",timeZone:"Africa/Cairo"})}catch(e){return d}}
 function shortD(s){try{return new Date(String(s)+"T12:00:00").toLocaleDateString("ar-EG",{day:"numeric",month:"long",timeZone:"Africa/Cairo"})}catch(e){return s}}
 function hero(t,p){return el("div",{class:"hero"},[el("h1",{text:t}),el("p",{text:p})])}
