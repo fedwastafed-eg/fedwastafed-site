@@ -119,7 +119,7 @@ var departments = [
             { name: 'DeepSeek', role: 'شات وموديل استدلال', chip: { label: 'متاح', tone: 'live' }, line: 'شات وموديل استدلال، مجاني.', url: 'https://chat.deepseek.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'ChatGPT', role: 'شات وموديلات OpenAI', chip: { label: 'متاح', tone: 'live' }, line: 'شات وموديلات OpenAI على خطة Free.', url: 'https://chatgpt.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'خطة Free', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Gemini', role: 'شات جوجل', chip: { label: 'متاح', tone: 'live' }, line: 'شات جوجل، مجاني بحساب جوجل.', url: 'https://gemini.google.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني بحساب جوجل', lastAt: '', last: 'مفيش استخدام مسجل' },
-            { name: 'Kimi', role: 'شات وموديل استدلال', chip: { label: 'واقف', tone: 'wait' }, line: 'شات وموديل استدلال. واقف عند التسجيل لأنه محتاج رقم صيني أو WeChat.', url: 'https://kimi.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '2026-12-12T10:54:00+02:00', last: 'واقف عند التسجيل (رقم صيني أو WeChat)' },
+            { name: 'Kimi', role: 'شات وموديل استدلال', chip: { label: 'شغال', tone: 'live' }, line: 'شات وموديل استدلال. دخل بحساب جوجل، وردّ على رسالة تجربة.', url: 'https://kimi.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — دخول بجوجل' }], limit: 'خطة مجانية، من غير كارت', lastAt: '2026-12-12T12:17:00+02:00', last: 'شغال — اتأكدت بجلسة نظيفة وردّ على رسالة تجربة' },
             { name: 'Copilot', role: 'مساعد مايكروسوفت', chip: { label: 'شغال', tone: 'live' }, line: 'مساعد مايكروسوفت. دخل بحساب جوجل ووصل لواجهة المحادثة، مفيش تحقق بشري.', url: 'https://copilot.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — دخول بجوجل، مفيش باسورد' }], limit: 'شخصي مجاني، من غير كارت', lastAt: '2026-12-12T12:15:00+02:00', last: 'شغال — اتأكدت بجلسة نظيفة ووصلت لواجهة المحادثة' }
         ],
     },
@@ -226,7 +226,7 @@ var personState = {
     'DeepSeek': { state: 'ready', short: 'DeepSeek', last: 'مفيش استخدام مسجل.' },
     'ChatGPT': { state: 'ready', short: 'ChatGPT', last: 'مفيش استخدام مسجل.' },
     'Gemini': { state: 'ready', short: 'Gemini', last: 'مفيش استخدام مسجل.' },
-    'Kimi': { state: 'waiting', short: 'Kimi', last: 'واقف عند التسجيل.' },
+    'Kimi': { state: 'ready', short: 'Kimi', last: 'شغال — اتأكدت بجلسة نظيفة وردّ على رسالة تجربة.' },
     'Copilot': { state: 'ready', short: 'Copilot', last: 'شغال — اتأكدت بجلسة نظيفة ووصلت لواجهة المحادثة.' },
     'مراقب الأخبار': { state: 'ready', last: 'آخر دفعة أخبار مسجلة: ٣ ديسمبر.' },
     'ناشر القرآن': { state: 'ready', last: 'آخر صفحة: صفحة ٢٨، ٧ ديسمبر ٩:٠٧ الصبح.' },
