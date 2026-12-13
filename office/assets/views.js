@@ -13,13 +13,6 @@
 
     function personStateOf(name) { return D.personState[name] || { state: 'ready', last: 'مفيش سجل في الذاكرة.' }; }
 
-    /* أدوات التوليد بتفتح موقعها الرسمي على طول في تاب جديد — مفيش صفحة في النص. */
-    function toolOf(name) {
-        var tools = D.genTools || [];
-        for (var i = 0; i < tools.length; i += 1) { if (tools[i].name === name && tools[i].url) { return tools[i]; } }
-        return null;
-    }
-
     /* ---------- the office on one screen ---------- */
     V.screen = function () {
         var counts = { working: 0, waiting: 0, ready: 0, stopped: 0 };
@@ -36,13 +29,9 @@
         var clusters = D.departments.map(function (d) {
             var nodes = d.people.map(function (p) {
                 var st = personStateOf(p.name);
-                var tool = toolOf(p.name);
-                var inner = '<span class="office-node-circle">' + icon(U.PERSON_ICONS[p.name] || 'dot', 14) + '</span>' +
-                    '<span class="office-node-name">' + bdi(st.short || p.name) + '</span>';
-                if (tool) {
-                    return '<a class="office-node is-' + st.state + '" href="' + esc(tool.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(p.name + ' — افتح الموقع الرسمي') + '" aria-label="' + esc(p.name + ' — افتح الموقع الرسمي') + '">' + inner + '</a>';
-                }
-                return '<button type="button" class="office-node is-' + st.state + '" data-person="' + esc(p.name) + '" data-dept="' + esc(d.id) + '" aria-label="' + esc(p.name + ' — ' + D.stateLabels[st.state]) + '">' + inner + '</button>';
+                return '<button type="button" class="office-node is-' + st.state + '" data-person="' + esc(p.name) + '" data-dept="' + esc(d.id) + '" aria-label="' + esc(p.name + ' — ' + D.stateLabels[st.state]) + '">' +
+                    '<span class="office-node-circle">' + icon(U.PERSON_ICONS[p.name] || 'dot', 14) + '</span>' +
+                    '<span class="office-node-name">' + bdi(st.short || p.name) + '</span></button>';
             }).join('');
             return '<section class="office-cluster' + (d.people.length > 4 ? ' is-wide' : '') + '">' +
                 '<h2 class="office-cluster-title">' + icon(U.DEPT_ICONS[d.id] || 'dot', 14) + txt(d.title) +
@@ -73,17 +62,19 @@
         var person = dept.people.filter(function (p) { return p.name === name; })[0];
         if (!person) { return ''; }
         var st = personStateOf(person.name);
-        var role = person.role.indexOf(dept.title) >= 0 ? person.role : person.role + ' · ' + dept.title;
-        return '<div class="office-solo">' +
+        var role = person.role.indexOf(dept.title) >= 0 ? person.role : person.role;
+        return '<div class="office-solo" dir="rtl">' +
             '<div class="office-solo-head"><span class="office-node-circle is-' + st.state + '">' + icon(U.PERSON_ICONS[person.name] || 'dot', 16) + '</span>' +
-            '<span class="office-solo-titles"><span class="office-solo-name">' + bdi(person.name) + '</span><span class="office-solo-role">' + txt(role) + '</span></span>' +
+            '<span class="office-solo-titles"><span class="office-solo-name">' + bdi(person.name) + '</span>' +
+            '<span class="office-solo-role" dir="rtl">' + txt(role) + '</span>' +
+            '<span class="office-solo-dept" dir="rtl">' + txt(dept.title) + '</span></span>' +
             legend(D.stateLabels[st.state], st.state) + '</div>' +
             (person.accounts ? '<ul class="office-acc-rows">' + person.accounts.map(function (a) {
-                return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
+                return '<li class="office-acc-row" dir="rtl"><b>' + bdi(a.n) + '</b><span dir="rtl">' + bdi(a.state) + '</span></li>';
             }).join('') + '</ul>' : '') +
             (person.url ? '<p class="office-solo-checks"><a href="' + esc(person.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
-            (person.line ? '<p class="office-solo-line">' + txt(person.line) + '</p>' : '') +
-            '<p class="office-solo-last"><span class="office-solo-label">آخر حاجة:</span> ' + bdi(st.last) + '</p>' +
+            (person.line ? '<p class="office-solo-line" dir="rtl">' + txt(person.line) + '</p>' : '') +
+            '<p class="office-solo-last" dir="rtl"><span class="office-solo-label">آخر حاجة:</span> <span class="office-solo-value">' + bdi(st.last) + '</span></p>' +
             (person.checks ? '<p class="office-solo-checks">' + person.checks.map(bdi).join(' · ') + '</p>' : '') +
             replyPicker(person.name, dept.title) +
             '<button type="button" class="office-solo-back" data-solo-back>رجوع للمكتب</button></div>';
@@ -95,13 +86,11 @@
         if (!d) { return null; }
         var p = d.people.filter(function (x) { return x.name === name; })[0];
         if (!p) { return null; }
-        /* أدوات التوليد مالهاش صفحة تفاصيل: الدوس عليها بيفتح موقعها الرسمي. */
-        if (toolOf(p.name)) { return null; }
         var st = personStateOf(p.name);
         var rows = '';
         function line(label, value) {
             if (!value) { return ''; }
-            return '<p class="office-person-line"><b>' + bdi(label) + ':</b> ' + bdi(value) + '</p>';
+            return '<p class="office-person-line" dir="rtl"><b>' + bdi(label) + ':</b> <span class="office-solo-value" dir="rtl">' + bdi(value) + '</span></p>';
         }
         rows += line('الدور', p.role);
         rows += line('الحالة', p.chip ? p.chip.label : D.stateLabels[st.state]);
@@ -175,12 +164,12 @@
         var people = d.people.map(function (p) {
             var st = personStateOf(p.name);
             return '<div class="office-person" data-agent="' + esc(p.name) + '"><div class="office-person-top"><div class="office-person-head">' +
-                icon(U.PERSON_ICONS[p.name] || 'dot') + '<h3 class="office-person-name">' + (toolOf(p.name) ? bdi(p.name) : '<a href="/office/d/' + esc(d.id) + '?p=' + encodeURIComponent(p.name) + '" style="text-decoration:none;color:inherit">' + bdi(p.name) + '</a>') + '</h3></div>' +
+                icon(U.PERSON_ICONS[p.name] || 'dot') + '<h3 class="office-person-name"><a href="/office/d/' + esc(d.id) + '?p=' + encodeURIComponent(p.name) + '" style="text-decoration:none;color:inherit">' + bdi(p.name) + '</a></h3></div>' +
                 '<span data-agent-state>' + (p.chip ? liveChip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</span></div>' +
                 '<p class="office-person-role">' + bdi(p.role) + '</p>' +
                 (p.line ? '<p class="office-person-line">' + txt(p.line) + '</p>' : '') +
                 (p.accounts ? '<ul class="office-acc-rows">' + p.accounts.map(function (a) {
-                    return '<li class="office-acc-row"><b>' + bdi(a.n) + '</b><span>' + bdi(a.state) + '</span></li>';
+                    return '<li class="office-acc-row" dir="rtl"><b>' + bdi(a.n) + '</b><span dir="rtl">' + bdi(a.state) + '</span></li>';
                 }).join('') + '</ul>' : '') +
                 (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: <span data-agent-last>' + bdi(st.last) + '</span></p>' +

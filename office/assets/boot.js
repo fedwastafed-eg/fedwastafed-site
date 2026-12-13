@@ -221,9 +221,7 @@
         else if (path.indexOf('/d/') === 0) {
             var deptId = path.slice(3);
             var person = new URLSearchParams(location.search).get('p');
-            /* أدوات التوليد مالهاش صفحة تفاصيل: أي لينك قديم ليها بيفتح موقعها الرسمي. */
-            var tool = person ? (D.genTools || []).filter(function (t) { return t.name === person && t.url; })[0] : null;
-            if (tool) { location.replace(tool.url); return; }
+            /* أدوات التوليد ليها صفحة تفاصيل زي أي حد: الاسم والحالة والحسابات ولينك «افتح الأداة». */
             html = person ? V.detail(deptId, person) : V.department(deptId);
         }
         else if (TAB_ROUTES[path.slice(1)] && window.OFFICE_PANEL) {
