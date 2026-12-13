@@ -93,16 +93,21 @@
             ? '<p style="margin:0 0 10px;padding:8px 10px;border-radius:12px;background:var(--ds-danger-wash);color:var(--ds-danger);font-size:12px;line-height:1.7">' +
               'آخر تحديث في القاعدة أقدم من ٢٤ ساعة (' + when(stamp) + '). البنود اللي تحت زي ما هي متسجلة آخر مرة، مش حالة لحظية — محتاجة تحديث من المساعد.</p>'
             : '';
-        return '<div class="work-card">' +
-            '<div class="work-head"><span class="work-title">' + icon('clipboard', 18) + 'الشغل الحالي</span>' +
-            '<span class="work-src">من قاعدة المكتب · آخر بند: ' + (stamp ? when(stamp) : 'مش مسجل') + '</span></div>' +
+        /* مقفول افتراضيًا: سطر واحد بس، والدوس عليه بيفتح المحتوى ويقفله. */
+        return '<div class="work-card is-collapsed" data-work-card>' +
+            '<button type="button" class="work-toggle" data-work-toggle aria-expanded="false" aria-controls="work-body">' +
+            '<span class="work-title">' + icon('clipboard', 18) + 'الشغل الحالي</span>' +
+            '<span class="work-src">' + (stamp ? 'آخر بند: ' + when(stamp) : '') + '</span>' +
+            '<span class="work-arrow" aria-hidden="true">▾</span>' +
+            '</button>' +
+            '<div class="work-body" id="work-body" data-work-body hidden>' +
             staleNote +
             block('١', 'الحلقة الجارية', runningHtml, 'مفيش بند حالته «جاري» في القاعدة دلوقتي.') +
             block('٢', 'مشاهدها', scenesHtml, 'مفيش فيديو عليه شغل مفتوح في القاعدة دلوقتي.') +
             block('٣', 'مستني موافقتك', waiting.slice(0, 10).map(function (h) { return h; }).join(''), 'مفيش حاجة مستنية موافقة في القاعدة دلوقتي.') +
             '<p class="work-note">البنود دي متقراة من قاعدة المكتب نفسها (شغل المساعد + الفيديوهات + المعلّق)، مش مكتوبة هنا. ' +
             'اللي مش موجود في القاعدة بيبان «مفيش»، ومش بيتخمّن.</p>' +
-            '</div>';
+            '</div></div>';
     }
 
     function paint(html) {
@@ -125,6 +130,25 @@
                 esc(String((error && error.message) || error)) + '</p>' +
                 '<p class="work-note">مش هعرض بنود من دماغي. جرّب تحديث الصفحة، ولو فضلت واقفة يبقى الـAPI هو اللي واقع.</p></div>');
         });
+    }
+
+    /* فتح وقفل التاب: دوسة واحدة، ومفيش أي حاجة تانية بتتغير في الصفحة. */
+    function onToggle(event) {
+        var button = event.target.closest ? event.target.closest('[data-work-toggle]') : null;
+        if (!button) { return; }
+        var card = button.closest('[data-work-card]');
+        if (!card) { return; }
+        var body = card.querySelector('[data-work-body]');
+        var arrow = button.querySelector('.work-arrow');
+        var open = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (body) { body.hidden = open; }
+        card.classList.toggle('is-collapsed', open);
+        if (arrow) { arrow.textContent = open ? '▾' : '▴'; }
+    }
+    if (!window.OFFICE_WORK_TOGGLE) {
+        window.OFFICE_WORK_TOGGLE = true;
+        document.addEventListener('click', onToggle, false);
     }
 
     window.OFFICE_WORK = { start: start, render: render };
