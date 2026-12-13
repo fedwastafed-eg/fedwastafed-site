@@ -92,14 +92,18 @@
             if (!value) { return ''; }
             return '<p class="office-person-line" dir="rtl"><b>' + bdi(label) + ':</b> <span class="office-solo-value" dir="rtl">' + bdi(value) + '</span></p>';
         }
+        function lineHtml(label, html) {
+            if (!html) { return ''; }
+            return '<p class="office-person-line" dir="rtl"><b>' + bdi(label) + ':</b> <span class="office-solo-value" dir="rtl">' + html + '</span></p>';
+        }
         rows += line('الدور', p.role);
         rows += line('الحالة', p.chip ? p.chip.label : D.stateLabels[st.state]);
         (p.accounts || []).forEach(function (a) { rows += line('الحساب', a.n + ' — ' + a.state); });
         rows += line('إيه اللي بيعمله', p.line);
         rows += line('الحد المجاني', p.limit);
         rows += line('آخر حاجة', st.last);
-        if (p.verifiedAt) { rows += line('آخر تحقق', (U.fmtDateTime ? U.fmtDateTime(p.verifiedAt) : p.verifiedAt) + (p.evidence ? ' — ' + p.evidence : '')); }
-        if (p.lastAt) { rows += line('وقتها', U.fmtDateTime ? U.fmtDateTime(p.lastAt) : p.lastAt); }
+        if (p.verifiedAt) { rows += lineHtml('آخر تحقق', (U.fmtDateTime ? U.fmtDateTime(p.verifiedAt) : bdi(p.verifiedAt)) + (p.evidence ? ' — ' + bdi(p.evidence) : '')); }
+        if (p.lastAt) { rows += lineHtml('وقتها', U.fmtDateTime ? U.fmtDateTime(p.lastAt) : bdi(p.lastAt)); }
         return bar(U.DEPT_ICONS[d.id] || 'dot') +
             '<p style="margin:0 0 6px"><a href="/office/d/' + esc(d.id) + '" class="file-hover-underline">رجوع لـ' + txt(d.title) + '</a></p>' +
             '<div class="office-solo">' +

@@ -299,7 +299,7 @@
         }
         var link = target.closest('a');
         if (link && link.origin === location.origin && link.target !== '_blank' && !link.hasAttribute('download')) {
-            var url = link.pathname.replace(/^\/office/, '') || '/';
+            var url = (link.pathname.replace(/^\/office/, '') || '/') + (link.search || '');
             if (url && url !== location.pathname) {
                 event.preventDefault();
                 navigate(url);
