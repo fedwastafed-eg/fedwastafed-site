@@ -52,7 +52,7 @@
         return '<svg class="office-icon" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + body + '</svg>';
     }
 
-    var DEPT_ICONS = { review: 'eye', publishing: 'send', production: 'clapper', content: 'pen', visual: 'image', follow: 'bell', numbers: 'chart' };
+    var DEPT_ICONS = { review: 'eye', publishing: 'send', production: 'clapper', content: 'pen', visual: 'image', follow: 'bell', numbers: 'chart', 'gen-tools': 'sparkles' };
     var PERSON_ICONS = {
         'رقم ١': 'monitor', 'رقم ٢': 'clipboard', 'مدقق عربي': 'type', 'المنفّذ': 'upload', 'مسؤول التعليقات': 'message',
         'الاستوديو': 'film', 'مصمم الغلاف': 'layout', 'الكاتب': 'pen', 'باحث أفكار': 'bulb', 'Google Flow (Veo)': 'video',
