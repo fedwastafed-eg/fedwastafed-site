@@ -13,6 +13,36 @@
 
     function personStateOf(name) { return D.personState[name] || { state: 'ready', last: 'مفيش سجل في الذاكرة.' }; }
 
+    /* صفحة الأداة: الاسم ← الحالة ← الدور ← الحساب ← بتعمل إيه ← الحد المجاني ← آخر حاجة ← وقتها ← افتح ← رجوع.
+       أي حقل مش موجود في البيانات بيتكتب «—» ومش بيتخمّن. */
+    function field(label, value) {
+        return '<div class="tool-row" dir="rtl"><span class="tool-label">' + esc(label) + '</span>' +
+            '<span class="tool-value" dir="rtl">' + (value ? bdi(value) : '<span class="tool-empty">—</span>') + '</span></div>';
+    }
+
+    function toolCard(person, backHref) {
+        var st = personStateOf(person.name);
+        var accounts = (person.accounts || []).map(function (a) {
+            return '<li class="tool-acc" dir="rtl"><b>' + bdi(a.n) + '</b><span dir="rtl">' + bdi(a.state) + '</span></li>';
+        }).join('');
+        var back = backHref
+            ? '<a class="office-solo-back" href="' + esc(backHref) + '">رجوع للمكتب</a>'
+            : '<button type="button" class="office-solo-back" data-solo-back>رجوع للمكتب</button>';
+        return '<div class="office-solo tool-card" dir="rtl">' +
+            '<div class="tool-head"><h2 class="tool-name">' + bdi(person.name) + '</h2>' +
+            (person.chip ? chip(person.chip.label, person.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</div>' +
+            field('الدور', person.role) +
+            '<div class="tool-row" dir="rtl"><span class="tool-label">الحساب</span>' +
+            (accounts ? '<ul class="tool-accs">' + accounts + '</ul>' : '<span class="tool-value"><span class="tool-empty">—</span></span>') + '</div>' +
+            field('بتعمل إيه', person.line) +
+            field('الحد المجاني', person.limit) +
+            field('آخر حاجة', st.last) +
+            field('وقتها', person.lastAt ? U.fmtDateTime(person.lastAt) : '') +
+            (person.url ? '<a class="tool-open" href="' + esc(person.url) + '" target="_blank" rel="noopener noreferrer">افتح الأداة</a>' : '') +
+            back +
+            '</div>';
+    }
+
     /* ---------- the office on one screen ---------- */
     V.screen = function () {
         var counts = { working: 0, waiting: 0, ready: 0, stopped: 0 };
@@ -62,6 +92,7 @@
         var person = dept.people.filter(function (p) { return p.name === name; })[0];
         if (!person) { return ''; }
         var st = personStateOf(person.name);
+        if (person.chip) { return toolCard(person, ''); }
         var role = person.role.indexOf(dept.title) >= 0 ? person.role : person.role;
         return '<div class="office-solo" dir="rtl">' +
             '<div class="office-solo-head"><span class="office-node-circle is-' + st.state + '">' + icon(U.PERSON_ICONS[person.name] || 'dot', 16) + '</span>' +
@@ -87,14 +118,15 @@
         var p = d.people.filter(function (x) { return x.name === name; })[0];
         if (!p) { return null; }
         var st = personStateOf(p.name);
+        if (p.chip) {
+            return bar(U.DEPT_ICONS[d.id] || 'dot') +
+                '<p style="margin:0 0 6px"><a href="/office/d/' + esc(d.id) + '" class="file-hover-underline">رجوع لـ' + txt(d.title) + '</a></p>' +
+                toolCard(p, '/office/d/' + d.id);
+        }
         var rows = '';
         function line(label, value) {
             if (!value) { return ''; }
             return '<p class="office-person-line" dir="rtl"><b>' + bdi(label) + ':</b> <span class="office-solo-value" dir="rtl">' + bdi(value) + '</span></p>';
-        }
-        function lineHtml(label, html) {
-            if (!html) { return ''; }
-            return '<p class="office-person-line" dir="rtl"><b>' + bdi(label) + ':</b> <span class="office-solo-value" dir="rtl">' + html + '</span></p>';
         }
         rows += line('الدور', p.role);
         rows += line('الحالة', p.chip ? p.chip.label : D.stateLabels[st.state]);
@@ -102,8 +134,8 @@
         rows += line('إيه اللي بيعمله', p.line);
         rows += line('الحد المجاني', p.limit);
         rows += line('آخر حاجة', st.last);
-        if (p.verifiedAt) { rows += lineHtml('آخر تحقق', (U.fmtDateTime ? U.fmtDateTime(p.verifiedAt) : bdi(p.verifiedAt)) + (p.evidence ? ' — ' + bdi(p.evidence) : '')); }
-        if (p.lastAt) { rows += lineHtml('وقتها', U.fmtDateTime ? U.fmtDateTime(p.lastAt) : bdi(p.lastAt)); }
+        if (p.verifiedAt) { rows += line('آخر تحقق', (U.fmtDateTime ? U.fmtDateTime(p.verifiedAt) : p.verifiedAt) + (p.evidence ? ' — ' + p.evidence : '')); }
+        if (p.lastAt) { rows += line('وقتها', U.fmtDateTime ? U.fmtDateTime(p.lastAt) : p.lastAt); }
         return bar(U.DEPT_ICONS[d.id] || 'dot') +
             '<p style="margin:0 0 6px"><a href="/office/d/' + esc(d.id) + '" class="file-hover-underline">رجوع لـ' + txt(d.title) + '</a></p>' +
             '<div class="office-solo">' +

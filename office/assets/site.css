@@ -790,3 +790,18 @@ body { background: var(--ds-page); }
 
 /* أداة توليد كرابط مباشر لموقعها الرسمي */
 a.office-node { text-decoration: none; }
+
+/* صفحة الأداة: صف لكل حقل، الاسم على اليمين والقيمة تحته أو جنبه */
+.tool-card { gap: 4px; text-align: start; }
+.tool-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.tool-name { margin: 0; font-size: 15px; font-weight: 700; }
+.tool-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 5px 0; border-top: 1px solid var(--ds-hairline); }
+.tool-row:first-of-type { border-top: 0; }
+.tool-label { color: var(--ds-ink-2); font-size: 11.5px; }
+.tool-value { font-size: 12.5px; line-height: 1.75; text-align: start; unicode-bidi: plaintext; word-break: normal; overflow-wrap: break-word; }
+.tool-empty { color: var(--ds-ink-2); opacity: .6; }
+.tool-accs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tool-acc { display: flex; flex-direction: column; gap: 1px; padding: 5px 9px; border: 1px solid var(--ds-hairline); border-radius: 10px; font-size: 12.5px; color: var(--ds-ink-2); text-align: start; }
+.tool-acc b { color: var(--ds-ink); font-size: 12.5px; }
+.tool-acc span { unicode-bidi: plaintext; }
+.tool-open { align-self: flex-start; margin-top: 6px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--ds-teal); color: var(--ds-teal); font-size: 12.5px; font-weight: 600; text-decoration: none; }
