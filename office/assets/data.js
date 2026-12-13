@@ -111,9 +111,9 @@ var departments = [
 { name: 'Manus', role: 'وكيل تنفيذ — سلايدات، مواقع، فيديو، تصميم، بحث، أتمتة', chip: { label: 'متاح', tone: 'live' }, line: 'بيشتغل من المتصفح وينفّذ مهام كاملة: سلايدات، مواقع، فيديو، تصميم، بحث، وأتمتة، مفيش اشتراك مدفوع ولا كارت.', url: 'https://manus.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: '٣٠٠ كريديت كل يوم', lastAt: '2026-12-12T10:30:00+02:00', last: 'اتجرّب الدخول، الحساب شغال' },
             { name: 'Monica', role: 'مساعد بموديلات متعددة + توليد صور وفيديو وصوت + ChatPDF وترجمة', chip: { label: 'متاح', tone: 'live' }, line: 'مساعد بموديلات متعددة (Gemini 4 Neon، GPT-6.2، Kimi K3.1) مع توليد صور وفيديو وصوت، وChatPDF وترجمة وإضافة كروم. من المتصفح ومفيش كارت.', url: 'https://monica.im', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: '٤٠ استخدام في اليوم', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Gamma', role: 'سلايدات بالعربي وتصدير PPTX', chip: { label: 'متاح', tone: 'live' }, line: 'سلايدات بالعربي وتصدير PPTX، بشعار Gamma على المجاني.', url: 'https://gamma.app', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: '٤٠٠ كريديت عند التسجيل، ١٠ سلايدات للأمر، وبشعار Gamma', lastAt: '', last: 'مفيش استخدام مسجل' },
-            { name: 'Canva', role: 'تصميم بوستات وستوري وسلايدات، وأفضل دعم للخطوط العربية', chip: { label: 'متاح', tone: 'live' }, line: 'تصميم بوستات وستوري وسلايدات، وأفضل دعم للخطوط العربية.', url: 'https://canva.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'خطة Free', lastAt: '', last: 'مفيش استخدام مسجل' },
+            { name: 'Canva', role: 'تصميم بوستات وستوري وسلايدات، وأفضل دعم للخطوط العربية', chip: { label: 'متاح', tone: 'live' }, line: 'تصميم بوستات وستوري وسلايدات، وأفضل دعم للخطوط العربية.', url: 'https://www.canva.com/', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'خطة Free', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Kling AI', role: 'توليد فيديو وصور (Kling 4.0)', chip: { label: 'متاح', tone: 'live' }, line: 'توليد فيديو وصور (Kling 4.0) على الكريديت المجاني اليومي.', url: 'https://kling.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'كريديت يومي مجاني', lastAt: '', last: 'مفيش استخدام مسجل' },
-            { name: 'Perplexity', role: 'بحث بمصادر في كل إجابة + وكلاء', chip: { label: 'متاح', tone: 'live' }, line: 'بحث بمصادر في كل إجابة، ومعاه وكلاء.', url: 'https://perplexity.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'استخدام يومي محدود', lastAt: '', last: 'مفيش استخدام مسجل' },
+            { name: 'Perplexity', role: 'بحث بمصادر في كل إجابة + وكلاء', chip: { label: 'متاح', tone: 'live' }, line: 'بحث بمصادر في كل إجابة، ومعاه وكلاء.', url: 'https://www.perplexity.ai/', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'استخدام يومي محدود', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Z.ai', role: 'شات بموديلات GLM-5.2 Max', chip: { label: 'متاح', tone: 'live' }, line: 'شات بموديلات GLM-5.2 Max، مجاني.', url: 'https://chat.z.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'SlidesAI', role: 'سلايدات من نص أو ملف', chip: { label: 'متاح', tone: 'live' }, line: 'سلايدات من نص أو ملف.', url: 'https://app.slidesai.io', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: '٢٠٠ كريدت شهريًا، ٢٥٠٠ حرف للعرض', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Qwen', role: 'شات بموديلات Qwen', chip: { label: 'متاح', tone: 'live' }, line: 'شات بموديلات Qwen، مجاني.', url: 'https://chat.qwen.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '2026-12-12T10:35:00+02:00', last: 'الحساب اتعمل والكابتشا اتعدّت' },
@@ -122,7 +122,7 @@ var departments = [
             { name: 'DeepSeek', role: 'شات وموديل استدلال', chip: { label: 'متاح', tone: 'live' }, line: 'شات وموديل استدلال، مجاني.', url: 'https://chat.deepseek.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'ChatGPT', role: 'شات وموديلات OpenAI', chip: { label: 'متاح', tone: 'live' }, line: 'شات وموديلات OpenAI على خطة Free.', url: 'https://chatgpt.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — Free' }], limit: 'خطة Free', lastAt: '', last: 'مفيش استخدام مسجل' },
             { name: 'Gemini', role: 'شات جوجل', chip: { label: 'متاح', tone: 'live' }, line: 'شات جوجل، مجاني بحساب جوجل.', url: 'https://gemini.google.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — مجاني' }], limit: 'مجاني بحساب جوجل', lastAt: '', last: 'مفيش استخدام مسجل' },
-            { name: 'Kimi', role: 'شات وموديل استدلال', chip: { label: 'شغال', tone: 'live' }, line: 'شات وموديل استدلال. دخل بحساب جوجل، وردّ على رسالة تجربة.', url: 'https://kimi.ai', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — دخول بجوجل' }], limit: 'خطة مجانية، من غير كارت', lastAt: '2026-12-12T12:17:00+02:00', last: 'شغال — اتأكدت بجلسة نظيفة وردّ على رسالة تجربة' },
+            { name: 'Kimi', role: 'شات وموديل استدلال', chip: { label: 'شغال', tone: 'live' }, line: 'شات وموديل استدلال. دخل بحساب جوجل، وردّ على رسالة تجربة.', url: 'https://www.kimi.com/', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — دخول بجوجل' }], limit: 'خطة مجانية، من غير كارت', lastAt: '2026-12-12T12:17:00+02:00', last: 'شغال — اتأكدت بجلسة نظيفة وردّ على رسالة تجربة' },
             { name: 'Copilot', role: 'مساعد مايكروسوفت', chip: { label: 'شغال', tone: 'live' }, line: 'مساعد مايكروسوفت. دخل بحساب جوجل ووصل لواجهة المحادثة، مفيش تحقق بشري.', url: 'https://copilot.com', accounts: [{ n: 'الحساب ١', state: 'godlenmack@gmail.com — دخول بجوجل، مفيش باسورد' }], limit: 'شخصي مجاني، من غير كارت', lastAt: '2026-12-12T12:15:00+02:00', last: 'شغال — اتأكدت بجلسة نظيفة ووصلت لواجهة المحادثة' }
         ],
     },
@@ -186,7 +186,7 @@ var genTools = [
         id: 'flow',
         name: 'Google Flow (Veo)',
         role: 'كليبات فيديو حقيقية',
-        url: 'https://flow.google.com/',
+        url: 'https://labs.google/flow',
         chip: { label: 'شغال — داخل بحساب البراند', tone: 'live' },
         verifiedAt: '2026-12-13T14:27:00+02:00',
         evidence: 'فتحت الاستوديو من متصفح المكتب: الجلسة مفتوحة بحساب البراند، وآخر مشروع بتاريخ ١٣ ديسمبر ٢:١٥ م. الرصيد اليومي مش مقروء من غير ما أفتح مشروع.',
@@ -204,7 +204,7 @@ var genTools = [
         id: 'luma',
         name: 'Luma',
         role: 'كليب من وصف أو صورة',
-        url: 'https://lumalabs.ai/dream-machine',
+        url: 'https://lumalabs.ai/',
         chip: { label: 'محتاج تسجيل دخول', tone: 'wait' },
         verifiedAt: '2026-12-13T14:27:00+02:00',
         evidence: 'الموقع مش بيفتح من متصفح المكتب (خطأ شبكة في الطريق)، وآخر فحص للمتصفح: مش داخل.',
@@ -253,6 +253,7 @@ departments.forEach(function (department) {
         var tool = genTools.filter(function (t) { return t.name === person.name; })[0];
         if (!tool) { return; }
         person.chip = tool.chip;
+        person.url = tool.url;
         person.verifiedAt = tool.verifiedAt;
         person.evidence = tool.evidence;
     });

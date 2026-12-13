@@ -87,9 +87,16 @@
         });
 
         var stamp = newest(work.concat(videos), ['updated', 'created_at']);
+        var stampMs = stamp ? Date.parse(stamp) : NaN;
+        var stale = !isNaN(stampMs) && (Date.now() - stampMs) > 24 * 3600 * 1000;
+        var staleNote = stale
+            ? '<p style="margin:0 0 10px;padding:8px 10px;border-radius:12px;background:var(--ds-danger-wash);color:var(--ds-danger);font-size:12px;line-height:1.7">' +
+              'آخر تحديث في القاعدة أقدم من ٢٤ ساعة (' + when(stamp) + '). البنود اللي تحت زي ما هي متسجلة آخر مرة، مش حالة لحظية — محتاجة تحديث من المساعد.</p>'
+            : '';
         return '<div class="work-card">' +
             '<div class="work-head"><span class="work-title">' + icon('clipboard', 18) + 'الشغل الحالي</span>' +
             '<span class="work-src">من قاعدة المكتب · آخر بند: ' + (stamp ? when(stamp) : 'مش مسجل') + '</span></div>' +
+            staleNote +
             block('١', 'الحلقة الجارية', runningHtml, 'مفيش بند حالته «جاري» في القاعدة دلوقتي.') +
             block('٢', 'مشاهدها', scenesHtml, 'مفيش فيديو عليه شغل مفتوح في القاعدة دلوقتي.') +
             block('٣', 'مستني موافقتك', waiting.slice(0, 10).map(function (h) { return h; }).join(''), 'مفيش حاجة مستنية موافقة في القاعدة دلوقتي.') +

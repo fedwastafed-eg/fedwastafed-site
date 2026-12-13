@@ -13,28 +13,11 @@
 
     function personStateOf(name) { return D.personState[name] || { state: 'ready', last: 'مفيش سجل في الذاكرة.' }; }
 
-    /* أدوات توليد الفيديو: كل أداة بحالتها اللي اتأكدنا منها، ووقت التحقق، والدليل.
-       الصفوف متعلمة بـdata-tool عشان الحالة الحية تقدر تحدّثها من غير نشر. */
-    function genToolsBlock() {
+    /* أدوات التوليد بتفتح موقعها الرسمي على طول في تاب جديد — مفيش صفحة في النص. */
+    function toolOf(name) {
         var tools = D.genTools || [];
-        if (!tools.length) { return ''; }
-        var newest = '';
-        tools.forEach(function (t) { if (t.verifiedAt && (!newest || Date.parse(t.verifiedAt) > Date.parse(newest))) { newest = t.verifiedAt; } });
-        var rows = tools.map(function (t) {
-            return '<li class="office-gen-row" data-tool="' + esc(t.id) + '">' +
-                '<span class="office-gen-main"><b class="office-gen-name">' + bdi(t.name) + '</b>' +
-                (t.role ? '<span class="office-gen-role">' + txt(t.role) + '</span>' : '') + '</span>' +
-                '<span class="office-gen-chip" data-tool-state>' + liveChip(t.chip.label, t.chip.tone) + '</span>' +
-                '<span class="office-gen-ev" data-tool-when>' + bdi(t.evidence || '') + '</span>' +
-                (t.url ? '<a class="office-gen-link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">افتح</a>' : '') +
-                '</li>';
-        }).join('');
-        return '<section class="office-gen" id="gen-tools">' +
-            '<div class="office-gen-head"><h2 class="office-gen-title">' + icon('video', 16) + 'أدوات توليد الفيديو</h2>' +
-            '<span class="office-gen-stamp">آخر تحقق: ' + (newest ? U.fmtDateTime(newest) : 'مش مسجل') + '</span></div>' +
-            '<ul class="office-gen-list">' + rows + '</ul>' +
-            '<p class="office-gen-note">الحالة اللي مكتوبة هي اللي اتأكدنا منها بنفسنا، وجنبها وقت التحقق والدليل. أي أداة مش متحقق منها مكتوب عليها «محتاج فحص» — مفيش «متاح» من غير دليل.</p>' +
-            '</section>';
+        for (var i = 0; i < tools.length; i += 1) { if (tools[i].name === name && tools[i].url) { return tools[i]; } }
+        return null;
     }
 
     /* ---------- the office on one screen ---------- */
@@ -53,9 +36,13 @@
         var clusters = D.departments.map(function (d) {
             var nodes = d.people.map(function (p) {
                 var st = personStateOf(p.name);
-                return '<button type="button" class="office-node is-' + st.state + '" data-person="' + esc(p.name) + '" data-dept="' + esc(d.id) + '" aria-label="' + esc(p.name + ' — ' + D.stateLabels[st.state]) + '">' +
-                    '<span class="office-node-circle">' + icon(U.PERSON_ICONS[p.name] || 'dot', 14) + '</span>' +
-                    '<span class="office-node-name">' + bdi(st.short || p.name) + '</span></button>';
+                var tool = toolOf(p.name);
+                var inner = '<span class="office-node-circle">' + icon(U.PERSON_ICONS[p.name] || 'dot', 14) + '</span>' +
+                    '<span class="office-node-name">' + bdi(st.short || p.name) + '</span>';
+                if (tool) {
+                    return '<a class="office-node is-' + st.state + '" href="' + esc(tool.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(p.name + ' — افتح الموقع الرسمي') + '" aria-label="' + esc(p.name + ' — افتح الموقع الرسمي') + '">' + inner + '</a>';
+                }
+                return '<button type="button" class="office-node is-' + st.state + '" data-person="' + esc(p.name) + '" data-dept="' + esc(d.id) + '" aria-label="' + esc(p.name + ' — ' + D.stateLabels[st.state]) + '">' + inner + '</button>';
             }).join('');
             return '<section class="office-cluster' + (d.people.length > 4 ? ' is-wide' : '') + '">' +
                 '<h2 class="office-cluster-title">' + icon(U.DEPT_ICONS[d.id] || 'dot', 14) + txt(d.title) +
@@ -75,7 +62,6 @@
             '<span class="office-screen-manager-name">إنستنكت · المدير</span>' +
             '<span class="office-screen-manager-line">بياخد طلبك، بيوزّع الشغل، بيراجع، وبيسلّم.</span></div>' +
             '<div id="current-work" data-work-slot></div>' +
-            genToolsBlock() +
             '<div class="office-screen-depts">' + clusters + '</div>' +
             '<p class="office-screen-hint">دوس على أي حد تشوف شغله وآخر حاجة عملها.</p>' +
             '<div id="solo-slot"></div></div>';
@@ -109,6 +95,8 @@
         if (!d) { return null; }
         var p = d.people.filter(function (x) { return x.name === name; })[0];
         if (!p) { return null; }
+        /* أدوات التوليد مالهاش صفحة تفاصيل: الدوس عليها بيفتح موقعها الرسمي. */
+        if (toolOf(p.name)) { return null; }
         var st = personStateOf(p.name);
         var rows = '';
         function line(label, value) {
@@ -186,8 +174,8 @@
         if (!d) { return null; }
         var people = d.people.map(function (p) {
             var st = personStateOf(p.name);
-            return '<a class="office-person" data-agent="' + esc(p.name) + '" href="/office/d/' + esc(d.id) + '?p=' + encodeURIComponent(p.name) + '" style="text-decoration:none;color:inherit"><div class="office-person-top"><div class="office-person-head">' +
-                icon(U.PERSON_ICONS[p.name] || 'dot') + '<h3 class="office-person-name">' + bdi(p.name) + '</h3></div>' +
+            return '<div class="office-person" data-agent="' + esc(p.name) + '"><div class="office-person-top"><div class="office-person-head">' +
+                icon(U.PERSON_ICONS[p.name] || 'dot') + '<h3 class="office-person-name">' + (toolOf(p.name) ? bdi(p.name) : '<a href="/office/d/' + esc(d.id) + '?p=' + encodeURIComponent(p.name) + '" style="text-decoration:none;color:inherit">' + bdi(p.name) + '</a>') + '</h3></div>' +
                 '<span data-agent-state>' + (p.chip ? liveChip(p.chip.label, p.chip.tone) : legend(D.stateLabels[st.state], st.state)) + '</span></div>' +
                 '<p class="office-person-role">' + bdi(p.role) + '</p>' +
                 (p.line ? '<p class="office-person-line">' + txt(p.line) + '</p>' : '') +
@@ -197,7 +185,7 @@
                 (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: <span data-agent-last>' + bdi(st.last) + '</span></p>' +
                 (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') +
-                replyPicker(p.name, d.title) + '</a>';
+                replyPicker(p.name, d.title) + '</div>';
         }).join('');
         return bar(U.DEPT_ICONS[d.id] || 'dot') +
             header(d.title, d.people.length === 1 ? 'شخص واحد' : ar(d.people.length) + ' أشخاص', d.line) +
