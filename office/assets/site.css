@@ -746,3 +746,62 @@ body { background: var(--ds-page); }
     color: #ffd9d2;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, #e05a48 55%, transparent);
 }
+
+/* ---------- الشغل الحالي: متقرا من قاعدة المكتب ---------- */
+.work-card {
+    margin: 18px 0 6px;
+    padding: 16px 16px 10px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 18px;
+    background: var(--ds-white);
+    box-shadow: var(--ds-elevation-0);
+}
+.work-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.work-title { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; color: var(--ds-ink); }
+.work-src { font-size: 11.5px; color: var(--ds-ink-2); }
+.work-block { padding: 10px 0; border-top: 1px solid var(--ds-hairline); }
+.work-block:first-of-type { border-top: 0; }
+.work-label { margin: 0 0 2px; font-size: 11px; color: var(--ds-ink-2); letter-spacing: .04em; }
+.work-heading { margin: 0 0 8px; font-size: 14px; color: var(--ds-ink); }
+.work-row { padding: 7px 0; border-bottom: 1px dashed var(--ds-hairline); }
+.work-row:last-child { border-bottom: 0; }
+.work-row-title { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--ds-ink); }
+.work-row-line { margin: 2px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--ds-ink-2); }
+.work-row-meta { margin: 3px 0 0; font-size: 11px; color: var(--ds-ink-2); opacity: .85; }
+.work-empty { margin: 0; font-size: 12.5px; color: var(--ds-ink-2); }
+.work-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ds-ink-2); }
+
+/* ---------- أدوات توليد الفيديو ---------- */
+.office-gen {
+    margin: 18px 0 6px;
+    padding: 14px 16px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 18px;
+    background: var(--ds-white);
+    box-shadow: var(--ds-elevation-0);
+}
+.office-gen-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.office-gen-title { display: inline-flex; gap: 8px; align-items: center; margin: 0; font-size: 15px; color: var(--ds-ink); }
+.office-gen-stamp { font-size: 11.5px; color: var(--ds-ink-2); }
+.office-gen-list { list-style: none; margin: 0; padding: 0; }
+.office-gen-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) auto;
+    gap: 4px 10px;
+    align-items: center;
+    padding: 9px 0;
+    border-top: 1px solid var(--ds-hairline);
+}
+.office-gen-row:first-child { border-top: 0; }
+.office-gen-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.office-gen-name { font-size: 13.5px; color: var(--ds-ink); }
+.office-gen-role { font-size: 11.5px; color: var(--ds-ink-2); }
+.office-gen-chip { justify-self: end; }
+.office-gen-ev { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.7; color: var(--ds-ink-2); }
+.office-gen-link { grid-column: 2; justify-self: end; font-size: 11.5px; color: var(--ds-teal); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--ds-teal) 40%, transparent); }
+.office-gen-note { margin: 10px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ds-ink-2); }
+@media (min-width: 720px) {
+    .office-gen-row { grid-template-columns: minmax(140px, 220px) auto minmax(0, 1fr) auto; }
+    .office-gen-ev { grid-column: 3; }
+    .office-gen-link { grid-column: 4; }
+}

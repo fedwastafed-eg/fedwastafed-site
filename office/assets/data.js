@@ -179,6 +179,85 @@ var parked = [
     { name: 'ElevenLabs', why: 'محتاج فلوس.', chip: { label: 'مركون', tone: 'off' } },
 ];
 
+/* أدوات توليد الفيديو: الحالة اللي اتأكدنا منها بنفسنا بس، ومعاها وقت التحقق والدليل.
+ * أي أداة مش متحقق منها بتتكتب «محتاج فحص» — مفيش «متاح» من غير دليل، ومفيش رقم من غير قراءة. */
+var genTools = [
+    {
+        id: 'flow',
+        name: 'Google Flow (Veo)',
+        role: 'كليبات فيديو حقيقية',
+        url: 'https://flow.google.com/',
+        chip: { label: 'شغال — داخل بحساب البراند', tone: 'live' },
+        verifiedAt: '2026-12-13T14:27:00+02:00',
+        evidence: 'فتحت الاستوديو من متصفح المكتب: الجلسة مفتوحة بحساب البراند، وآخر مشروع بتاريخ ١٣ ديسمبر ٢:١٥ م. الرصيد اليومي مش مقروء من غير ما أفتح مشروع.',
+    },
+    {
+        id: 'hailuo',
+        name: 'Hailuo (MiniMax)',
+        role: 'كليبات فيديو قصيرة',
+        url: 'https://hailuoai.video/',
+        chip: { label: 'محتاج تسجيل دخول', tone: 'wait' },
+        verifiedAt: '2026-12-13T14:27:00+02:00',
+        evidence: 'الصفحة بتفتح وفيها زرار Sign In، يعني الجلسة مش مفتوحة، ومفيش رصيد ظاهر قبل الدخول.',
+    },
+    {
+        id: 'luma',
+        name: 'Luma',
+        role: 'كليب من وصف أو صورة',
+        url: 'https://lumalabs.ai/dream-machine',
+        chip: { label: 'محتاج تسجيل دخول', tone: 'wait' },
+        verifiedAt: '2026-12-13T14:27:00+02:00',
+        evidence: 'الموقع مش بيفتح من متصفح المكتب (خطأ شبكة في الطريق)، وآخر فحص للمتصفح: مش داخل.',
+    },
+    {
+        id: 'kimitly',
+        name: 'Kimitly',
+        role: 'فيديو وصور وصوت',
+        url: 'https://www.kimitly.com/',
+        chip: { label: 'محتاج شراء — مفيش باقة مجانية', tone: 'zero' },
+        verifiedAt: '2026-12-13T14:20:00+02:00',
+        evidence: 'فحص الموقع وصفحة الأسعار ١٣ ديسمبر: رصيد مدفوع مسبق (pay as you go) ومفيش باقة مجانية.',
+    },
+    {
+        id: 'dreamina',
+        name: 'Dreamina',
+        role: 'صور وكليبات',
+        url: 'https://dreamina.capcut.com/',
+        chip: { label: 'محتاج قراءة الرصيد', tone: 'wait' },
+        verifiedAt: '2026-12-13T14:28:00+02:00',
+        evidence: 'الاستوديو بيفتح والجلسة داخلة، بس الرصيد مش ظاهر على الصفحة الرئيسية — محتاج فتح صفحة الرصيد.',
+    },
+    {
+        id: 'muse',
+        name: 'Meta Muse',
+        role: 'كليبات متحركة',
+        url: 'https://www.meta.ai/',
+        chip: { label: 'محتاج تسجيل دخول', tone: 'wait' },
+        verifiedAt: '2026-12-13T14:28:00+02:00',
+        evidence: 'meta.ai بيفتح على صفحة تسجيل الدخول (Log in) من متصفح المكتب.',
+    },
+    {
+        id: 'wan',
+        name: 'Wan 2.2',
+        role: 'كليبات بترخيص تجاري',
+        url: 'https://wan.video/',
+        chip: { label: 'محتاج فحص', tone: 'wait' },
+        verifiedAt: '2026-12-13T14:28:00+02:00',
+        evidence: 'wan.video مش بيفتح من متصفح المكتب (خطأ شبكة). آخر مرة الجلسة كانت داخلة: ١٢ ديسمبر.',
+    },
+];
+
+/* شريحة الأداة في قسم «فريق الشغل» بتتاخد من نفس الجدول ده، عشان مفيش نسختين بيتعارضوا. */
+departments.forEach(function (department) {
+    department.people.forEach(function (person) {
+        var tool = genTools.filter(function (t) { return t.name === person.name; })[0];
+        if (!tool) { return; }
+        person.chip = tool.chip;
+        person.verifiedAt = tool.verifiedAt;
+        person.evidence = tool.evidence;
+    });
+});
+
 var staffCount = departments.reduce((total, department) => total + department.people.length, 0);
 
 /* screen.ts */
@@ -205,10 +284,13 @@ var personState = {
     'مصمم الغلاف': { state: 'ready', last: 'ثمبنيل فيلم الهرم: «يوميات اللي بنى الهرم»، ٧ ديسمبر.' },
     'الكاتب': { state: 'ready', last: 'سكريبت فيديو التشفير، آخر نسخة ٧ ديسمبر.' },
     'باحث أفكار': { state: 'ready', last: 'اقترح مواضيع الصبح، ومنها اختار فيديو التشفير، ٧ ديسمبر.' },
-    'Google Flow (Veo)': { state: 'ready', short: 'Flow', last: 'اتستخدم في كليبات فيديو التشفير، ٧ ديسمبر.' },
-    'Dreamina': { state: 'stopped', short: 'Dreamina', last: 'كريدت صفر، مش بينتج دلوقتي.' },
-    'Meta Muse': { state: 'ready', short: 'Muse', last: 'شغال بس محدود في مصر.' },
-    'Wan 2.2': { state: 'ready', short: 'Wan', last: 'مفيش استخدام مسجل في الذاكرة.' },
+    'Luma': { state: 'waiting', short: 'Luma', last: '١٣ ديسمبر: الموقع مش بيفتح من متصفح المكتب، وآخر فحص للمتصفح إن الجلسة مش داخلة.' },
+    'Hailuo (MiniMax)': { state: 'waiting', short: 'Hailuo', last: '١٣ ديسمبر: الصفحة بتفتح وفيها Sign In، مفيش جلسة دخول.' },
+    'Kimitly': { state: 'waiting', short: 'Kimitly', last: '١٣ ديسمبر: رصيد مدفوع مسبق، مفيش باقة مجانية.' },
+    'Google Flow (Veo)': { state: 'ready', short: 'Flow', last: '١٣ ديسمبر: داخل بحساب البراند، وآخر مشروع ٢:١٥ م.' },
+    'Dreamina': { state: 'waiting', short: 'Dreamina', last: '١٣ ديسمبر: الاستوديو بيفتح والجلسة داخلة، والرصيد مش مقروء من الصفحة الرئيسية.' },
+    'Meta Muse': { state: 'waiting', short: 'Muse', last: '١٣ ديسمبر: meta.ai بيطلب تسجيل دخول من متصفح المكتب.' },
+    'Wan 2.2': { state: 'waiting', short: 'Wan', last: '١٣ ديسمبر: wan.video مش بيفتح من متصفح المكتب، وآخر جلسة داخلة كانت ١٢ ديسمبر.' },
     'FLUX': { state: 'ready', short: 'FLUX', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'Gemini TTS Rasalgethi': { state: 'ready', short: 'TTS', last: 'مفيش استخدام مسجل في الذاكرة.' },
     'NotebookLM': { state: 'ready', short: 'Notebook', last: 'مفيش استخدام مسجل في الذاكرة.' },
@@ -611,5 +693,5 @@ var siteOfficers = [
 var siteTeamIntro =
     'موقع محتوى محتاج ست شغلات بس. أكتر من كده يبقى ناس مالهاش شغل، وأقل منه يبقى حاجة واقعة. اللي ملقيتلهوش صاحب من الفريق الموجود مكتوب «محتاج مسؤول» بدل ما ألفّ اسم.';
 
-return { departments, tasks, parked, staffCount, arabicDigits, personState, stateLabels, logSections, logUpdated, logNote, projects, projectsIntro, siteOfficers, siteTeamIntro };
+return { departments, tasks, parked, genTools, staffCount, arabicDigits, personState, stateLabels, logSections, logUpdated, logNote, projects, projectsIntro, siteOfficers, siteTeamIntro };
 })();

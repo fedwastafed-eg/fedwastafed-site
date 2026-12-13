@@ -89,14 +89,53 @@
             var card = document.querySelector('[data-agent="' + String(agent.name).replace(/"/g, '\\"') + '"]');
             if (!card) { return; }
             var slot = card.querySelector('[data-agent-state]');
-            if (slot && agent.state_label && slot.textContent.trim() !== pad(agent.state_label)) {
-                slot.textContent = pad(agent.state_label);
-                flash(slot);
+            var label = agent.state_label || agent.state;
+            if (slot && label) {
+                var chip = slot.querySelector('[data-chip]');
+                if (chip) {
+                    if (chip.textContent.trim() !== pad(label)) {
+                        chip.textContent = pad(label);
+                        if (agent.tone) { chip.setAttribute('data-tone', agent.tone); }
+                        flash(chip);
+                    }
+                } else if (slot.textContent.trim() !== pad(label)) {
+                    slot.textContent = pad(label);
+                    flash(slot);
+                }
             }
             var last = card.querySelector('[data-agent-last]');
             if (last && agent.last && last.textContent.trim() !== pad(agent.last)) {
                 last.textContent = pad(agent.last);
                 flash(last);
+            }
+        });
+    }
+
+    /* أدوات التوليد في شاشة المكتب: صف لكل أداة [data-tool]، الحالة في [data-tool-state] والدليل في [data-tool-when]. */
+    function applyTools(tools) {
+        (tools || []).forEach(function (tool) {
+            if (!tool || !tool.id) { return; }
+            var row = document.querySelector('[data-tool="' + String(tool.id).replace(/"/g, '\\"') + '"]');
+            if (!row) { return; }
+            var label = tool.state_label || tool.state;
+            var holder = row.querySelector('[data-tool-state]');
+            if (holder && label) {
+                var chip = holder.querySelector('[data-chip]');
+                if (chip) {
+                    if (chip.textContent.trim() !== pad(label)) {
+                        chip.textContent = pad(label);
+                        if (tool.tone) { chip.setAttribute('data-tone', tool.tone); }
+                        flash(chip);
+                    }
+                } else if (holder.textContent.trim() !== pad(label)) {
+                    holder.textContent = pad(label);
+                    flash(holder);
+                }
+            }
+            var when = row.querySelector('[data-tool-when]');
+            if (when && tool.last && when.textContent.trim() !== pad(tool.last)) {
+                when.textContent = pad(tool.last);
+                flash(when);
             }
         });
     }
@@ -170,6 +209,7 @@
         showClock(stamp, data && data.source_label ? data.source_label : '');
         applyTasks(data && data.tasks);
         applyAgents(data && data.agents);
+        applyTools(data && data.tools);
         renderEvents(data && data.events);
         document.documentElement.setAttribute('data-live-state', stamp ? 'on' : 'empty');
     }

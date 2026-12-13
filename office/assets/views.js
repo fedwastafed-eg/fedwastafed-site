@@ -13,6 +13,30 @@
 
     function personStateOf(name) { return D.personState[name] || { state: 'ready', last: 'مفيش سجل في الذاكرة.' }; }
 
+    /* أدوات توليد الفيديو: كل أداة بحالتها اللي اتأكدنا منها، ووقت التحقق، والدليل.
+       الصفوف متعلمة بـdata-tool عشان الحالة الحية تقدر تحدّثها من غير نشر. */
+    function genToolsBlock() {
+        var tools = D.genTools || [];
+        if (!tools.length) { return ''; }
+        var newest = '';
+        tools.forEach(function (t) { if (t.verifiedAt && (!newest || Date.parse(t.verifiedAt) > Date.parse(newest))) { newest = t.verifiedAt; } });
+        var rows = tools.map(function (t) {
+            return '<li class="office-gen-row" data-tool="' + esc(t.id) + '">' +
+                '<span class="office-gen-main"><b class="office-gen-name">' + bdi(t.name) + '</b>' +
+                (t.role ? '<span class="office-gen-role">' + txt(t.role) + '</span>' : '') + '</span>' +
+                '<span class="office-gen-chip" data-tool-state>' + liveChip(t.chip.label, t.chip.tone) + '</span>' +
+                '<span class="office-gen-ev" data-tool-when>' + bdi(t.evidence || '') + '</span>' +
+                (t.url ? '<a class="office-gen-link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">افتح</a>' : '') +
+                '</li>';
+        }).join('');
+        return '<section class="office-gen" id="gen-tools">' +
+            '<div class="office-gen-head"><h2 class="office-gen-title">' + icon('video', 16) + 'أدوات توليد الفيديو</h2>' +
+            '<span class="office-gen-stamp">آخر تحقق: ' + (newest ? U.fmtDateTime(newest) : 'مش مسجل') + '</span></div>' +
+            '<ul class="office-gen-list">' + rows + '</ul>' +
+            '<p class="office-gen-note">الحالة اللي مكتوبة هي اللي اتأكدنا منها بنفسنا، وجنبها وقت التحقق والدليل. أي أداة مش متحقق منها مكتوب عليها «محتاج فحص» — مفيش «متاح» من غير دليل.</p>' +
+            '</section>';
+    }
+
     /* ---------- the office on one screen ---------- */
     V.screen = function () {
         var counts = { working: 0, waiting: 0, ready: 0, stopped: 0 };
@@ -50,6 +74,8 @@
             '<div class="office-screen-manager"><span class="office-node-circle is-manager">' + icon('crown', 20) + '</span>' +
             '<span class="office-screen-manager-name">إنستنكت · المدير</span>' +
             '<span class="office-screen-manager-line">بياخد طلبك، بيوزّع الشغل، بيراجع، وبيسلّم.</span></div>' +
+            '<div id="current-work" data-work-slot></div>' +
+            genToolsBlock() +
             '<div class="office-screen-depts">' + clusters + '</div>' +
             '<p class="office-screen-hint">دوس على أي حد تشوف شغله وآخر حاجة عملها.</p>' +
             '<div id="solo-slot"></div></div>';
@@ -95,6 +121,7 @@
         rows += line('إيه اللي بيعمله', p.line);
         rows += line('الحد المجاني', p.limit);
         rows += line('آخر حاجة', st.last);
+        if (p.verifiedAt) { rows += line('آخر تحقق', (U.fmtDateTime ? U.fmtDateTime(p.verifiedAt) : p.verifiedAt) + (p.evidence ? ' — ' + p.evidence : '')); }
         if (p.lastAt) { rows += line('وقتها', U.fmtDateTime ? U.fmtDateTime(p.lastAt) : p.lastAt); }
         return bar(U.DEPT_ICONS[d.id] || 'dot') +
             '<p style="margin:0 0 6px"><a href="/office/d/' + esc(d.id) + '" class="file-hover-underline">رجوع لـ' + txt(d.title) + '</a></p>' +

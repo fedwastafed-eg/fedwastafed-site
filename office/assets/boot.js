@@ -240,6 +240,7 @@
         }
         app.innerHTML = html;
         if (path === '/live' && window.OFFICE_LIVE) { window.OFFICE_LIVE.start(); }
+        if (path === '/' && window.OFFICE_WORK) { window.OFFICE_WORK.start(); }
     }
 
     function navigate(url) {
@@ -345,7 +346,17 @@
         if (window.OFFICE_STATE_LOADED) { return; }
         window.OFFICE_STATE_LOADED = true;
         var tag = document.createElement('script');
-        tag.src = '/office/assets/state.js?v=1';
+        tag.src = '/office/assets/state.js?v=20';
+        tag.defer = true;
+        document.head.appendChild(tag);
+    })();
+
+    /* الشغل الحالي: بيقرا من قاعدة المكتب نفسها (Supabase) ويرسمه في [data-work-slot] */
+    (function workModule() {
+        if (window.OFFICE_WORK_LOADED) { return; }
+        window.OFFICE_WORK_LOADED = true;
+        var tag = document.createElement('script');
+        tag.src = '/office/assets/work.js?v=20';
         tag.defer = true;
         document.head.appendChild(tag);
     })();
