@@ -217,6 +217,47 @@ const WRITES = {
         await supabase(env, 'site_posts', 'POST', row, 'return=minimal');
         return { ok: true };
     },
+    'post-update': async (env, body) => {
+        const id = Number(body.id);
+        if (!Number.isInteger(id) || id <= 0) { return { error: 'id' }; }
+        const patch = {};
+        if (body.title !== undefined) {
+            const title = text(body.title, 300);
+            if (title.length < 3) { return { error: 'title' }; }
+            patch.title = title;
+        }
+        if (body.body !== undefined) { patch.body = text(body.body, 4000) || null; }
+        if (body.url !== undefined) {
+            const url = text(body.url, 500);
+            if (url && !/^https?:\/\//.test(url)) { return { error: 'url' }; }
+            patch.url = url || null;
+        }
+        if (body.links !== undefined) {
+            const allowed = ['yt', 'tt1', 'tt2', 'fb', 'ig', 'x', 'x2', 'th'];
+            if (typeof body.links !== 'object' || Array.isArray(body.links)) { return { error: 'links' }; }
+            const links = {};
+            for (const key of Object.keys(body.links)) {
+                if (!allowed.includes(key)) { return { error: 'links' }; }
+                const value = text(body.links[key], 500);
+                if (!/^https?:\/\//.test(value)) { return { error: 'links' }; }
+                links[key] = value;
+            }
+            patch.links = links;
+        }
+        if (body.published_at !== undefined) {
+            const published = text(body.published_at, 40);
+            if (published && isNaN(Date.parse(published))) { return { error: 'published_at' }; }
+            patch.published_at = published || null;
+        }
+        if (body.sort !== undefined) {
+            const sort = Number(body.sort);
+            if (!Number.isInteger(sort) || sort < 0) { return { error: 'sort' }; }
+            patch.sort = sort;
+        }
+        if (!Object.keys(patch).length) { return { error: 'nothing' }; }
+        await supabase(env, 'site_posts?id=eq.' + id, 'PATCH', patch, 'return=minimal');
+        return { ok: true, id };
+    },
     'log-add': async (env, body) => {
         const title = text(body.title, 300);
         const detail = text(body.detail, 2000);
@@ -281,7 +322,8 @@ export async function onRequest(context) {
             'quiz-add': ['q', 'options', 'answer', 'note', 'source_name', 'source_url', 'day'],
             'quiz-delete': ['id'],
             'post-add': ['kind', 'title', 'body', 'url', 'links', 'published_at', 'sort'],
-            'log-add': ['title', 'detail']
+            'post-update': ['id', 'title', 'body', 'url', 'links', 'published_at', 'sort'],
+        'log-add': ['title', 'detail']
         }[action];
         const extra = Object.keys(body).filter((k) => !allowedKeys.includes(k));
         if (extra.length) {
