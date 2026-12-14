@@ -185,11 +185,36 @@ const WRITES = {
         if (!['video', 'news', 'note'].includes(kind)) { return { error: 'kind' }; }
         if (title.length < 3) { return { error: 'title' }; }
         if (url && !/^https?:\/\//.test(url)) { return { error: 'url' }; }
-        await supabase(env, 'site_posts', 'POST', {
+        const row = {
             kind, title,
             body: postBody || null,
             url: url || null
-        }, 'return=minimal');
+        };
+        /* Optional extras, so a row can look exactly like the rows already on the site:
+         * links is the per-platform map the cards read (yt, tt1, tt2, fb, ig, x, x2, th). */
+        if (body.links !== undefined && body.links !== null) {
+            const allowed = ['yt', 'tt1', 'tt2', 'fb', 'ig', 'x', 'x2', 'th'];
+            if (typeof body.links !== 'object' || Array.isArray(body.links)) { return { error: 'links' }; }
+            const links = {};
+            for (const key of Object.keys(body.links)) {
+                if (!allowed.includes(key)) { return { error: 'links' }; }
+                const value = text(body.links[key], 500);
+                if (!/^https?:\/\//.test(value)) { return { error: 'links' }; }
+                links[key] = value;
+            }
+            if (Object.keys(links).length) { row.links = links; }
+        }
+        if (body.published_at !== undefined && body.published_at !== null && body.published_at !== '') {
+            const published = text(body.published_at, 40);
+            if (isNaN(Date.parse(published))) { return { error: 'published_at' }; }
+            row.published_at = published;
+        }
+        if (body.sort !== undefined && body.sort !== null && body.sort !== '') {
+            const sort = Number(body.sort);
+            if (!Number.isInteger(sort) || sort < 0) { return { error: 'sort' }; }
+            row.sort = sort;
+        }
+        await supabase(env, 'site_posts', 'POST', row, 'return=minimal');
         return { ok: true };
     },
     'log-add': async (env, body) => {
@@ -255,7 +280,7 @@ export async function onRequest(context) {
             'problem-status': ['id', 'status'],
             'quiz-add': ['q', 'options', 'answer', 'note', 'source_name', 'source_url', 'day'],
             'quiz-delete': ['id'],
-            'post-add': ['kind', 'title', 'body', 'url'],
+            'post-add': ['kind', 'title', 'body', 'url', 'links', 'published_at', 'sort'],
             'log-add': ['title', 'detail']
         }[action];
         const extra = Object.keys(body).filter((k) => !allowedKeys.includes(k));
