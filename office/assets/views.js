@@ -155,7 +155,7 @@
             '<p class="office-manager-line">بياخد طلبك، بيوزّع الشغل على الأقسام، بيراجع اللي طلع قبل ما ينزل، وبيسلّمك النتيجة.</p>' +
             '<p class="office-manager-note">وهو الوحيد اللي بيكلمك.</p></div>';
 
-        var logCard = '<a href="/log" class="office-log-card"><span class="office-log-card-top">' +
+        var logCard = '<a href="/agreed" class="office-log-card"><span class="office-log-card-top">' +
             '<span class="office-log-card-name">' + icon('clipboard', 20) + 'سجل المتفق عليه</span>' +
             '<span class="office-log-card-meta">آخر تحديث: ' + txt(D.logUpdated) + '</span></span>' +
             '<span class="office-log-card-line">كل قاعدة وميعاد وقرار، بتاريخه ومصدره، في مكان واحد.</span>' +
@@ -207,7 +207,7 @@
                 (p.accounts ? '<ul class="office-acc-rows">' + p.accounts.map(function (a) {
                     return '<li class="office-acc-row" dir="rtl"><b>' + bdi(a.n) + '</b><span dir="rtl">' + bdi(a.state) + '</span></li>';
                 }).join('') + '</ul>' : '') +
-                (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="file-hover-underline">افتح الأداة</a></p>' : '') +
+                (p.url ? '<p class="office-checks"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" class="office-chip is-live" style="text-decoration:none">افتح الأداة</a></p>' : '') +
                 '<p class="office-person-line" style="color:var(--ds-ink-2);font-size:12px">آخر حاجة: <span data-agent-last>' + bdi(st.last) + '</span></p>' +
                 (p.checks ? '<p class="office-checks">' + p.checks.map(bdi).join(' · ') + '</p>' : '') +
                 replyPicker(p.name, d.title) + '</div>';
