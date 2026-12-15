@@ -215,6 +215,7 @@ const WRITES = {
             row.sort = sort;
         }
         await supabase(env, 'site_posts', 'POST', row, 'return=minimal');
+        try { await supabase(env, 'panel_log', 'POST', { title: 'صف جديد في الموقع', detail: ('النوع: ' + kind + ' · ' + title + (url ? ' · ' + url : '') + (row.published_at ? ' · النشر: ' + row.published_at : '')).slice(0, 1900) }, 'return=minimal'); } catch (logError) { }
         return { ok: true };
     },
     'post-update': async (env, body) => {
@@ -256,6 +257,7 @@ const WRITES = {
         }
         if (!Object.keys(patch).length) { return { error: 'nothing' }; }
         await supabase(env, 'site_posts?id=eq.' + id, 'PATCH', patch, 'return=minimal');
+        try { await supabase(env, 'panel_log', 'POST', { title: 'تعديل صف في الموقع', detail: ('الصف: ' + id + ' · الحقول: ' + Object.keys(patch).join(', ')).slice(0, 1900) }, 'return=minimal'); } catch (logError) { }
         return { ok: true, id };
     },
     'log-add': async (env, body) => {
