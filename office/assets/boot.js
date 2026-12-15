@@ -210,6 +210,7 @@
         var html = null;
         if (window.OFFICE_LIVE) { window.OFFICE_LIVE.stop(); }
         if (path === '/') { html = V.screen(); }
+        else if (path === '/agreed') { html = V.log(); }
         else if (path === '/videos' && window.OFFICE_PANEL) {
             app.innerHTML = '';
             window.OFFICE_PANEL.render('videos').then(function (markup) { app.innerHTML = markup; });
