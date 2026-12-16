@@ -51,7 +51,7 @@
         });
         var links = [
             ['/videos', 'الفيديوهات'], ['/tasks', 'المهام'], ['/log', 'السجل'], ['/projects', 'مشاريع'],
-            ['/site-team', 'الموقع'], ['/numbers', 'الأرقام'], ['/live', 'المباشر']
+            ['/site-team', 'الموقع'], ['/tools', 'أدوات الفيديو'], ['/numbers', 'الأرقام'], ['/live', 'المباشر']
         ].map(function (pair) {
             return '<a href="' + OFFICE_BASE + pair[0] + '" class="office-screen-link">' + esc(pair[1]) + '</a>';
         }).join('');
