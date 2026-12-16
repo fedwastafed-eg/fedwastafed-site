@@ -13,6 +13,14 @@
 
     function personStateOf(name) { return D.personState[name] || { state: 'ready', last: 'مفيش سجل في الذاكرة.' }; }
 
+    /* كلمة حالة الأداة من سجل القياس (نسخة ٢) تحت اسمها في فريق الشغل. */
+    function toolState(name) {
+        var ts = D.toolStatus && D.toolStatus[name];
+        if (!ts) { return ''; }
+        var color = ts.s === 'شغالة' ? '#0f7b4f' : (ts.s === 'لسه' ? '#0b6ea8' : '#b3261e');
+        return '<span style="display:block;font-size:9px;line-height:1.2;margin-top:2px;color:' + color + '">' + esc(ts.s) + '</span>';
+    }
+
     /* صفحة الأداة: الاسم ← الحالة ← الدور ← الحساب ← بتعمل إيه ← الحد المجاني ← آخر حاجة ← وقتها ← افتح ← رجوع.
        أي حقل مش موجود في البيانات بيتكتب «—» ومش بيتخمّن. */
     function field(label, value) {
@@ -61,7 +69,7 @@
                 var st = personStateOf(p.name);
                 return '<button type="button" class="office-node is-' + st.state + '" data-person="' + esc(p.name) + '" data-dept="' + esc(d.id) + '" aria-label="' + esc(p.name + ' — ' + D.stateLabels[st.state]) + '">' +
                     '<span class="office-node-circle">' + icon(U.PERSON_ICONS[p.name] || 'dot', 14) + '</span>' +
-                    '<span class="office-node-name">' + bdi(st.short || p.name) + '</span></button>';
+                    '<span class="office-node-name">' + bdi(st.short || p.name) + '</span>' + toolState(p.name) + '</button>';
             }).join('');
             return '<section class="office-cluster' + (d.people.length > 4 ? ' is-wide' : '') + '">' +
                 '<h2 class="office-cluster-title">' + icon(U.DEPT_ICONS[d.id] || 'dot', 14) + txt(d.title) +
