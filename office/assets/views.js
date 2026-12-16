@@ -17,7 +17,7 @@
     function toolState(name) {
         var ts = D.toolStatus && D.toolStatus[name];
         if (!ts) { return ''; }
-        var color = ts.s === 'شغالة' ? '#0f7b4f' : (ts.s === 'لسه' ? '#0b6ea8' : '#b3261e');
+        var color = ts.s === 'شغالة' ? '#0f7b4f' : (ts.s === 'لسه' ? '#0b6ea8' : (ts.s === 'موقوفة' ? '#b45309' : '#b3261e'));
         return '<span style="display:block;font-size:9px;line-height:1.2;margin-top:2px;color:' + color + '">' + esc(ts.s) + '</span>';
     }
 
