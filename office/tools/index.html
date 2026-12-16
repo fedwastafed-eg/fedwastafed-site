@@ -45,7 +45,7 @@
   function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
   function tone(s) { return TONE[s] || 's-none'; }
-  function row(label, value) { return '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>'; }
+  function row(label, value, dir) { return '<dt>' + esc(label) + '</dt><dd' + (dir ? ' dir="' + dir + '"' : '') + '>' + esc(value) + '</dd>'; }
 
   function render(data) {
     var tools = data.tools || [];
@@ -59,7 +59,7 @@
         '<h2><span class="num">' + ar(t.n) + '</span>' + esc(t.name) + '</h2>' +
         '<div class="chips"><span class="pill ' + tone(t.state) + '">' + esc(t.state) + '</span>' +
         (t.verdict ? '<span class="pill">' + esc(t.verdict) + '</span>' : '') + '</div>' +
-        '<dl>' + row('طلّعت مقطع', t.made) + row('المقاس / المدة', t.spec) + row('أقصى مدة', t.dur) +
+        '<dl>' + row('طلّعت مقطع', t.made) + row('المقاس / المدة', t.spec, 'ltr') + row('أقصى مدة', t.dur) +
         row('أقصى دقة', t.res) + row('علامة مائية', t.wm) + row('الحصة المجانية', t.quota) +
         '<dd class="note">' + esc(t.note) + '</dd></dl></article>';
     }).join('');
