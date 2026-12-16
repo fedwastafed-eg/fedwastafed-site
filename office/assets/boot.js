@@ -218,6 +218,7 @@
         }
         else if (path === '/projects') { html = V.projects(); }
         else if (path === '/site-team') { html = V.siteTeam(); }
+        else if (path === '/tools') { location.replace('/office/tools/'); return; }
         else if (path === '/live') { html = window.OFFICE_LIVE ? window.OFFICE_LIVE.render() : V.tasks(); }
         else if (path.indexOf('/d/') === 0) {
             var deptId = path.slice(3);
