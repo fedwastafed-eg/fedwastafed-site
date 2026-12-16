@@ -31,8 +31,8 @@
 .vt ol,.vt ul{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.9}
 .vt .why{margin:2px 0 0;font-size:13.5px;line-height:1.7;opacity:.9}
 .vt .err{padding:14px;border:1px solid #b3261e;border-radius:12px;color:#b3261e;font-size:14px}
-.vt .s-ok{color:#0f7b4f}.vt .s-credit{color:#9a6b00}.vt .s-paid{color:#8a3ab9}.vt .s-check{color:#0b6ea8}.vt .s-none{color:#666}.vt .s-rej{color:#b3261e}
-[data-theme="dark"] .vt .s-ok{color:#4ade80}[data-theme="dark"] .vt .s-credit{color:#fbbf24}[data-theme="dark"] .vt .s-paid{color:#c084fc}[data-theme="dark"] .vt .s-check{color:#60a5fa}[data-theme="dark"] .vt .s-none{color:#a1a1aa}[data-theme="dark"] .vt .s-rej{color:#f87171}
+.vt .s-ok{color:#0f7b4f}.vt .s-credit{color:#9a6b00}.vt .s-paid{color:#8a3ab9}.vt .s-check{color:#0b6ea8}.vt .s-none{color:#666}.vt .s-rej{color:#b3261e}.vt .s-wait{color:#b45309}
+[data-theme="dark"] .vt .s-ok{color:#4ade80}[data-theme="dark"] .vt .s-credit{color:#fbbf24}[data-theme="dark"] .vt .s-paid{color:#c084fc}[data-theme="dark"] .vt .s-check{color:#60a5fa}[data-theme="dark"] .vt .s-none{color:#a1a1aa}[data-theme="dark"] .vt .s-rej{color:#f87171}[data-theme="dark"] .vt .s-wait{color:#fb923c}
 </style>
 </head>
 <body>
@@ -41,8 +41,8 @@
 /* الصفحة بتقرا الجدول من ملف table.json جانبها. تحديث الأرقام = استبدال الملف، من غير أي تعديل هنا. */
 (function () {
   var app = document.getElementById('app');
-  var STATES = ['شغالة', 'مرفوضة', 'لسه'];
-  var TONE = { 'شغالة': 's-ok', 'مرفوضة': 's-rej', 'لسه': 's-check' };
+  var STATES = ['شغالة', 'موقوفة', 'مرفوضة', 'لسه'];
+  var TONE = { 'شغالة': 's-ok', 'موقوفة': 's-wait', 'مرفوضة': 's-rej', 'لسه': 's-check' };
   function esc(v) { return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
   function tone(s) { return TONE[s] || 's-none'; }
