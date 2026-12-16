@@ -265,6 +265,29 @@ departments.forEach(function (department) {
     });
 });
 
+/* حالة كل أداة من سجل القياس الفعلي (نسخة ٢، ١٦ ديسمبر ٢٠٢٦) — بتظهر تحت اسم الأداة في فريق الشغل. */
+var toolStatus = {
+    'Manus': { s: 'شغالة', why: 'مقطع واحد في اليوم، بدون علامة (Seedance 2.5 Fast)' },
+    'Luma': { s: 'شغالة', why: 'أعلى دقة 1080×1920، بس الحصة المجانية خلصت' },
+    'Google Flow (Veo)': { s: 'شغالة', why: '720p، ٣ مقاطع في اليوم، متوقف بقرار الحساب' },
+    'Canva': { s: 'شغالة', why: '720p بس 16:9 ومقطع واحد للفترة' },
+    'Wan 2.2': { s: 'شغالة', why: 'نسخة HF: 832×480، ٣٫٥ ثانية، بدون علامة' },
+    'Pixabay': { s: 'شغالة', why: 'فوتیج 4K جاهز، مش توليد' },
+    'Kling AI': { s: 'مرفوضة', why: 'الرصيد ٦ كريدت والمقطع ٦٠' },
+    'PixVerse': { s: 'مرفوضة', why: '٣٠ كريدت في اليوم والمقطع ٥٠، وإزالة العلامة للمشتركين' },
+    'Vidu': { s: 'مرفوضة', why: '540P + علامة مائية' },
+    'Hailuo (MiniMax)': { s: 'مرفوضة', why: 'الرصيد ٣ والمقطع ٢٨' },
+    'Dreamina': { s: 'مرفوضة', why: 'صفر كريدت، والفيديو للمشتركين' },
+    'Grok': { s: 'مرفوضة', why: 'مفيش مقطع خرج' },
+    'Gemini': { s: 'مرفوضة', why: '«يجب الترقية لإنشاء الفيديوهات»' },
+    'Qwen': { s: 'مرفوضة', why: 'Access Verification بيقفل كل توليد' },
+    'ChatGPT': { s: 'مرفوضة', why: 'Sora اتقفل' },
+    'Monica': { s: 'مرفوضة', why: 'التطبيق واقف' },
+    'Kimitly': { s: 'مرفوضة', why: 'pay-as-you-go فقط' },
+    'AIGAZOU': { s: 'مرفوضة', why: 'مدفوع بعد الكريدت الترحيبي' },
+    'Imgveo': { s: 'مرفوضة', why: 'التوليد على الخطط المدفوعة بس' },
+    'JAI Portal': { s: 'مرفوضة', why: 'الكريدت المجاني مايكفيش مقطع' }
+};
 var staffCount = departments.reduce((total, department) => total + department.people.length, 0);
 
 /* screen.ts */
@@ -701,5 +724,5 @@ var siteOfficers = [
 var siteTeamIntro =
     'موقع محتوى محتاج ست شغلات بس. أكتر من كده يبقى ناس مالهاش شغل، وأقل منه يبقى حاجة واقعة. اللي ملقيتلهوش صاحب من الفريق الموجود مكتوب «محتاج مسؤول» بدل ما ألفّ اسم.';
 
-return { departments, tasks, parked, genTools, staffCount, arabicDigits, personState, stateLabels, logSections, logUpdated, logNote, projects, projectsIntro, siteOfficers, siteTeamIntro };
+return { departments, tasks, parked, genTools, toolStatus, staffCount, arabicDigits, personState, stateLabels, logSections, logUpdated, logNote, projects, projectsIntro, siteOfficers, siteTeamIntro };
 })();
