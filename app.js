@@ -65,7 +65,7 @@ async function home(){loading();
   app.appendChild(el("p",{},[el("a",{href:"#/videos",text:"كل المحتوى"})]));
   app.appendChild(el("h2",{text:"تابعنا على"}));
   var pl=el("div",{class:"plats"});PL.forEach(function(x){pl.appendChild(el("div",{class:"pcard"},[el("b",{text:x[0]}),el("a",{class:"btn sm","data-pl":"profile","data-vt":x[0],href:x[1],target:"_blank",rel:"noopener noreferrer",text:"تابع"})]))});app.appendChild(pl)}
-var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],["ig","إنستجرام"],["fb","فيسبوك"],["x","إكس"],["x2","إكس 2"],["th","ثريدز"]];
+var PN=[["yt","يوتيوب"],["tt1","تيك توك"],["tt2","تيك توك 2"],["ig","إنستجرام"],["fb","فيسبوك"],["x","إكس"],["x2","إكس 2"],["x3","إكس 3"],["x4","إكس 4"],["th","ثريدز"]];
 var OK=/^https:\/\/(www\.youtube\.com|www\.tiktok\.com|www\.instagram\.com|(?:www\.)?facebook\.com|x\.com|www\.threads\.com)\//;
 var NUMS={};
 var SHOW_NUMS=false; /* numbers stay off the public site (3:38 AM decision). Code kept, switch on when asked. */
