@@ -28,6 +28,12 @@
             '<span class="tool-value" dir="rtl">' + (value ? bdi(value) : '<span class="tool-empty">—</span>') + '</span></div>';
     }
 
+    function checksField(person) {
+        if (!person.checks || !person.checks.length) { return ''; }
+        return '<div class="tool-row" dir="rtl"><span class="tool-label">بيفحص إيه</span>' +
+            '<ul class="tool-checks">' + person.checks.map(function (c) { return '<li>' + bdi(c) + '</li>'; }).join('') + '</ul></div>';
+    }
+
     function toolCard(person, backHref) {
         var st = personStateOf(person.name);
         var accounts = (person.accounts || []).map(function (a) {
@@ -44,6 +50,7 @@
             (accounts ? '<ul class="tool-accs">' + accounts + '</ul>' : '<span class="tool-value"><span class="tool-empty">—</span></span>') + '</div>' +
             field('بتعمل إيه', person.line) +
             field('الحد المجاني', person.limit) +
+            checksField(person) +
             field('آخر حاجة', st.last) +
             field('وقتها', person.lastAt ? U.fmtDateTime(person.lastAt) : '') +
             (person.url ? '<a class="tool-open" href="' + esc(person.url) + '" target="_blank" rel="noopener noreferrer">افتح الأداة</a>' : '') +
@@ -100,7 +107,7 @@
         var person = dept.people.filter(function (p) { return p.name === name; })[0];
         if (!person) { return ''; }
         var st = personStateOf(person.name);
-        if (person.chip) { return toolCard(person, ''); }
+        if (person.chip || person.card) { return toolCard(person, ''); }
         var role = person.role.indexOf(dept.title) >= 0 ? person.role : person.role;
         return '<div class="office-solo" dir="rtl">' +
             '<div class="office-solo-head"><span class="office-node-circle is-' + st.state + '">' + icon(U.PERSON_ICONS[person.name] || 'dot', 16) + '</span>' +
@@ -126,7 +133,7 @@
         var p = d.people.filter(function (x) { return x.name === name; })[0];
         if (!p) { return null; }
         var st = personStateOf(p.name);
-        if (p.chip) {
+        if (p.chip || p.card) {
             return bar(U.DEPT_ICONS[d.id] || 'dot') +
                 '<p style="margin:0 0 6px"><a href="/office/d/' + esc(d.id) + '" class="file-hover-underline">رجوع لـ' + txt(d.title) + '</a></p>' +
                 toolCard(p, '/office/d/' + d.id);

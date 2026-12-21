@@ -804,4 +804,7 @@ a.office-node { text-decoration: none; }
 .tool-acc { display: flex; flex-direction: column; gap: 1px; padding: 5px 9px; border: 1px solid var(--ds-hairline); border-radius: 10px; font-size: 12.5px; color: var(--ds-ink-2); text-align: start; }
 .tool-acc b { color: var(--ds-ink); font-size: 12.5px; }
 .tool-acc span { unicode-bidi: plaintext; }
+.tool-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.7; color: var(--ds-ink); text-align: start; }
+.tool-checks li { position: relative; padding-inline-start: 12px; }
+.tool-checks li::before { content: "·"; position: absolute; inset-inline-start: 0; color: var(--ds-ink-2); }
 .tool-open { align-self: flex-start; margin-top: 6px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--ds-teal); color: var(--ds-teal); font-size: 12.5px; font-weight: 600; text-decoration: none; }
